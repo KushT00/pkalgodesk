@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PK Algodesk — Quantitative Engineering, Lectures & Live Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#blog" class="brand" id="brandLink">
+        <span class="brand-mark">PA</span>
+        <div class="brand-copy">
+          <span class="brand-name">PK Algodesk</span>
+          <span class="brand-sub">Quant Systems &amp; Portfolio Engineering</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary sections">
+        <button class="nav-tab active" data-tab="blog" id="tabBtnBlog">Articles &amp; Lectures</button>
+        <button class="nav-tab" data-tab="performance" id="tabBtnPerf">Performance</button>
+      </nav>
+
+      <div class="sync-pill" id="syncPill" title="Synced from local portfolio_dashboard/app.py">
+        <span class="sync-dot"></span>
+        <span id="syncText">Loading snapshot…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- ==================== BLOG TAB (Medium Editorial Style) ==================== -->
+    <section id="blogView" class="view active">
+      <div id="blogFeedContainer">
+        <div class="editorial-hero">
+          <div class="hero-copy">
+            <span class="eyebrow">ENGINEERING JOURNAL &amp; QUANT LECTURES</span>
+            <h1>Institutional F&amp;O Portfolio Engineering, Explained Clearly.</h1>
+            <p class="hero-lead">
+              Notes, system design walkthroughs, and plain-English lectures on building a continuous,
+              self-adjusting derivatives portfolio across rolling expiries—without treating options like lottery tickets.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" id="openPerfFromHero">View EOD Performance →</button>
+              <button class="btn-ghost" id="toggleVideoBtn">▶ Watch 36s Architecture Visual</button>
+            </div>
+          </div>
+
+          <div class="hero-video-card" id="heroVideoCard">
+            <video controls muted loop playsinline preload="metadata" poster="">
+              <source src="assets/pk_algodesk_pitch_video.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+            <div class="video-caption">
+              <span>Payoff Evolution &amp; Rolling Expiries (W0–M2)</span>
+              <span class="mono">1080p · 36s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="topic-pills" id="topicPills">
+            <button class="pill active" data-topic="All">All</button>
+            <button class="pill" data-topic="Portfolio Theory">Portfolio Theory</button>
+            <button class="pill" data-topic="System Architecture">System Architecture</button>
+            <button class="pill" data-topic="Risk & Greeks">Risk &amp; Greeks</button>
+            <button class="pill" data-topic="Future Roadmap">Future Roadmap</button>
+          </div>
+          <input type="search" id="blogSearch" class="search-input" placeholder="Search lectures, Greeks, SPAN…" />
+        </div>
+
+        <div class="feed-layout">
+          <div class="articles-stream" id="articlesStream"></div>
+
+          <aside class="editorial-sidebar">
+            <div class="sidebar-card">
+              <h3>About PK Algodesk</h3>
+              <p>
+                A 4-desk automated NIFTY F&amp;O portfolio architecture combining multi-horizon theta harvesting,
+                VIX-calibrated trend &amp; mean-reversion engines, and convexity breakout protection.
+              </p>
+              <div class="sidebar-meta">
+                <div><strong>Capital Framework</strong><span>₹30,00,000</span></div>
+                <div><strong>Horizons</strong><span>W0, W1, W2, W3, M1, M2</span></div>
+                <div><strong>Execution</strong><span>OpenAlgo + Static IP Tunnel</span></div>
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <h3>Latest EOD Snapshot</h3>
+              <div class="mini-kpi">
+                <span class="mini-label">Net Realized P&amp;L</span>
+                <span class="mini-value green" id="sidebarNetPnl">—</span>
+              </div>
+              <div class="mini-kpi">
+                <span class="mini-label">Win Rate / Streak</span>
+                <span class="mini-value" id="sidebarWinRate">—</span>
+              </div>
+              <div class="mini-kpi">
+                <span class="mini-label">Tracked Orders</span>
+                <span class="mini-value mono" id="sidebarOrders">—</span>
+              </div>
+              <button class="btn-outline-full" id="sidebarPerfBtn">Open Full Performance Tab</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Article Reader View -->
+      <article id="articleReader" class="article-reader hidden"></article>
+    </section>
+
+    <!-- ==================== PERFORMANCE TAB (Synced from app.py) ==================== -->
+    <section id="performanceView" class="view hidden">
+      <div class="perf-header">
+        <div>
+          <span class="eyebrow">SYNCED FROM PORTFOLIO_DASHBOARD / APP.PY</span>
+          <h2>Realized Performance &amp; Execution Telemetry</h2>
+          <p class="perf-subtitle" id="perfDateRange">Loading date range…</p>
+        </div>
+        <div class="net-pnl-box">
+          <span class="net-label">NET REALIZED P&amp;L</span>
+          <span class="net-value" id="perfNetPnl">₹0.00</span>
+          <span class="net-roi" id="perfRoiNote">—</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Win Rate Ratio</span>
+          <span class="kpi-value green" id="kpiWinRate">—</span>
+          <span class="kpi-sub" id="kpiWinSplit">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Longest Win Streak</span>
+          <span class="kpi-value blue" id="kpiStreak">—</span>
+          <span class="kpi-sub" id="kpiStreakDates">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Most Profitable Day</span>
+          <span class="kpi-value green" id="kpiBestDay">—</span>
+          <span class="kpi-sub" id="kpiBestDate">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Max Single-Day Loss</span>
+          <span class="kpi-value red" id="kpiWorstDay">—</span>
+          <span class="kpi-sub" id="kpiWorstDate">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Peak-to-Trough Drawdown</span>
+          <span class="kpi-value amber" id="kpiMaxDd">—</span>
+          <span class="kpi-sub" id="kpiMaxDdDates">—</span>
+        </div>
+      </div>
+
+      <!-- Equity Curve & Execution Latency -->
+      <div class="perf-two-col">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3>Cumulative Realized Equity Curve</h3>
+            <span class="panel-tag" id="equityCountTag">—</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="equityChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3>OpenAlgo Execution Telemetry</h3>
+            <span class="panel-tag mono" id="latencyUpdatedTag">Oracle Static IP</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="tele-stat">
+              <span class="tele-label">Total Orders Tracked</span>
+              <span class="tele-val mono" id="teleTotalOrders">—</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">Avg Confirmation</span>
+              <span class="tele-val mono" id="teleAvgLatency">—</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">Fast Orders (&lt;150ms)</span>
+              <span class="tele-val green mono" id="teleFastOrders">—</span>
+            </div>
+            <div class="tele-stat">
+              <span class="tele-label">Success Rate</span>
+              <span class="tele-val mono" id="teleSuccessRate">—</span>
+            </div>
+          </div>
+          <p class="tele-note">
+            End-to-end order timing captured in local <code>latency.db</code> across OpenAlgo broker routing
+            through our dedicated SOCKS5 tunnel. No API keys or private credentials are exported.
+          </p>
+        </div>
+      </div>
+
+      <!-- 12-Month Realized P&L Heatmap Calendar -->
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Realized P&amp;L Heatmap Calendar</h3>
+          <div class="heatmap-legend">
+            <span><i class="dot win"></i> Profit</span>
+            <span><i class="dot loss"></i> Loss</span>
+            <span><i class="dot flat"></i> Flat / No Trade</span>
+          </div>
+        </div>
+        <div class="heatmap-scroll" id="heatmapContainer"></div>
+      </div>
+
+      <!-- Daily Realized P&L Ledger -->
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Daily Realized P&amp;L Log</h3>
+          <span class="panel-tag" id="ledgerNote">Sorted newest first</span>
+        </div>
+        <div class="table-scroll">
+          <table class="pnl-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Day Realized P&amp;L</th>
+                <th>Cumulative P&amp;L</th>
+                <th>Trades</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="pnlTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>PK Algodesk</strong> · Educational Quant Blog &amp; EOD Portfolio Snapshot</span>
+      <span>Synced from <code>portfolio_dashboard/app.py</code> · Ready for Vercel</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

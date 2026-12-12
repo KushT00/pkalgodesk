@@ -1,0 +1,2880 @@
+{
+  "user_name": "PK Algodesk",
+  "capital_budget": 3000000.0,
+  "exported_at": "2026-12-12T22:11:17.636573",
+  "exported_at_display": "12 Dec 2026, 10:11 PM IST",
+  "total_net_pnl": 724241.7,
+  "total_days_count": 22,
+  "win_days_count": 19,
+  "loss_days_count": 1,
+  "flat_days_count": 2,
+  "win_rate": 95.0,
+  "longest_streak": {
+    "days": 19,
+    "display": "Nov 08, 2026 - Dec 07, 2026",
+    "start": "2026-11-08",
+    "end": "2026-12-07"
+  },
+  "most_profitable_day": {
+    "date": "Nov 30, 2026",
+    "pnl": 174350.8
+  },
+  "most_unprofitable_day": {
+    "date": "Dec 08, 2026",
+    "pnl": -203749.65
+  },
+  "max_drawdown": {
+    "amount": -203749.65,
+    "peak_date": "Dec 07, 2026",
+    "trough_date": "Dec 08, 2026"
+  },
+  "history": [
+    {
+      "date": "2026-12-12",
+      "display_date": "12-12-2026",
+      "pretty_date": "12 Dec 2026",
+      "pnl": 0.0,
+      "cumulative": 724241.7,
+      "trades_count": 0,
+      "status": "FLAT"
+    },
+    {
+      "date": "2026-12-09",
+      "display_date": "09-12-2026",
+      "pretty_date": "09 Dec 2026",
+      "pnl": 0.0,
+      "cumulative": 724241.7,
+      "trades_count": 0,
+      "status": "FLAT"
+    },
+    {
+      "date": "2026-12-08",
+      "display_date": "08-12-2026",
+      "pretty_date": "08 Dec 2026",
+      "pnl": -203749.65,
+      "cumulative": 724241.7,
+      "trades_count": 54,
+      "status": "LOSS"
+    },
+    {
+      "date": "2026-12-07",
+      "display_date": "07-12-2026",
+      "pretty_date": "07 Dec 2026",
+      "pnl": 94390.4,
+      "cumulative": 927991.35,
+      "trades_count": 56,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-12-04",
+      "display_date": "04-12-2026",
+      "pretty_date": "04 Dec 2026",
+      "pnl": 94555.5,
+      "cumulative": 833600.95,
+      "trades_count": 47,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-12-03",
+      "display_date": "03-12-2026",
+      "pretty_date": "03 Dec 2026",
+      "pnl": 6443.45,
+      "cumulative": 739045.45,
+      "trades_count": 61,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-12-02",
+      "display_date": "02-12-2026",
+      "pretty_date": "02 Dec 2026",
+      "pnl": 59718.1,
+      "cumulative": 732602.0,
+      "trades_count": 39,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-12-01",
+      "display_date": "01-12-2026",
+      "pretty_date": "01 Dec 2026",
+      "pnl": 59626.45,
+      "cumulative": 672883.9,
+      "trades_count": 63,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-30",
+      "display_date": "30-11-2026",
+      "pretty_date": "30 Nov 2026",
+      "pnl": 174350.8,
+      "cumulative": 613257.45,
+      "trades_count": 32,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-27",
+      "display_date": "27-11-2026",
+      "pretty_date": "27 Nov 2026",
+      "pnl": 70699.2,
+      "cumulative": 438906.65,
+      "trades_count": 68,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-26",
+      "display_date": "26-11-2026",
+      "pretty_date": "26 Nov 2026",
+      "pnl": 51212.2,
+      "cumulative": 368207.45,
+      "trades_count": 45,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-25",
+      "display_date": "25-11-2026",
+      "pretty_date": "25 Nov 2026",
+      "pnl": 5360.55,
+      "cumulative": 316995.25,
+      "trades_count": 64,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-23",
+      "display_date": "23-11-2026",
+      "pretty_date": "23 Nov 2026",
+      "pnl": 55892.2,
+      "cumulative": 311634.7,
+      "trades_count": 218,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-20",
+      "display_date": "20-11-2026",
+      "pretty_date": "20 Nov 2026",
+      "pnl": 16227.9,
+      "cumulative": 255742.5,
+      "trades_count": 42,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-19",
+      "display_date": "19-11-2026",
+      "pretty_date": "19 Nov 2026",
+      "pnl": 32984.9,
+      "cumulative": 239514.6,
+      "trades_count": 55,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-18",
+      "display_date": "18-11-2026",
+      "pretty_date": "18 Nov 2026",
+      "pnl": 1361.75,
+      "cumulative": 206529.7,
+      "trades_count": 26,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-17",
+      "display_date": "17-11-2026",
+      "pretty_date": "17 Nov 2026",
+      "pnl": 109330.65,
+      "cumulative": 205167.95,
+      "trades_count": 53,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-16",
+      "display_date": "16-11-2026",
+      "pretty_date": "16 Nov 2026",
+      "pnl": 28164.5,
+      "cumulative": 95837.3,
+      "trades_count": 55,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-12",
+      "display_date": "12-11-2026",
+      "pretty_date": "12 Nov 2026",
+      "pnl": 4527.25,
+      "cumulative": 67672.8,
+      "trades_count": 5,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-11",
+      "display_date": "11-11-2026",
+      "pretty_date": "11 Nov 2026",
+      "pnl": 8710.0,
+      "cumulative": 63145.55,
+      "trades_count": 19,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-09",
+      "display_date": "09-11-2026",
+      "pretty_date": "09 Nov 2026",
+      "pnl": 47347.3,
+      "cumulative": 54435.55,
+      "trades_count": 62,
+      "status": "WIN"
+    },
+    {
+      "date": "2026-11-08",
+      "display_date": "08-11-2026",
+      "pretty_date": "08 Nov 2026",
+      "pnl": 7088.25,
+      "cumulative": 7088.25,
+      "trades_count": 26,
+      "status": "WIN"
+    }
+  ],
+  "heatmap_matrix": [
+    {
+      "year": 2026,
+      "month": 1,
+      "name": "JAN",
+      "days": [
+        {
+          "date": "2026-01-01",
+          "display_date": "01 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-02",
+          "display_date": "02 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-03",
+          "display_date": "03 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-04",
+          "display_date": "04 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-05",
+          "display_date": "05 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-06",
+          "display_date": "06 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-07",
+          "display_date": "07 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-08",
+          "display_date": "08 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-09",
+          "display_date": "09 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-10",
+          "display_date": "10 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-11",
+          "display_date": "11 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-12",
+          "display_date": "12 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-13",
+          "display_date": "13 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-14",
+          "display_date": "14 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-15",
+          "display_date": "15 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-16",
+          "display_date": "16 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-17",
+          "display_date": "17 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-18",
+          "display_date": "18 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-19",
+          "display_date": "19 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-20",
+          "display_date": "20 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-21",
+          "display_date": "21 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-22",
+          "display_date": "22 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-23",
+          "display_date": "23 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-24",
+          "display_date": "24 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-25",
+          "display_date": "25 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-26",
+          "display_date": "26 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-27",
+          "display_date": "27 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-28",
+          "display_date": "28 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-29",
+          "display_date": "29 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-30",
+          "display_date": "30 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-01-31",
+          "display_date": "31 Jan 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 2,
+      "name": "FEB",
+      "days": [
+        {
+          "date": "2026-02-01",
+          "display_date": "01 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-02",
+          "display_date": "02 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-03",
+          "display_date": "03 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-04",
+          "display_date": "04 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-05",
+          "display_date": "05 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-06",
+          "display_date": "06 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-07",
+          "display_date": "07 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-08",
+          "display_date": "08 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-09",
+          "display_date": "09 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-10",
+          "display_date": "10 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-11",
+          "display_date": "11 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-12",
+          "display_date": "12 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-13",
+          "display_date": "13 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-14",
+          "display_date": "14 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-15",
+          "display_date": "15 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-16",
+          "display_date": "16 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-17",
+          "display_date": "17 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-18",
+          "display_date": "18 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-19",
+          "display_date": "19 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-20",
+          "display_date": "20 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-21",
+          "display_date": "21 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-22",
+          "display_date": "22 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-23",
+          "display_date": "23 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-24",
+          "display_date": "24 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-25",
+          "display_date": "25 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-26",
+          "display_date": "26 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-27",
+          "display_date": "27 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-02-28",
+          "display_date": "28 Feb 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "name": "MAR",
+      "days": [
+        {
+          "date": "2026-03-01",
+          "display_date": "01 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-02",
+          "display_date": "02 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-03",
+          "display_date": "03 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-04",
+          "display_date": "04 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-05",
+          "display_date": "05 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-06",
+          "display_date": "06 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-07",
+          "display_date": "07 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-08",
+          "display_date": "08 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-09",
+          "display_date": "09 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-10",
+          "display_date": "10 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-11",
+          "display_date": "11 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-12",
+          "display_date": "12 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-13",
+          "display_date": "13 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-14",
+          "display_date": "14 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-15",
+          "display_date": "15 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-16",
+          "display_date": "16 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-17",
+          "display_date": "17 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-18",
+          "display_date": "18 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-19",
+          "display_date": "19 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-20",
+          "display_date": "20 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-21",
+          "display_date": "21 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-22",
+          "display_date": "22 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-23",
+          "display_date": "23 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-24",
+          "display_date": "24 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-25",
+          "display_date": "25 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-26",
+          "display_date": "26 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-27",
+          "display_date": "27 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-28",
+          "display_date": "28 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-29",
+          "display_date": "29 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-30",
+          "display_date": "30 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-03-31",
+          "display_date": "31 Mar 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 4,
+      "name": "APR",
+      "days": [
+        {
+          "date": "2026-04-01",
+          "display_date": "01 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-02",
+          "display_date": "02 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-03",
+          "display_date": "03 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-04",
+          "display_date": "04 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-05",
+          "display_date": "05 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-06",
+          "display_date": "06 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-07",
+          "display_date": "07 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-08",
+          "display_date": "08 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-09",
+          "display_date": "09 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-10",
+          "display_date": "10 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-11",
+          "display_date": "11 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-12",
+          "display_date": "12 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-13",
+          "display_date": "13 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-14",
+          "display_date": "14 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-15",
+          "display_date": "15 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-16",
+          "display_date": "16 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-17",
+          "display_date": "17 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-18",
+          "display_date": "18 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-19",
+          "display_date": "19 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-20",
+          "display_date": "20 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-21",
+          "display_date": "21 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-22",
+          "display_date": "22 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-23",
+          "display_date": "23 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-24",
+          "display_date": "24 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-25",
+          "display_date": "25 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-26",
+          "display_date": "26 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-27",
+          "display_date": "27 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-28",
+          "display_date": "28 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-29",
+          "display_date": "29 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-04-30",
+          "display_date": "30 Apr 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 5,
+      "name": "MAY",
+      "days": [
+        {
+          "date": "2026-05-01",
+          "display_date": "01 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-02",
+          "display_date": "02 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-03",
+          "display_date": "03 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-04",
+          "display_date": "04 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-05",
+          "display_date": "05 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-06",
+          "display_date": "06 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-07",
+          "display_date": "07 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-08",
+          "display_date": "08 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-09",
+          "display_date": "09 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-10",
+          "display_date": "10 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-11",
+          "display_date": "11 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-12",
+          "display_date": "12 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-13",
+          "display_date": "13 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-14",
+          "display_date": "14 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-15",
+          "display_date": "15 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-16",
+          "display_date": "16 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-17",
+          "display_date": "17 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-18",
+          "display_date": "18 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-19",
+          "display_date": "19 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-20",
+          "display_date": "20 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-21",
+          "display_date": "21 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-22",
+          "display_date": "22 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-23",
+          "display_date": "23 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-24",
+          "display_date": "24 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-25",
+          "display_date": "25 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-26",
+          "display_date": "26 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-27",
+          "display_date": "27 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-28",
+          "display_date": "28 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-29",
+          "display_date": "29 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-30",
+          "display_date": "30 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-05-31",
+          "display_date": "31 May 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 6,
+      "name": "JUNE",
+      "days": [
+        {
+          "date": "2026-06-01",
+          "display_date": "01 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-02",
+          "display_date": "02 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-03",
+          "display_date": "03 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-04",
+          "display_date": "04 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-05",
+          "display_date": "05 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-06",
+          "display_date": "06 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-07",
+          "display_date": "07 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-08",
+          "display_date": "08 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-09",
+          "display_date": "09 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-10",
+          "display_date": "10 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-11",
+          "display_date": "11 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-12",
+          "display_date": "12 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-13",
+          "display_date": "13 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-14",
+          "display_date": "14 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-15",
+          "display_date": "15 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-16",
+          "display_date": "16 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-17",
+          "display_date": "17 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-18",
+          "display_date": "18 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-19",
+          "display_date": "19 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-20",
+          "display_date": "20 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-21",
+          "display_date": "21 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-22",
+          "display_date": "22 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-23",
+          "display_date": "23 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-24",
+          "display_date": "24 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-25",
+          "display_date": "25 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-26",
+          "display_date": "26 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-27",
+          "display_date": "27 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-28",
+          "display_date": "28 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-29",
+          "display_date": "29 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-06-30",
+          "display_date": "30 Jun 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 7,
+      "name": "JULY",
+      "days": [
+        {
+          "date": "2026-07-01",
+          "display_date": "01 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-02",
+          "display_date": "02 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-03",
+          "display_date": "03 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-04",
+          "display_date": "04 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-05",
+          "display_date": "05 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-06",
+          "display_date": "06 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-07",
+          "display_date": "07 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-08",
+          "display_date": "08 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-09",
+          "display_date": "09 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-10",
+          "display_date": "10 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-11",
+          "display_date": "11 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-12",
+          "display_date": "12 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-13",
+          "display_date": "13 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-14",
+          "display_date": "14 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-15",
+          "display_date": "15 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-16",
+          "display_date": "16 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-17",
+          "display_date": "17 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-18",
+          "display_date": "18 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-19",
+          "display_date": "19 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-20",
+          "display_date": "20 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-21",
+          "display_date": "21 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-22",
+          "display_date": "22 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-23",
+          "display_date": "23 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-24",
+          "display_date": "24 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-25",
+          "display_date": "25 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-26",
+          "display_date": "26 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-27",
+          "display_date": "27 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-28",
+          "display_date": "28 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-29",
+          "display_date": "29 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-30",
+          "display_date": "30 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-07-31",
+          "display_date": "31 Jul 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 8,
+      "name": "AUG",
+      "days": [
+        {
+          "date": "2026-08-01",
+          "display_date": "01 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-02",
+          "display_date": "02 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-03",
+          "display_date": "03 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-04",
+          "display_date": "04 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-05",
+          "display_date": "05 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-06",
+          "display_date": "06 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-07",
+          "display_date": "07 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-08",
+          "display_date": "08 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-09",
+          "display_date": "09 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-10",
+          "display_date": "10 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-11",
+          "display_date": "11 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-12",
+          "display_date": "12 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-13",
+          "display_date": "13 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-14",
+          "display_date": "14 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-15",
+          "display_date": "15 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-16",
+          "display_date": "16 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-17",
+          "display_date": "17 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-18",
+          "display_date": "18 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-19",
+          "display_date": "19 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-20",
+          "display_date": "20 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-21",
+          "display_date": "21 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-22",
+          "display_date": "22 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-23",
+          "display_date": "23 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-24",
+          "display_date": "24 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-25",
+          "display_date": "25 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-26",
+          "display_date": "26 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-27",
+          "display_date": "27 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-28",
+          "display_date": "28 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-29",
+          "display_date": "29 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-30",
+          "display_date": "30 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-08-31",
+          "display_date": "31 Aug 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 9,
+      "name": "SEPT",
+      "days": [
+        {
+          "date": "2026-09-01",
+          "display_date": "01 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-02",
+          "display_date": "02 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-03",
+          "display_date": "03 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-04",
+          "display_date": "04 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-05",
+          "display_date": "05 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-06",
+          "display_date": "06 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-07",
+          "display_date": "07 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-08",
+          "display_date": "08 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-09",
+          "display_date": "09 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-10",
+          "display_date": "10 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-11",
+          "display_date": "11 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-12",
+          "display_date": "12 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-13",
+          "display_date": "13 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-14",
+          "display_date": "14 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-15",
+          "display_date": "15 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-16",
+          "display_date": "16 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-17",
+          "display_date": "17 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-18",
+          "display_date": "18 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-19",
+          "display_date": "19 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-20",
+          "display_date": "20 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-21",
+          "display_date": "21 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-22",
+          "display_date": "22 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-23",
+          "display_date": "23 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-24",
+          "display_date": "24 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-25",
+          "display_date": "25 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-26",
+          "display_date": "26 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-27",
+          "display_date": "27 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-28",
+          "display_date": "28 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-29",
+          "display_date": "29 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-09-30",
+          "display_date": "30 Sep 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "name": "OCT",
+      "days": [
+        {
+          "date": "2026-10-01",
+          "display_date": "01 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-02",
+          "display_date": "02 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-03",
+          "display_date": "03 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-04",
+          "display_date": "04 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-05",
+          "display_date": "05 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-06",
+          "display_date": "06 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-07",
+          "display_date": "07 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-08",
+          "display_date": "08 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-09",
+          "display_date": "09 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-10",
+          "display_date": "10 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-11",
+          "display_date": "11 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-12",
+          "display_date": "12 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-13",
+          "display_date": "13 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-14",
+          "display_date": "14 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-15",
+          "display_date": "15 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-16",
+          "display_date": "16 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-17",
+          "display_date": "17 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-18",
+          "display_date": "18 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-19",
+          "display_date": "19 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-20",
+          "display_date": "20 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-21",
+          "display_date": "21 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-22",
+          "display_date": "22 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-23",
+          "display_date": "23 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-24",
+          "display_date": "24 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-25",
+          "display_date": "25 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-26",
+          "display_date": "26 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-27",
+          "display_date": "27 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-28",
+          "display_date": "28 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-29",
+          "display_date": "29 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-30",
+          "display_date": "30 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-10-31",
+          "display_date": "31 Oct 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "name": "NOV",
+      "days": [
+        {
+          "date": "2026-11-01",
+          "display_date": "01 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-02",
+          "display_date": "02 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-03",
+          "display_date": "03 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-04",
+          "display_date": "04 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-05",
+          "display_date": "05 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-06",
+          "display_date": "06 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-07",
+          "display_date": "07 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-08",
+          "display_date": "08 Nov 2026",
+          "pnl": 7088.25,
+          "cumulative": 7088.25,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-09",
+          "display_date": "09 Nov 2026",
+          "pnl": 47347.3,
+          "cumulative": 54435.55,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-10",
+          "display_date": "10 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-11",
+          "display_date": "11 Nov 2026",
+          "pnl": 8710.0,
+          "cumulative": 63145.55,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-12",
+          "display_date": "12 Nov 2026",
+          "pnl": 4527.25,
+          "cumulative": 67672.8,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-13",
+          "display_date": "13 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-14",
+          "display_date": "14 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-15",
+          "display_date": "15 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-16",
+          "display_date": "16 Nov 2026",
+          "pnl": 28164.5,
+          "cumulative": 95837.3,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-17",
+          "display_date": "17 Nov 2026",
+          "pnl": 109330.65,
+          "cumulative": 205167.95,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-18",
+          "display_date": "18 Nov 2026",
+          "pnl": 1361.75,
+          "cumulative": 206529.7,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-19",
+          "display_date": "19 Nov 2026",
+          "pnl": 32984.9,
+          "cumulative": 239514.6,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-20",
+          "display_date": "20 Nov 2026",
+          "pnl": 16227.9,
+          "cumulative": 255742.5,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-21",
+          "display_date": "21 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-22",
+          "display_date": "22 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-23",
+          "display_date": "23 Nov 2026",
+          "pnl": 55892.2,
+          "cumulative": 311634.7,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-24",
+          "display_date": "24 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-25",
+          "display_date": "25 Nov 2026",
+          "pnl": 5360.55,
+          "cumulative": 316995.25,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-26",
+          "display_date": "26 Nov 2026",
+          "pnl": 51212.2,
+          "cumulative": 368207.45,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-27",
+          "display_date": "27 Nov 2026",
+          "pnl": 70699.2,
+          "cumulative": 438906.65,
+          "status": "win"
+        },
+        {
+          "date": "2026-11-28",
+          "display_date": "28 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-29",
+          "display_date": "29 Nov 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-11-30",
+          "display_date": "30 Nov 2026",
+          "pnl": 174350.8,
+          "cumulative": 613257.45,
+          "status": "win"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 12,
+      "name": "DEC",
+      "days": [
+        {
+          "date": "2026-12-01",
+          "display_date": "01 Dec 2026",
+          "pnl": 59626.45,
+          "cumulative": 672883.9,
+          "status": "win"
+        },
+        {
+          "date": "2026-12-02",
+          "display_date": "02 Dec 2026",
+          "pnl": 59718.1,
+          "cumulative": 732602.0,
+          "status": "win"
+        },
+        {
+          "date": "2026-12-03",
+          "display_date": "03 Dec 2026",
+          "pnl": 6443.45,
+          "cumulative": 739045.45,
+          "status": "win"
+        },
+        {
+          "date": "2026-12-04",
+          "display_date": "04 Dec 2026",
+          "pnl": 94555.5,
+          "cumulative": 833600.95,
+          "status": "win"
+        },
+        {
+          "date": "2026-12-05",
+          "display_date": "05 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-12-06",
+          "display_date": "06 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-12-07",
+          "display_date": "07 Dec 2026",
+          "pnl": 94390.4,
+          "cumulative": 927991.35,
+          "status": "win"
+        },
+        {
+          "date": "2026-12-08",
+          "display_date": "08 Dec 2026",
+          "pnl": -203749.65,
+          "cumulative": 724241.7,
+          "status": "loss"
+        },
+        {
+          "date": "2026-12-09",
+          "display_date": "09 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": 724241.7,
+          "status": "flat"
+        },
+        {
+          "date": "2026-12-10",
+          "display_date": "10 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-12-11",
+          "display_date": "11 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "flat"
+        },
+        {
+          "date": "2026-12-12",
+          "display_date": "12 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": 724241.7,
+          "status": "flat"
+        },
+        {
+          "date": "2026-12-13",
+          "display_date": "13 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-14",
+          "display_date": "14 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-15",
+          "display_date": "15 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-16",
+          "display_date": "16 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-17",
+          "display_date": "17 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-18",
+          "display_date": "18 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-19",
+          "display_date": "19 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-20",
+          "display_date": "20 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-21",
+          "display_date": "21 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-22",
+          "display_date": "22 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-23",
+          "display_date": "23 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-24",
+          "display_date": "24 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-25",
+          "display_date": "25 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-26",
+          "display_date": "26 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-27",
+          "display_date": "27 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-28",
+          "display_date": "28 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-29",
+          "display_date": "29 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-30",
+          "display_date": "30 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        },
+        {
+          "date": "2026-12-31",
+          "display_date": "31 Dec 2026",
+          "pnl": 0.0,
+          "cumulative": null,
+          "status": "empty"
+        }
+      ]
+    }
+  ],
+  "latency_telemetry": {
+    "total_orders": 37297,
+    "success_orders": 31371,
+    "success_rate_pct": 84.1,
+    "avg_latency_ms": 367.02,
+    "fast_orders_pct": 66.6,
+    "last_order_at": "2026-12-12 16:04:34"
+  }
+}

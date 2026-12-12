@@ -1,0 +1,216 @@
+{
+  "author": {
+    "name": "PK Algodesk",
+    "initials": "PA",
+    "tagline": "Quantitative Systems, Multi-Horizon Derivatives & Execution Engineering"
+  },
+  "posts": [
+    {
+      "id": "portfolio-vs-signal-bots",
+      "slug": "why-we-built-a-portfolio-operating-system-not-a-signal-bot",
+      "title": "Why We Built a Portfolio Operating System Instead of a Buy/Sell Signal Bot",
+      "subtitle": "A beginner-friendly lecture on why treating derivatives like an insurance book outperforms predicting tomorrow's candle.",
+      "category": "Portfolio Theory",
+      "readTime": "6 min read",
+      "publishedAt": "Dec 12, 2026",
+      "featured": true,
+      "sections": [
+        {
+          "type": "paragraph",
+          "text": "If you ask ten people what an algorithmic trading bot does, nine will describe the same thing: a script that watches a price chart, waits for two moving averages to cross, fires a BUY or SELL order, and hopes the market goes in that direction."
+        },
+        {
+          "type": "paragraph",
+          "text": "That approach treats an options contract like a lottery coupon. If the market moves your way, you win. If it chops sideways, gaps against you overnight, or spikes before reversing, you get stopped out. Over a full 52-week year, single-direction signal bots spend most of their energy fighting noise."
+        },
+        {
+          "type": "heading",
+          "text": "The Insurance Pool Analogy"
+        },
+        {
+          "type": "paragraph",
+          "text": "Think about how an insurance company operates versus how a gambler operates. An insurer does not bet on whether one specific car will crash on Tuesday afternoon. Instead, it writes thousands of policies across different risk tiers, collects steady premiums, buys reinsurance against catastrophic storms, and continuously rebalances its reserves."
+        },
+        {
+          "type": "callout",
+          "title": "Core Philosophy",
+          "text": "PK Algodesk never asks 'Will NIFTY go up or down in the next 15 minutes?' Instead, it asks: 'Across weekly and monthly expiries, is our combined portfolio balanced, hedged at the tails, and within our margin budget?'"
+        },
+        {
+          "type": "heading",
+          "text": "The Rolling Expiry Matrix (W0 through M2)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Instead of putting all capital into this week's expiry (where prices whip violently), our architecture divides the calendar into six rolling buckets: W0 (current week), W1, W2, W3, M1 (monthly), and M2 (next month). Each bucket has a completely different job:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "W0 (0–4 Days to Expiry): Reserved strictly for tactical intraday balancing—one engine surfs with the trend while another harvests mean-reversion oscillations.",
+            "W1 to W3 (1–3 Weeks Out): The core time-decay engine. Contracts are seeded progressively further out-of-the-money (roughly 350 to 750+ points away from spot) so mild market swings do not threaten them.",
+            "M1 & M2 (Monthly Pipeline): Deep structural anchors far from current prices, giving the portfolio long-horizon stability and a continuous queue so when W0 settles every week, W1 steps smoothly into W0 without manual restarts."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Four Specialized Desks Working Together"
+        },
+        {
+          "type": "paragraph",
+          "text": "Just like an institutional prop desk has separate teams for risk, market-making, trend execution, and tail hedging, PK Algodesk runs four autonomous Python engines sharing live state: Portfolio Master (risk, seeding, butterfly repairs, margin compression), Survivor (trend-following cash-flow conveyor), Wave Scraper (mean-reversion counterweight), and Gamma Blast (institutional OI/IV breakout buyer that protects the portfolio during explosive directional moves)."
+        }
+      ]
+    },
+    {
+      "id": "system-architecture-execution-pipeline",
+      "slug": "inside-the-infrastructure-static-ip-tunnels-and-execution-telemetry",
+      "title": "Inside the Infrastructure: Oracle Cloud Static IP, SOCKS5 Tunnels & Execution Telemetry",
+      "subtitle": "How a local quant workstation routes broker API traffic securely through a whitelisted cloud IP with sub-second observability.",
+      "category": "System Architecture",
+      "readTime": "7 min read",
+      "publishedAt": "Dec 12, 2026",
+      "featured": false,
+      "sections": [
+        {
+          "type": "paragraph",
+          "text": "Trading algorithms rarely fail in textbooks—they fail in plumbing. Home broadband connections change IP addresses dynamically, brokers require static IP whitelisting for automated APIs, and a single stale network socket during high volatility can leave an unmonitored order hanging."
+        },
+        {
+          "type": "heading",
+          "text": "1. The Static-IP Tunnel Pattern"
+        },
+        {
+          "type": "paragraph",
+          "text": "Rather than hosting sensitive databases and strategy scripts directly on an exposed cloud VM, PK Algodesk uses a split-plane topology. All strategy engines, SQLite state stores, and the OpenAlgo execution server run locally on a workstation (`127.0.0.1:5000`), while outbound broker API traffic flows through an encrypted OpenSSH SOCKS5 tunnel (`127.0.0.1:1081`) anchored to a dedicated Oracle Cloud static IP."
+        },
+        {
+          "type": "diagram",
+          "text": "[ 4 Strategy Engines ]  --->  [ OpenAlgo Local Bus :5000 ]\n                                      |\n                           HTTP_PROXY=socks5h://127.0.0.1:1081\n                                      |\n                                      v\n[ Encrypted SSH Keep-Alive ] ---> [ Oracle Cloud Static IP ] ---> [ Broker API ]"
+        },
+        {
+          "type": "paragraph",
+          "text": "Why use `socks5h://` specifically? The `h` means DNS resolution also happens remotely through the tunnel rather than leaking or failing locally, and OpenSSH heartbeats (`ServerAliveInterval`) automatically reconnect within seconds if Wi-Fi blips."
+        },
+        {
+          "type": "heading",
+          "text": "2. Ownership Isolation Across Concurrent Engines"
+        },
+        {
+          "type": "paragraph",
+          "text": "When four strategies trade the same underlying (NIFTY) inside one broker account, a naive script checking the broker positionbook cannot tell which contract belongs to whom. If Strategy A accidentally closes a hedge owned by Strategy B, margin spikes instantly."
+        },
+        {
+          "type": "paragraph",
+          "text": "We solve this with two layers of isolation: strategy-tagged execution ledgers in SQLite (`sandbox_trades` / `openalgo.db`), and smart position filtering (for example, the risk controller automatically distinguishes near-the-money momentum option longs from deep out-of-the-money SPAN margin hedges so it never recycles an active breakout trade)."
+        },
+        {
+          "type": "heading",
+          "text": "3. Why Telemetry Matters More Than Backtests"
+        },
+        {
+          "type": "paragraph",
+          "text": "Every order routed through OpenAlgo is timed end-to-end—from validation to broker confirmation—and logged into `latency.db`. Across more than 37,000 tracked orders, we continuously measure confirmation speed (`~324–367ms` average, with ~67% confirming under `150ms`) alongside a 2-tick persistence filter (`~60s`) on stop guards so momentary quote flickers never trigger false exits."
+        }
+      ]
+    },
+    {
+      "id": "greeks-vix-and-self-healing-payoffs",
+      "slug": "volatility-regimes-black-scholes-greeks-and-self-healing-payoffs",
+      "title": "Volatility Regimes, Black-Scholes Greeks & Self-Healing Payoffs (Explained Simply)",
+      "subtitle": "A visual lecture on how the engine adapts to INDIA VIX storms and repairs threatened positions without panic-exiting.",
+      "category": "Risk & Greeks",
+      "readTime": "8 min read",
+      "publishedAt": "Dec 12, 2026",
+      "featured": false,
+      "sections": [
+        {
+          "type": "paragraph",
+          "text": "Imagine sailing a boat across a lake. On a calm morning, you can put up a large sail and cruise close to shore. During a thunderstorm, keeping that same sail up flips the boat. Most retail bots use the exact same settings in calm markets (`VIX = 11`) and storm markets (`VIX = 24`)."
+        },
+        {
+          "type": "heading",
+          "text": "1. INDIA VIX as the System Thermostat"
+        },
+        {
+          "type": "paragraph",
+          "text": "At startup, our intraday engines read live INDIA VIX and automatically recalibrate four variables: how wide the index must move before triggering a new entry, how far out-of-the-money to select strikes, the minimum acceptable option premium, and maximum position scaling. When volatility doubles, strike buffers automatically double outward while position sizing steps down."
+        },
+        {
+          "type": "heading",
+          "text": "2. Thinking in Portfolio Delta (The Seesaw Intuition)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Delta simply measures which way your entire portfolio tilts if NIFTY moves 1 point. Think of a seesaw: selling Calls pushes the seesaw one way, selling Puts pushes it the other. Rather than hardcoding rigid rules like 'always sell 5 Calls and 5 Puts', our Survivor engine uses a Black-Scholes root-finding solver after every trade to find the exact NIFTY level where total portfolio delta equals zero—and resets its opposite trigger anchor right there."
+        },
+        {
+          "type": "callout",
+          "title": "The Delta-Neutralizing Margin Bypass",
+          "text": "Even when overall account margin utilization crosses 85% (critical mode), the cross-strategy interlock does not blindly freeze everything. If the portfolio is heavy on Puts, selling a Call actually reduces net directional risk and lowers exchange SPAN margin—so the balancing trade is approved while piling onto the heavy side is blocked."
+        },
+        {
+          "type": "heading",
+          "text": "3. Self-Healing: The 1 : 3 : 2 Broken Wing Butterfly"
+        },
+        {
+          "type": "paragraph",
+          "text": "Suppose we sold an outer-week Call (`K1`) at `₹60`, and a strong rally brings NIFTY within 50 points of `K1` so its price rises to `₹160`. A typical retail bot takes a `-₹100` stop-loss and walks away with locked-in damage."
+        },
+        {
+          "type": "paragraph",
+          "text": "Instead, Portfolio Master reshapes the position in three synchronized legs: it buys `2x K1` (closing the threatened short and flipping `+1x` long), sells `3x K2` further out-of-the-money (targeting ~50% of `K1`'s price), and buys `2x K3` as a cheap far-OTM wing. Notice the arithmetic: `+1 - 3 + 2 = 0` net short contracts! Tail risk is strictly capped, margin drops dramatically, and the profit zone shifts upward alongside the market."
+        },
+        {
+          "type": "heading",
+          "text": "4. Watermarked SPAN Compression & Orphan Recycling"
+        },
+        {
+          "type": "paragraph",
+          "text": "Exchange margin treats a naked short lot (`~₹1,25,000`) very differently from a hedged short lot (`~₹30,000`). When active margin nears the budget ceiling, our compressor uses a sequential watermarking algorithm—matching each cheap OTM long option to short lots without double-counting—and buys liquid `₹1.20–₹10.00` wings only for genuinely unhedged exposure. Later, when short legs decay and get harvested, an orphan pruner sells back surplus wings (`>= ₹1.00`) to recover cash."
+        }
+      ]
+    },
+    {
+      "id": "engineering-guardrails-and-future-roadmap",
+      "slug": "engineering-guardrails-and-our-2027-quant-roadmap",
+      "title": "Engineering Guardrails & Our 2027 Quant Roadmap",
+      "subtitle": "Holiday-aware expiry calendars, anti-IV-crush filters, and what we are building next for PK Algodesk.",
+      "category": "Future Roadmap",
+      "readTime": "5 min read",
+      "publishedAt": "Dec 12, 2026",
+      "featured": false,
+      "sections": [
+        {
+          "type": "paragraph",
+          "text": "Running an automated system 52 weeks a year means planning for all the messy edge cases that never show up in a weekend backtest: market holidays that shift weekly expiries from Tuesday to Monday, sudden IV crushes that drain option buyers even when spot barely moves, and post-loss re-entry loops."
+        },
+        {
+          "type": "heading",
+          "text": "Production Guardrails Built In"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Holiday-Aware Expiry Detection: Queries the exchange trading-holiday table in SQLite and inspects the live W0 expiry date so pre-expiry trims and 0-DTE cutoffs shift automatically around NSE holidays.",
+            "Dynamic Anti-IV-Crush (Gamma Blast): Tracks Newton-Raphson implied volatility at entry. Never time-stops a profitable trade, but exits early if IV collapses >10% while negative or if momentum stalls past the expansion window.",
+            "0-DTE Dual Mode: On expiry day before 3:00 PM, tactical engines manage and safely wind down today's W0 positions while seamlessly routing new entries into next week (W1) at doubled OTM safety offsets.",
+            "EOD Public Snapshot Sync: A decoupled pipeline exports sanitized daily P&L and latency telemetry to static JSON so our public Vercel site updates cleanly every evening without ever exposing broker credentials or local databases."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What Comes Next (2027 Roadmap)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Multi-Index Portfolio Extension: Expanding the rolling expiry and watermarked SPAN controller across BANKNIFTY and FINNIFTY with cross-index correlation limits.",
+            "Automated Monte Carlo Stress Testing: Running nightly tail-gap simulations (-5% / +5% spot shocks + +40% VIX spikes) against the live open book.",
+            "Live Greeks Replay Archive: Capturing intraday snapshots of portfolio Delta, Theta, Gamma, and Vega alongside daily P&L so visitors can inspect historical intraday risk curves."
+          ]
+        }
+      ]
+    }
+  ]
+}
