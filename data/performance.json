@@ -1,13 +1,13 @@
 {
   "user_name": "PK Algodesk",
   "capital_budget": 3000000.0,
-  "exported_at": "2026-12-12T22:11:17.636573",
-  "exported_at_display": "12 Dec 2026, 10:11 PM IST",
+  "exported_at": "2026-12-13T19:38:10.788247",
+  "exported_at_display": "13 Dec, 07:38 PM",
   "total_net_pnl": 724241.7,
-  "total_days_count": 22,
+  "total_days_count": 23,
   "win_days_count": 19,
   "loss_days_count": 1,
-  "flat_days_count": 2,
+  "flat_days_count": 3,
   "win_rate": 95.0,
   "longest_streak": {
     "days": 19,
@@ -29,6 +29,15 @@
     "trough_date": "Dec 08, 2026"
   },
   "history": [
+    {
+      "date": "2026-12-13",
+      "display_date": "13-12-2026",
+      "pretty_date": "13 Dec 2026",
+      "pnl": 0.0,
+      "cumulative": 724241.7,
+      "trades_count": 0,
+      "status": "FLAT"
+    },
     {
       "date": "2026-12-12",
       "display_date": "12-12-2026",
@@ -2737,8 +2746,8 @@
           "date": "2026-12-13",
           "display_date": "13 Dec 2026",
           "pnl": 0.0,
-          "cumulative": null,
-          "status": "empty"
+          "cumulative": 724241.7,
+          "status": "flat"
         },
         {
           "date": "2026-12-14",

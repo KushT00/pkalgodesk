@@ -288,8 +288,8 @@ async function init() {
     state.perf = perfData;
 
     document.getElementById("syncText").textContent = perfData.exported_at_display
-      ? `EOD Sync: ${perfData.exported_at_display}`
-      : "Snapshot Loaded";
+      ? `Last update: ${perfData.exported_at_display}`
+      : "Last update: —";
 
     document.getElementById("sidebarNetPnl").textContent = formatINR(perfData.total_net_pnl);
     document.getElementById("sidebarWinRate").textContent = `${perfData.win_rate}% · ${perfData.longest_streak?.days || 0}d streak`;
