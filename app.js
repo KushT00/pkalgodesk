@@ -72,15 +72,24 @@ function renderArticlesList() {
     .map(
       (post) => `
       <article class="article-card" data-slug="${escapeHtml(post.slug)}">
-        <div class="article-meta">
-          <span class="cat-badge">${escapeHtml(post.category)}</span>
-          <span>${escapeHtml(post.publishedAt)}</span>
-          <span>·</span>
-          <span>${escapeHtml(post.readTime)}</span>
+        <div class="article-card-row">
+          <div class="article-card-main">
+            <div class="article-meta">
+              <span class="cat-badge">${escapeHtml(post.category)}</span>
+              <span>${escapeHtml(post.publishedAt)}</span>
+              <span>·</span>
+              <span>${escapeHtml(post.readTime)}</span>
+            </div>
+            <h2>${escapeHtml(post.title)}</h2>
+            <p>${escapeHtml(post.subtitle)}</p>
+            <span class="read-more">Read lecture →</span>
+          </div>
+          ${
+            post.coverImage
+              ? `<div class="article-thumb"><img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.title)}" loading="lazy" /></div>`
+              : ""
+          }
         </div>
-        <h2>${escapeHtml(post.title)}</h2>
-        <p>${escapeHtml(post.subtitle)}</p>
-        <span class="read-more">Read lecture →</span>
       </article>
     `
     )
@@ -119,9 +128,24 @@ function openArticle(slug) {
       if (sec.type === "list") {
         return `<ul>${sec.items.map((item) => `<li>${formatInlineCode(item)}</li>`).join("")}</ul>`;
       }
+      if (sec.type === "image") {
+        return `
+          <figure class="reader-figure">
+            <img src="${escapeHtml(sec.src)}" alt="${escapeHtml(sec.caption || "")}" loading="lazy" />
+            ${sec.caption ? `<figcaption>${escapeHtml(sec.caption)}</figcaption>` : ""}
+          </figure>`;
+      }
       return "";
     })
     .join("");
+
+  const coverHtml = post.coverImage
+    ? `
+      <figure class="reader-cover">
+        <img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.title)}" />
+        ${post.coverCaption ? `<figcaption>${escapeHtml(post.coverCaption)}</figcaption>` : ""}
+      </figure>`
+    : "";
 
   reader.innerHTML = `
     <button class="back-btn" id="backToFeedBtn">← All Articles</button>
@@ -140,6 +164,7 @@ function openArticle(slug) {
         <div style="font-size:12.5px; color:#6b6b6b;">Quantitative Engineering &amp; Portfolio Desk</div>
       </div>
     </div>
+    ${coverHtml}
     <div class="reader-body">${bodyHtml}</div>
   `;
 

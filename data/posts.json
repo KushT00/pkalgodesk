@@ -13,6 +13,8 @@
       "category": "Portfolio Theory",
       "readTime": "6 min read",
       "publishedAt": "Dec 12, 2026",
+      "coverImage": "assets/blog-1-portfolio-os.jpg",
+      "coverCaption": "Single-candle Signal Bot fragility vs. PK Algodesk's rolling W0–M2 Portfolio OS.",
       "featured": true,
       "sections": [
         {
@@ -70,6 +72,8 @@
       "category": "System Architecture",
       "readTime": "7 min read",
       "publishedAt": "Dec 12, 2026",
+      "coverImage": "assets/blog-2-infrastructure.jpg",
+      "coverCaption": "4 Quant Desks routing through OpenAlgo, an encrypted SOCKS5 tunnel, and Oracle Static IP.",
       "featured": false,
       "sections": [
         {
@@ -122,6 +126,8 @@
       "category": "Risk & Greeks",
       "readTime": "8 min read",
       "publishedAt": "Dec 12, 2026",
+      "coverImage": "assets/blog-3-self-healing-payoff.jpg",
+      "coverCaption": "Transforming a stressed single-strike risk zone into a risk-defined Broken Wing Butterfly.",
       "featured": false,
       "sections": [
         {
@@ -179,6 +185,8 @@
       "category": "Future Roadmap",
       "readTime": "5 min read",
       "publishedAt": "Dec 12, 2026",
+      "coverImage": "assets/blog-4-guardrails-roadmap.jpg",
+      "coverCaption": "Interlocking guardrails bridging live market edge cases toward multi-index expansion.",
       "featured": false,
       "sections": [
         {
