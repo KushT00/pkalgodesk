@@ -1,0 +1,132 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+
+export async function getStaticPaths() {
+  const mods = await getCollection('terminal-modules');
+  return mods.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const allMods = (await getCollection('terminal-modules')).sort((a, b) => a.data.order - b.data.order);
+
+const MODULE_SHOTS: Record<string, { dark: string; light: string; alt: string }> = {
+  'option-chain': { dark: '/shots/ot-option-chain-dark.webp', light: '/shots/ot-option-chain-light.webp', alt: 'PK AlgoDesk Option Chain live preview' },
+  'oi-analysis': { dark: '/shots/ot-option-chain-dark.webp', light: '/shots/ot-option-chain-light.webp', alt: 'PK AlgoDesk OI Analysis & buildup preview' },
+  'gex-gamma-exposure': { dark: '/shots/ot-gex-dark.webp', light: '/shots/ot-gex-light.webp', alt: 'PK AlgoDesk Gamma Exposure GEX profile preview' },
+  'volatility-analytics': { dark: '/shots/ot-volatility-dark.webp', light: '/shots/ot-volatility-light.webp', alt: 'PK AlgoDesk Black-76 Volatility Smile preview' },
+  'strategy-builder-optimizer': { dark: '/shots/ot-strategy-builder-dark.webp', light: '/shots/ot-strategy-builder-light.webp', alt: 'PK AlgoDesk Strategy Builder Iron Condor payoff preview' },
+  'options-backtester': { dark: '/shots/ot-backtester-dark.webp', light: '/shots/ot-backtester-light.webp', alt: 'PK AlgoDesk Options Backtester equity curve preview' },
+  'one-cliq-paper-trading': { dark: '/shots/ot-one-cliq-dark.webp', light: '/shots/ot-one-cliq-light.webp', alt: 'PK AlgoDesk 1Cliq Trade rapid execution preview' },
+  'fii-dii-futures': { dark: '/shots/ot-dashboard-dark.webp', light: '/shots/ot-dashboard-light.webp', alt: 'PK AlgoDesk Market Dashboard preview' },
+};
+const shot = MODULE_SHOTS[entry.id];
+---
+
+<BaseLayout
+  title={`${entry.data.title} — Options Terminal`}
+  description={entry.data.tagline}
+  ogType="article"
+>
+  <div class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <article class="site-shell py-12 sm:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-8 space-y-8">
+        <div class="space-y-4">
+          <nav aria-label="Breadcrumb" class="font-mono text-[11.5px] flex flex-wrap gap-2" style="color:var(--fg-3);">
+            <a href="/" class="no-underline hover:underline" style="color:var(--fg-3);">Home</a>
+            <span>/</span>
+            <a href="/options-terminal" class="no-underline hover:underline" style="color:var(--fg-3);">Options Terminal</a>
+            <span>/</span>
+            <span style="color:var(--accent-ink);">{entry.data.group}</span>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class={`pk-badge ${entry.data.badge === 'Beta' ? 'pk-badge--warn' : entry.data.badge === 'New' ? 'pk-badge--accent' : 'pk-badge--muted'}`}>
+              {entry.data.badge}
+            </span>
+            <span class="pk-badge pk-badge--muted">{entry.data.routesCount} registered pages</span>
+            {entry.data.shortcuts.map((s) => (
+              <kbd class="font-mono text-[10.5px] px-2 py-0.5 rounded-[5px]" style="background:var(--neutral-wash); color:var(--fg-2); box-shadow: inset 0 0 0 var(--hair-w) var(--hair);">
+                {s}
+              </kbd>
+            ))}
+          </div>
+
+          <h1 class="font-display text-[clamp(2rem,3.8vw,3rem)] font-bold tracking-[-0.03em] leading-[1.08] m-0">
+            {entry.data.title}
+          </h1>
+          <p class="text-[17px] leading-[1.6] m-0" style="color:var(--fg-2);">{entry.data.tagline}</p>
+        </div>
+
+        {shot && (
+          <figure class="m-0">
+            <img
+              src={shot.light}
+              alt={`${shot.alt} (Light UI)`}
+              class="w-full rounded-[18px] aspect-[16/10] object-cover object-top ot-shot-light"
+              style="box-shadow: 0 24px 60px -18px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.35);"
+              loading="eager"
+            />
+            <img
+              src={shot.dark}
+              alt={`${shot.alt} (Dark UI)`}
+              class="w-full rounded-[18px] aspect-[16/10] object-cover object-top ot-shot-dark"
+              style="box-shadow: var(--shadow-float), inset 0 0 0 1px var(--hair-strong);"
+              loading="eager"
+            />
+            <figcaption class="text-center font-mono text-[11px] mt-2.5" style="color:var(--fg-3);">
+              Inverse-contrast real capture from PK AlgoDesk | Options Terminal (Sample Data Mode · 1920×1200)
+            </figcaption>
+          </figure>
+        )}
+
+        <div class="pk-card p-6 space-y-3">
+          <div class="pk-eyebrow">Key Highlights</div>
+          <ul class="space-y-2.5 m-0 pl-5 text-[14.5px]" style="color:var(--fg-prose);">
+            {entry.data.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        </div>
+
+        <div class="pk-prose">
+          <Content />
+        </div>
+
+        <div class="pt-6 border-t flex flex-wrap gap-3" style="border-color:var(--hair-soft);">
+          <a href="/options-terminal#waitlist" class="pk-glow-btn">
+            <span class="pk-glow-btn__face">Join Terminal Waitlist →</span>
+          </a>
+          <a href="/options-terminal/features" class="pk-btn-glass">Browse All 30 Routes</a>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-[84px]">
+        <div class="pk-card p-5 space-y-2.5">
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.09em]" style="color:var(--fg-3);">All Terminal Workbenches</div>
+          <nav class="flex flex-col gap-1">
+            {allMods.map((m) => (
+              <a
+                href={`/options-terminal/${m.id}`}
+                class="rounded-[10px] px-3 py-2 text-[13px] no-underline transition-colors"
+                style={
+                  m.id === entry.id
+                    ? 'background:var(--accent-wash); color:var(--accent-ink); font-weight:600;'
+                    : 'color:var(--fg-2);'
+                }
+              >
+                {m.data.title}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </aside>
+    </div>
+    </article>
+  </div>
+</BaseLayout>

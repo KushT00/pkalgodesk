@@ -1,0 +1,54 @@
+---
+title: "Browser-Local Security: Encrypting Broker API Keys With AES-GCM 256-Bit"
+subtitle: Why PK AlgoDesk Options Terminal runs locally via 127.0.0.1 and refuses to store passwords, PINs, MPINs, or TOTP secrets.
+category: System Architecture
+publishedAt: Dec 22, 2026
+readTime: 8 min read
+coverImage: /blog/browser-encryption-vault.jpg
+coverCaption: Local-first cryptographic vault protecting broker credentials with zero cloud key storage.
+tags: ["security", "aes-gcm", "privacy", "brokers"]
+relatedModules: ["one-cliq-paper-trading"]
+relatedGlossary: ["span-and-elm-margin"]
+takeaways:
+  - "Zero cloud key storage — API traffic flows directly through your local 127.0.0.1 proxy."
+  - "Optional browser vault uses AES-GCM 256-bit encryption derived via PBKDF2-SHA256 (310,000 rounds)."
+  - "PINs, MPINs, and TOTP codes stay strictly memory-only and are wiped immediately after login."
+---
+
+Handing raw broker API keys, static tokens, or MPINs to random third-party SaaS dashboards is one of the largest unexamined operational risks in retail trading. When a single centralized cloud database leaks, **hundreds of brokerage accounts can be exposed simultaneously**.
+
+When we architected **PK AlgoDesk Options Terminal**, our non-negotiable security invariant was simple: **we never want to possess, touch, or log your broker credentials on an external server.**
+
+## Comparing Storage Threat Models
+
+| Approach | Where API Secret Lives | Breach Blast Radius | User Control |
+|---|---|---|---|
+| **Plain Cloud SaaS** | Vendor database | All users exposed at once | Low — must trust vendor ops |
+| **Plain `localStorage`** | Unencrypted browser storage | Any XSS / shared laptop reads plaintext | Medium |
+| **Session-Only Memory** | JavaScript RAM tab | Cleared completely on tab close | Very High |
+| **PK AES-GCM Vault** | Ciphertext on-device + derived key in RAM | Useless ciphertext without your passphrase | **Maximum + Convenient** |
+
+## Inside Our Four-Layer Local Vault Architecture
+
+### 1. Zero Cloud Key Storage (`127.0.0.1` Local Proxy)
+All broker adapter requests flow strictly from your browser to a lightweight proxy running on **your own machine (`127.0.0.1`)**, which forwards TLS traffic directly to your chosen Indian broker API. There is no middleman server inspecting keys or order payloads.
+
+### 2. AES-GCM 256-Bit Encryption + PBKDF2 (310,000 Rounds)
+If you choose persistent convenience instead of pure Session-Only storage inside [Broker Settings (`/broker-settings`)](/options-terminal/routes/broker-settings), the browser’s native **Web Crypto API** handles everything:
+
+- Your passphrase (`min 8 chars`) passes through **`PBKDF2-SHA256` with `310,000` iterations** and a random cryptographic salt to slow brute-force attacks massively.
+- The derived 256-bit key encrypts credentials using **`AES-GCM`** (authenticated encryption with a unique random IV per write), so tampering fails decryption loudly instead of returning garbage.
+- Clicking **Lock now** drops the in-memory `CryptoKey` immediately while leaving encrypted blobs inert on disk.
+
+### 3. Memory-Only Authentication Secrets
+Broker passwords, PINs, MPINs, and 6-digit TOTP codes entered inside the `BrokerSessionLoginDialog` **never touch `localStorage`, `IndexedDB`, or cookies**. They exist purely inside a transient React state variable during token exchange and are overwritten/cleared immediately afterward. Refresh tokens are explicitly excluded from persistence.
+
+### 4. Explicit Real-Money Safety Gate
+Live order execution is **OFF by default** inside both [Broker Settings](/options-terminal/routes/broker-settings) and [1Cliq Trade (`/one-cliq`)](/options-terminal/routes/one-cliq). Enabling real-money routing requires checking an explicit acknowledgement dialog, and hotkeys still enforce a **4-gate arming model** with **90-second auto-disarm** (disarming instantly on tab switch or window blur).
+
+## Hardening Checklist for Your Own Trading Machine
+
+1. Use **Encrypt with passphrase** (minimum 12+ character unique passphrase) or **Session-only** on shared devices.
+2. Enable **2FA / TOTP** directly at your broker and bind API access strictly to your dedicated **static IP** where supported.
+3. Never commit `.env` files, proxy tokens, or exported JSON backups containing live keys into public GitHub repositories.
+4. Regularly audit active broker sessions and rotate API keys if you ever switch laptops or networks.

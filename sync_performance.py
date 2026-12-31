@@ -28,7 +28,7 @@ DEFAULT_PORTFOLIO_DIR = ROOT_DIR / "portfolio_dashboard"
 DEFAULT_DAILY_PNL = DEFAULT_PORTFOLIO_DIR / "daily_pnl.json"
 DEFAULT_SANDBOX_DB = ROOT_DIR / "db" / "sandbox.db"
 DEFAULT_LATENCY_DB = ROOT_DIR / "db" / "latency.db"
-DEFAULT_OUTPUT = BASE_DIR / "data" / "performance.json"
+DEFAULT_OUTPUT = BASE_DIR / "public" / "data" / "performance.json"
 DEFAULT_API_URL = "http://127.0.0.1:5050/api/daily-pnl"
 CAPITAL_BUDGET = 3000000.0
 

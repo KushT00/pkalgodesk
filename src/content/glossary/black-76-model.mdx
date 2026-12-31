@@ -1,0 +1,11 @@
+---
+term: Black-76 Model
+shortDef: A pricing variant of Black-Scholes designed specifically for options on futures and forward contracts, eliminating explicit dividend estimation.
+category: Greeks
+indiaContext: "Ideal for Indian index options (NIFTY/BANKNIFTY/SENSEX) because put-call parity directly reveals the synthetic futures price for every expiry."
+watchOut: "Far-OTM illiquid strikes with wide bid-ask spreads can produce noisy implied volatilities regardless of pricing model."
+relatedTerms: ["implied-volatility", "gamma", "expected-move"]
+relatedModule: volatility-analytics
+---
+
+Using the **synthetic forward** implied by ATM Call and Put parity keeps IV smiles, Greeks, and probability metrics mathematically consistent across expiries.

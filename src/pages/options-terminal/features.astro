@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FeatureDirectory from '@/components/terminal/FeatureDirectory';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+---
+
+<BaseLayout
+  title="30-Route Options Terminal Feature Directory"
+  description="Searchable index of every page, workbench, chart, keyboard shortcut, and safety gate inside PK AlgoDesk Options Terminal."
+>
+  <section class="pk-stage">
+    <AmbientOrbs preset="editorial" />
+    <div class="site-shell py-14 sm:py-16 space-y-10">
+    <div class="space-y-3 max-w-[700px]">
+      <a href="/options-terminal" class="font-mono text-[11.5px] no-underline" style="color:var(--accent-ink);">← Back to Options Terminal</a>
+      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-bold tracking-[-0.032em] leading-[1.08] m-0">
+        Complete <em class="serif-em">30-route</em> feature directory.
+      </h1>
+      <p class="text-[15.5px] m-0" style="color:var(--fg-2);">
+        Every registered page, shell layer, badge, and shortcut verified directly from the PK AlgoDesk Options Terminal codebase.
+      </p>
+    </div>
+    <FeatureDirectory client:load />
+    </div>
+  </section>
+</BaseLayout>

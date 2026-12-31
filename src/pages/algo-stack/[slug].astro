@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('strategies');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.name} (${entry.data.code}) — Algo Stack`}
+  description={entry.data.summary}
+  ogType="article"
+>
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <article class="prose-shell py-12 sm:py-16 space-y-8">
+    <div class="space-y-4">
+      <a href="/algo-stack" class="font-mono text-[11.5px] no-underline" style="color:var(--accent-ink);">← Back to Algo Stack</a>
+      <div class="flex flex-wrap gap-2">
+        <span class="pk-badge pk-badge--accent">{entry.data.code}</span>
+        <span class={`pk-badge ${entry.data.status === 'Sandbox Active' ? 'pk-badge--warn' : 'pk-badge--info'}`}>{entry.data.status}</span>
+        <span class="pk-badge pk-badge--muted">{entry.data.branch}</span>
+      </div>
+      <h1 class="font-display text-[clamp(2rem,3.8vw,2.9rem)] font-bold tracking-[-0.03em] leading-[1.1] m-0">
+        {entry.data.name}
+      </h1>
+      <p class="text-[17px] leading-[1.6] m-0" style="color:var(--fg-2);">{entry.data.summary}</p>
+    </div>
+
+    <div class="pk-card p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-[12px]">
+      <div><div style="color:var(--fg-3);" class="text-[10px] uppercase">Markets</div><div class="mt-1 font-semibold">{entry.data.underlyings.join(', ')}</div></div>
+      <div><div style="color:var(--fg-3);" class="text-[10px] uppercase">Horizon</div><div class="mt-1 font-semibold">{entry.data.horizon}</div></div>
+      <div><div style="color:var(--fg-3);" class="text-[10px] uppercase">Risk Profile</div><div class="mt-1 font-semibold">{entry.data.riskProfile}</div></div>
+      <div><div style="color:var(--fg-3);" class="text-[10px] uppercase">Target Regime</div><div class="mt-1 font-semibold">{entry.data.targetRegime}</div></div>
+    </div>
+
+    <div class="pk-prose">
+      <Content />
+    </div>
+
+    <div class="pt-6 border-t flex flex-wrap gap-3" style="border-color:var(--hair-soft);">
+      <a href="/algo-stack/performance" class="pk-glow-btn"><span class="pk-glow-btn__face">View Sandbox Telemetry →</span></a>
+      <a href="/connect?topic=hni" class="pk-btn-glass">Discuss Custom Build</a>
+    </div>
+    </article>
+  </section>
+</BaseLayout>

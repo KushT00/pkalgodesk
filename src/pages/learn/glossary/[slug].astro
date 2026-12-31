@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('glossary');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const allTerms = await getCollection('glossary');
+const related = allTerms.filter((t) => entry.data.relatedTerms.includes(t.id));
+
+const termLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: entry.data.term,
+  description: entry.data.shortDef,
+  inDefinedTermSet: `${SITE.url}/learn/glossary`,
+};
+---
+
+<BaseLayout
+  title={`${entry.data.term} — F&O Quant Glossary`}
+  description={entry.data.shortDef}
+  jsonLd={termLd}
+>
+  <article class="prose-shell py-12 sm:py-16 space-y-8">
+    <div class="space-y-4">
+      <nav aria-label="Breadcrumb" class="font-mono text-[11.5px] flex gap-2" style="color:var(--fg-3);">
+        <a href="/learn" class="no-underline" style="color:var(--fg-3);">Learn</a>
+        <span>/</span>
+        <a href="/learn/glossary" class="no-underline" style="color:var(--fg-3);">Glossary</a>
+        <span>/</span>
+        <span style="color:var(--accent-ink);">{entry.data.category}</span>
+      </nav>
+      <span class="pk-badge pk-badge--accent">{entry.data.category}</span>
+      <h1 class="font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-[-0.03em] m-0">{entry.data.term}</h1>
+      <p class="text-[18px] leading-[1.6] m-0" style="color:var(--fg-2);">{entry.data.shortDef}</p>
+    </div>
+
+    {entry.data.formula && (
+      <div class="pk-card p-5 font-mono text-[13.5px] overflow-x-auto" style="color:var(--accent-ink);">
+        <span class="text-[10px] uppercase tracking-[0.09em] block mb-1" style="color:var(--fg-3);">Core Formula</span>
+        {entry.data.formula}
+      </div>
+    )}
+
+    <div class="pk-prose">
+      <Content />
+    </div>
+
+    {entry.data.indiaContext && (
+      <div class="pk-card p-5 space-y-1.5" style="box-shadow: inset 3px 0 0 var(--up-fill), var(--shadow-card);">
+        <div class="font-mono text-[10.5px] uppercase tracking-[0.08em]" style="color:var(--up);">Indian Market Context</div>
+        <p class="text-[14px] leading-[1.62] m-0" style="color:var(--fg-prose);">{entry.data.indiaContext}</p>
+      </div>
+    )}
+
+    {entry.data.watchOut && (
+      <div class="pk-card p-5 space-y-1.5" style="box-shadow: inset 3px 0 0 var(--dn-fill), var(--shadow-card);">
+        <div class="font-mono text-[10.5px] uppercase tracking-[0.08em]" style="color:var(--dn);">Watch Out</div>
+        <p class="text-[14px] leading-[1.62] m-0" style="color:var(--fg-prose);">{entry.data.watchOut}</p>
+      </div>
+    )}
+
+    <div class="pk-card p-5 space-y-4">
+      {entry.data.relatedModule && (
+        <div>
+          <a href={`/options-terminal/${entry.data.relatedModule}`} class="text-[13px] font-semibold no-underline" style="color:var(--accent-ink);">
+            See {entry.data.term} inside Options Terminal →
+          </a>
+        </div>
+      )}
+      {related.length > 0 && (
+        <div class="flex flex-wrap gap-2">
+          {related.map((r) => (
+            <a href={`/learn/glossary/${r.id}`} class="pk-badge pk-badge--muted no-underline !h-[26px] !px-3">{r.data.term}</a>
+          ))}
+        </div>
+      )}
+    </div>
+  </article>
+</BaseLayout>

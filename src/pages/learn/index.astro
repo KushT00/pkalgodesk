@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LearnCurriculum from '@/components/ui/LearnCurriculum';
+import PageWebGLBg from '@/components/three/PageWebGLBg';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+
+const terms = await getCollection('glossary');
+---
+
+<BaseLayout
+  title="Learn Indian F&O & Quant Basics"
+  description="Free curriculum bridging Options Terminal’s 7 paths, 16 lessons, 6 interactive simulators, and PK AlgoDesk’s crawlable F&O Quant Glossary."
+>
+  <section class="pk-stage pk-grid-bg border-b overflow-hidden" style="border-color:var(--hair-soft);">
+    <PageWebGLBg client:load preset="greek-waves" />
+    <AmbientOrbs preset="editorial" />
+    <div class="site-shell py-14 sm:py-16 space-y-5 relative z-10 max-w-[820px]">
+      <span class="pk-eyebrow">0x05 · Education Hub · Zero Hype</span>
+      <h1 class="font-display text-[clamp(2.2rem,4.4vw,3.4rem)] font-bold tracking-[-0.032em] leading-[1.06] m-0">
+        Learn options mechanics <em class="serif-em">from first principles.</em>
+      </h1>
+      <p class="text-[16px] leading-[1.65] m-0 max-w-[660px]" style="color:var(--fg-2);">
+        Expand any of the 7 curriculum tracks below to jump straight into matching glossary definitions — mirroring the 16-lesson syllabus inside PK AlgoDesk Options Terminal.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/learn/glossary" class="pk-glow-btn"><span class="pk-glow-btn__face">Open Glossary ({terms.length} Terms) →</span></a>
+        <a href="/research" class="pk-btn-glass">Read Engineering Guides</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <div class="site-shell py-12 sm:py-14">
+      <LearnCurriculum client:visible />
+    </div>
+  </section>
+</BaseLayout>

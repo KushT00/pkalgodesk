@@ -1,0 +1,12 @@
+---
+term: Volatility Risk Premium (VRP)
+shortDef: The spread between market-implied volatility (IV) priced into options and subsequent or recent realized volatility (RV/HV).
+category: Volatility
+formula: "VRP = Implied Volatility (IV) − Realized Volatility (RV)"
+indiaContext: "Short-volatility frameworks like iron condors and strangles earn their structural edge from positive VRP — but lose rapidly when sudden realized moves exceed implied pricing."
+watchOut: "Trailing VRP (IV − HV20) is observable today, whereas true forward VRP (IV − next 21d RV) is only known after the fact."
+relatedTerms: ["iv-rank", "iv-percentile", "expected-move"]
+relatedModule: volatility-analytics
+---
+
+VRP is essentially the **insurance markup** embedded inside option premiums. Positive VRP compensates writers for absorbing gap risk, sudden jumps, and margin stress.

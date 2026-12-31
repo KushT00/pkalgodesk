@@ -1,0 +1,26 @@
+---
+title: 1Cliq Trade, Paper Trading & Broker Vault
+group: Trade & Portfolio
+tagline: Safety-first execution deck with 4-gate arming, panic exits, realistic paper sandbox, 41 Indian broker adapters & AES-GCM encryption.
+badge: Beta
+routesCount: 5
+shortcuts: ["G T", "G P", "F6 × 2", "F7", "ESC"]
+highlights:
+  - "4-gate arming model, 90s auto-disarm on blur/tab hide, daily loss lock & double-tap F6 panic close"
+  - "Paper Trading sandbox with slippage, dated charges, beginner mode (blocks naked shorts) & kill switch"
+  - "Position Tracker with beta-weighted NIFTY delta, management hints & Spot × IV scenario matrix"
+  - "41 Indian broker adapters with AES-GCM 256-bit / PBKDF2-SHA256 310k-round local encrypted vault"
+order: 7
+---
+
+Execution speed means nothing without **safety guardrails**. PK AlgoDesk separates live execution readiness from simulated testing with crystal-clear state locks.
+
+## 1Cliq Trade Safety Architecture
+
+- **Explicit Arming:** Starts in `ONE-CLICK: OFF` safe mode; arms for only 90 seconds and auto-disarms on window blur, tab switch, or `Esc`.
+- **Entry-Only Loss Locks:** Tripped daily loss limits block new entries while keeping panic exits (`F6` × 2 Close All, `F7` Cancel All) active.
+- **Phase 1 Honesty:** Executes `PAPER` fills by default; never silently fakes a live order if live execution isn't explicitly enabled.
+
+## Local-First Broker Privacy
+
+Credentials stay inside your own browser, optionally encrypted with **AES-GCM 256-bit** (`PBKDF2-SHA256`, `310,000` rounds). API traffic routes through your local `127.0.0.1` proxy — PINs, MPINs, and TOTP secrets are memory-only per session.

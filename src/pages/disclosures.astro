@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+---
+
+<BaseLayout
+  title="Disclosures, Risk Notice & Privacy"
+  description="PK AlgoDesk educational disclaimer, non-SEBI registration statement, simulated/sandbox data provenance policy, and local-first privacy architecture."
+>
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <article class="prose-shell py-14 sm:py-16 space-y-6">
+    <span class="pk-eyebrow">Legal &amp; Transparency</span>
+    <h1 class="font-display text-[clamp(2rem,4vw,3rem)] font-bold m-0">Disclosures &amp; Risk Notice</h1>
+    <div class="pk-prose">
+      <h2>No Investment Advice / Non-SEBI Status</h2>
+      <p>
+        <strong>PK AlgoDesk</strong> (founded by Parshva Shah and Kush Tejani) is a financial technology and quantitative engineering initiative providing analytical software, educational articles, and bespoke technical infrastructure. <strong>PK AlgoDesk is not a SEBI-registered Investment Advisor, Research Analyst, or Portfolio Manager.</strong> Nothing on this website constitutes financial advice, a recommendation to buy or sell any security/derivative, or a solicitation of capital.
+      </p>
+      <h2>Derivatives Risk Disclosure</h2>
+      <p>
+        Trading Futures &amp; Options involves substantial risk of capital loss and is unsuitable for every investor. Historical market patterns, implied ranges, Greeks, and risk models do not eliminate gap risk, liquidity risk, or extreme tail events.
+      </p>
+      <h2>Simulated, Paper &amp; Backtested Reports</h2>
+      <p>
+        Every performance visualization carries explicit provenance labels (<code>Paper / Sandbox</code>, <code>Backtested</code>, or <code>Sample Data</code>). Simulated results have inherent limitations and do not represent actual live trading unless explicitly marked and independently verified.
+      </p>
+      <h2>Privacy &amp; Local-First Keys</h2>
+      <p>
+        Waitlist/inquiry submissions store entries locally unless a form backend endpoint is configured. Options Terminal is engineered around browser-local storage with optional AES-GCM 256-bit key encryption routed through a local <code>127.0.0.1</code> proxy.
+      </p>
+    </div>
+    </article>
+  </section>
+</BaseLayout>

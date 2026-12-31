@@ -1,0 +1,22 @@
+---
+name: Convexity Breakout Engine
+code: PK-BUY-03
+branch: Option Buying
+underlyings: ["NIFTY", "BANKNIFTY", "SENSEX"]
+horizon: "Intraday Momentum"
+status: Paper Testing
+summary: Asymmetric option buying module engineered to catch explosive volatility expansion moves and act as a natural tail hedge alongside short-premium books.
+riskProfile: Tight Stop-Loss
+targetRegime: "Trending expansion & gamma-flip breakouts"
+order: 3
+---
+
+## Why Option Buying Belongs in a Quant Stack
+
+Pure short-volatility portfolios shine during calm weeks — and bleed sharply during sudden macro shocks. **PK-BUY-03** operates selectively during low-compression breakouts, pairing tight predefined risk per trade with asymmetric upside convexity.
+
+## Execution Focus
+
+- Targets liquid ATM/near-OTM contracts to minimize bid-ask drag.
+- Hard daily stop-loss and cooldown locks prevent over-trading during sideways chop.
+- Evaluated jointly with the core portfolio to measure correlation reduction during sharp drawdowns.

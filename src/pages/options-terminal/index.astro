@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TerminalPeek from '@/components/terminal/TerminalPeek';
+import AppWalkthroughPlayer from '@/components/terminal/AppWalkthroughPlayer';
+import PageWebGLBg from '@/components/three/PageWebGLBg';
+import WaitlistForm from '@/components/ui/WaitlistForm';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+
+const modules = (await getCollection('terminal-modules')).sort((a, b) => a.data.order - b.data.order);
+
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'PK AlgoDesk Options Terminal',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web, Windows, macOS (Local Proxy)',
+  description: 'Local-first 30-route Indian F&O options analytics terminal covering Option Chain, OI Replay, GEX, Volatility Surface, Strategy Builder, Backtester, Paper Trading, and 41 broker adapters.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR', description: 'Early Access Waitlist' },
+};
+---
+
+<BaseLayout
+  title="Options Terminal — 30-Route Indian F&O Analytics Suite"
+  description="Local-first Indian options terminal with Option Chain, OI Analysis, Gamma Exposure (GEX), Black-76 Volatility Suite, Strategy Builder, Backtester, Paper Trading, CVD mode & 41 brokers."
+  jsonLd={appLd}
+>
+  <section class="pk-stage pk-grid-bg border-b overflow-hidden" style="border-color:var(--hair-soft);">
+    <PageWebGLBg client:load preset="oi-depth" />
+    <AmbientOrbs preset="showcase" />
+    <div class="site-shell py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center">
+            <img src="/brand/ot-logo-dark.png" alt="PK AlgoDesk Options Terminal" class="h-20 w-auto object-contain block ot-dark-logo" />
+            <img src="/brand/ot-logo-light.png" alt="PK AlgoDesk Options Terminal" class="h-20 w-auto object-contain hidden ot-light-logo" />
+          </div>
+          <span class="pk-badge pk-badge--accent">Flagship Product #01 · Early Access</span>
+        </div>
+
+        <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.036em] m-0">
+          PK AlgoDesk <em class="serif-em">Options Terminal.</em>
+        </h1>
+
+        <p class="text-[16.5px] leading-[1.65] max-w-[600px] m-0" style="color:var(--fg-2);">
+          A compact, macOS-inspired desktop-grade workspace built for <strong style="color:var(--fg);">Indian F&amp;O traders</strong>.
+          30 routes, live/sample provenance badges, <strong style="color:var(--fg);">CVD colour-blind accessibility</strong>,
+          and AES-GCM 256-bit local broker key encryption.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="#waitlist" class="pk-glow-btn">
+            <span class="pk-glow-btn__face">Join Early Access →</span>
+          </a>
+          <a href="/options-terminal/features" class="pk-btn-glass">
+            Explore All 30 Routes
+          </a>
+        </div>
+      </div>
+
+      <!-- Recorded Live Application Walkthrough Video (Replaces Static Pitch Video) -->
+      <div class="lg:col-span-5">
+        <AppWalkthroughPlayer client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Window Preview -->
+  <section class="pk-stage">
+    <AmbientOrbs preset="editorial" />
+    <div class="site-shell py-14 sm:py-16 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="pk-eyebrow">Inverse Theme Showcase</span>
+          <h2 class="font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-bold m-0">
+            Dark site shows <em class="serif-em">Light Terminal</em> — flip themes to compare.
+          </h2>
+        </div>
+      </div>
+      <TerminalPeek client:visible />
+
+      <!-- 4-Gate Safety & Shortcut Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
+        {[
+          { k: 'DEFAULT ARM', v: 'OFF · PAPER', s: '4-gate confirm before live routing', badge: 'pk-badge--warn' },
+          { k: 'PANIC EXIT', v: 'F6 / F7', s: 'One-key flatten & cancel open orders', badge: 'pk-badge--dn' },
+          { k: 'KEY VAULT', v: 'AES-GCM 256', s: 'Local device storage · zero cloud keys', badge: 'pk-badge--up' },
+          { k: 'PALETTE', v: 'CVD Mode', s: 'Global Blue/Orange color-blind safety', badge: 'pk-badge--info' },
+        ].map((g) => (
+          <div class="pk-card p-4 space-y-1.5">
+            <span class={`pk-badge ${g.badge} !h-[18px] !text-[9.5px] font-mono`}>{g.k}</span>
+            <div class="font-display text-[17px] font-bold" style="color:var(--fg);">{g.v}</div>
+            <div class="text-[12px]" style="color:var(--fg-2);">{g.s}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 Deep-Dive Module Cards -->
+  <section class="site-shell py-14 sm:py-16 space-y-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="space-y-1.5">
+        <span class="pk-eyebrow">9 Complete Workbenches</span>
+        <h2 class="font-display text-[clamp(1.65rem,2.8vw,2.35rem)] font-bold m-0">
+          Every workflow from <em class="serif-em">chain scan to journal.</em>
+        </h2>
+      </div>
+      <a href="/options-terminal/features" class="pk-btn-glass !min-h-[40px] !text-[13px]">All 30 routes &amp; screens →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {modules.map((m) => (
+        <a href={`/options-terminal/${m.id}`} class="pk-card pk-card-interactive p-6 no-underline flex flex-col justify-between gap-4 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10.5px] uppercase tracking-[0.08em]" style="color:var(--fg-3);">
+                {m.data.group} · {m.data.routesCount} pages
+              </span>
+              <span class={`pk-badge ${m.data.badge === 'Beta' ? 'pk-badge--warn' : m.data.badge === 'New' ? 'pk-badge--accent' : 'pk-badge--muted'}`}>
+                {m.data.badge}
+              </span>
+            </div>
+            <h3 class="font-display text-[18px] font-bold m-0 group-hover:text-[var(--accent-ink)] transition-colors" style="color:var(--fg);">
+              {m.data.title}
+            </h3>
+            <p class="text-[13px] leading-[1.6] m-0" style="color:var(--fg-2);">{m.data.tagline}</p>
+          </div>
+          <span class="text-[12.5px] font-semibold" style="color:var(--accent-ink);">Read deep-dive →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Privacy & Security Pillars -->
+  <section class="site-shell py-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {[
+        { title: '41 Indian Broker Adapters', desc: 'Dhan verified live + 40 Beta adapters including Kotak Neo, Zerodha, Angel One, Upstox, Fyers, Flattrade, Shoonya & more.' },
+        { title: 'AES-GCM 256-Bit Local Vault', desc: 'Optional on-device encryption (PBKDF2-SHA256, 310k rounds) routed strictly via 127.0.0.1. Zero PIN/TOTP persistence.' },
+        { title: 'Honest Sample Data Banners', desc: 'Every feed displays explicit Live, Delayed, Saved, Derived, or Sample badges — never blurring simulation with live quotes.' },
+      ].map((p) => (
+        <div class="pk-card p-6 space-y-2">
+          <h3 class="font-display text-[16.5px] font-bold m-0">{p.title}</h3>
+          <p class="text-[13.5px] leading-[1.6] m-0" style="color:var(--fg-2);">{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Waitlist Section -->
+  <section id="waitlist" class="site-shell py-14 sm:py-16">
+    <div class="pk-ticket">
+      <div class="pk-ticket__body space-y-4">
+        <span class="pk-eyebrow">Early Access Batch</span>
+        <h2 class="font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-bold m-0">
+          Reserve your spot for <em class="serif-em">Options Terminal v1.</em>
+        </h2>
+        <p class="text-[14px] m-0 max-w-[540px]" style="color:var(--fg-2);">
+          We onboard traders in focused batches with setup walkthroughs, sample-data sandbox access, and broker integration feedback loops.
+        </p>
+        <div class="pt-2 max-w-[540px]">
+          <WaitlistForm client:visible />
+        </div>
+      </div>
+      <div class="pk-ticket__stub">
+        <div class="space-y-2">
+          <div class="font-mono text-[10px] uppercase tracking-[0.12em]" style="color:var(--fg-3);">Keyboard First</div>
+          <div class="space-y-1.5 font-mono text-[11.5px]" style="color:var(--fg-2);">
+            <div class="flex justify-between"><span>Option Chain</span><kbd style="color:var(--accent-ink);">G C</kbd></div>
+            <div class="flex justify-between"><span>OI Analysis</span><kbd style="color:var(--accent-ink);">G O</kbd></div>
+            <div class="flex justify-between"><span>Volatility</span><kbd style="color:var(--accent-ink);">G V</kbd></div>
+            <div class="flex justify-between"><span>Gamma (GEX)</span><kbd style="color:var(--accent-ink);">G X</kbd></div>
+            <div class="flex justify-between"><span>Builder</span><kbd style="color:var(--accent-ink);">G S</kbd></div>
+            <div class="flex justify-between"><span>1Cliq Trade</span><kbd style="color:var(--accent-ink);">G T</kbd></div>
+          </div>
+        </div>
+        <div class="text-[11px] pt-4" style="color:var(--fg-3);">Education &amp; research only.</div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

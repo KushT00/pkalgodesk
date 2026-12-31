@@ -1,0 +1,76 @@
+---
+title: "Dealer Gamma Exposure (GEX) Explained for NIFTY & BANKNIFTY"
+subtitle: Why Call Walls pin markets, how Gamma Flip flips volatility regimes, and why Indian option chains need Seller View conventions.
+category: Options Mechanics
+publishedAt: Dec 29, 2026
+readTime: 10 min read
+coverImage: /blog/gex-gamma-walls.jpg
+coverCaption: Support walls, resistance walls, and the Gamma Flip equilibrium boundary mapped across strikes.
+featured: true
+tags: ["gex", "gamma-flip", "nifty", "banknifty", "oi"]
+relatedModules: ["gex-gamma-exposure", "oi-analysis"]
+relatedGlossary: ["gamma-exposure-gex", "gamma-flip", "call-wall-put-wall", "vanna-and-charm"]
+takeaways:
+  - "Positive Gamma dampens ranges; Negative Gamma accelerates breakouts and cascades."
+  - "Indian weekly chains require Seller View conventions rather than blindly copying US dealer-model signs."
+  - "Track intraday Call/Put wall drift, Vanna × ΔVIX, and HIRO hedging pressure instead of static morning screenshots."
+---
+
+If you have ever watched `NIFTY` stall within 15 points of a round strike all morning — and then violently sprint 200 points once it breaks a single level — you have watched **Gamma Exposure (GEX)** in action. Rather than treating Open Interest (OI) as vague "support/resistance," GEX translates strike-level positioning into **rupee hedging pressure**.
+
+## What GEX Actually Measures
+
+When large option writers sell Calls and Puts, they manage directional exposure by hedging with futures as spot price moves. [Gamma Exposure](/learn/glossary/gamma-exposure-gex) aggregates across every listed strike to estimate how much forced futures buying or selling appears for every **1% spot move**:
+
+```text
+Strike GEX (₹ Cr / 1% move) ≈ OI × Lot Size × Gamma × Spot² × 0.01 / 10⁷
+```
+
+Because **Gamma peaks at the money (ATM)** and explodes as days to expiry (DTE) approaches zero, a single heavily written weekly strike carries dramatically more intraday hedging impact than a far-dated monthly strike with similar OI.
+
+## Worked Illustrative Example (NIFTY)
+
+Suppose `NIFTY` trades at `24,500` (illustrative lot size `65`, rounded for intuition):
+
+| Strike | Type | OI (Contracts) | Gamma | Est. Δ per 1% Spot Move (+245 pts) | Hedging Interpretation |
+|---|---|---|---|---|---|
+| `24,800` | CE | `85,000` | `0.0012` | High call-side hedge demand | Overhead **Call Wall** magnet / cap |
+| `24,500` | CE+PE | `1,10,000` | `0.0021` | Peak sensitivity (ATM) | Rapid gamma pin on calm expiry days |
+| `24,200` | PE | `95,000` | `0.0011` | Strong downside cushion | Structural **Put Wall** support |
+
+*(Illustrative teaching numbers only — live strike gamma varies continuously with IV and DTE.)*
+
+If writers sit **net positive gamma** around `24,500`, a sudden +100-point rally forces them to sell futures or short more Calls to stay balanced, cooling momentum. Below the **[Gamma Flip](/learn/glossary/gamma-flip)**, the sign flips: losses accelerate on the short side, forcing defensive **selling into weakness**.
+
+## Positive vs Negative Gamma Regimes
+
+| Regime | Price Character | Forced Hedge Direction | Typical Trader Mistake |
+|---|---|---|---|
+| **Positive Gamma (Damping)** | Tight, mean-reverting ranges; fake breakouts | Sell rallies · Buy dips | Chasing every 30-pt breakout candle |
+| **Negative Gamma (Amplifying)** | Fast directional runs; wide intraday ranges | Buy highs · Sell lows | Averaging down naked short options |
+| **At Gamma Flip Boundary** | Choppy whipsaws turning abrupt | Sign reverses near flip | Freezing stops based on morning chart |
+
+## Why US-Style GEX Charts Often Mislead in India
+
+Most international GEX tutorials assume Wall Street dealers are **long Calls** (bought from yield-chasing overwriting funds) and **short Puts** (sold to institutions buying crash insurance). On NSE weekly index chains, heavy domestic, prop, and institutional **short strangle / straddle writing** dominates both Call and Put wings.
+
+That is why blindly importing US sign conventions flips resistance/support interpretations upside down. Inside PK AlgoDesk’s [GEX Route (`/gex`)](/options-terminal/routes/gex), the **`ConventionToggle`** separates:
+
+- **Seller View (India):** Treats Call OI and Put OI symmetrically from an option-writer risk frame.
+- **Dealer Model (US):** Applies the traditional customer-long-put / short-call assumption so you can compare research notes cleanly.
+
+## Beyond Static Gamma: Vanna, Charm & HIRO
+
+Static morning GEX misses two critical second-order flows:
+
+- **Vanna (`VEX`):** How delta shifts when **India VIX / IV changes**. A sharp post-event IV crush reduces put deltas, mechanically releasing supportive buying pressure (*vanna rally*).
+- **Charm (`CEX`):** How delta bleeds purely as **time passes toward 15:30 IST**. On calm expiry afternoons, OTM deltas collapse toward zero, often pulling price toward high-OI ATM strikes.
+- **Hedging Pressure (HIRO):** Tracks cumulative intraday `ΔOI × delta × lot × spot` flow rather than total frozen OI.
+
+## Three-Point Pre-Trade Checklist
+
+1. Check **Call Wall, Put Wall, and Gamma Flip** across *both* Nearest Expiry and All Expiries inside [`/gex`](/options-terminal/routes/gex).
+2. Watch the **Levels Through the Session** panel — a Call Wall retreating higher by 200 points intraday signals short covering, not rock-solid resistance.
+3. Cross-check against **OI Analysis (`/oi-analysis`)** buildup quadrants (`LB`/`SB`/`SC`/`LU`) and **Volatility Suite (`/volatility`)** skew before sizing.
+
+> Never treat a public OI wall as an iron floor. Public exchange feeds cannot distinguish customer buys from writes — GEX is a **regime framing tool**, never a guaranteed reversal signal.

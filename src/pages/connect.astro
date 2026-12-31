@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import InquiryForm from '@/components/ui/InquiryForm';
+import PageWebGLBg from '@/components/three/PageWebGLBg';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Connect With PK AlgoDesk"
+  description="Reach Parshva Shah and Kush Tejani for Options Terminal early access, custom algo engineering, HNI/desk discussions, or technical collaboration."
+>
+  <section class="pk-stage pk-grid-bg border-b overflow-hidden" style="border-color:var(--hair-soft);">
+    <PageWebGLBg client:load preset="carrier-wave" />
+    <AmbientOrbs preset="editorial" />
+    <div class="site-shell py-14 sm:py-16 space-y-4 relative z-10 max-w-[780px]">
+      <span class="pk-eyebrow">0x07 · Direct Engineering Channel</span>
+      <h1 class="font-display text-[clamp(2.2rem,4.4vw,3.4rem)] font-bold tracking-[-0.032em] leading-[1.06] m-0">
+        Connect for tools, custom algos &amp; <em class="serif-em">early access.</em>
+      </h1>
+      <p class="text-[16px] m-0" style="color:var(--fg-2);">
+        Pick the inquiry type below and share a concise summary of your workflow, broker setup, or questions.
+      </p>
+    </div>
+  </section>
+
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <div class="site-shell py-12 sm:py-14 space-y-10">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8">
+        <InquiryForm client:load />
+      </div>
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="pk-card p-6 space-y-3">
+          <h2 class="font-display text-[17px] font-bold m-0">Direct Channels</h2>
+          <div class="space-y-2 text-[13.5px]">
+            <div>
+              <span class="block text-[11px] font-mono uppercase" style="color:var(--fg-3);">Email</span>
+              <a href={`mailto:${SITE.email}`} class="font-mono no-underline" style="color:var(--accent-ink);">{SITE.email}</a>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-1.5">
+              {Object.entries(SITE.socials).map(([name, url]) => (
+                <a href={url} target="_blank" rel="noopener noreferrer" class="pk-badge pk-badge--muted capitalize no-underline !h-[26px] !px-3">
+                  {name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="pk-card p-6 space-y-2 text-[12.5px]" style="color:var(--fg-2);">
+          <strong style="color:var(--fg);">Important Note</strong>
+          <p class="m-0 leading-[1.6]">
+            PK AlgoDesk collaborates on software, research tooling, and systematic infrastructure. We do not offer advisory tips, guaranteed returns, or pooled portfolio management.
+          </p>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </section>
+</BaseLayout>

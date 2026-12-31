@@ -1,0 +1,69 @@
+---
+title: "Indian F&O Charges & STT Rates: How Taxes Quietly Eat Strategy Edge"
+subtitle: Why gross backtest curves mislead active traders — and how to audit brokerage, exchange fees, stamp duty, GST, and dated STT drag.
+category: Risk & Greeks
+publishedAt: Dec 26, 2026
+readTime: 9 min read
+coverImage: /blog/indian-fno-taxes.jpg
+coverCaption: "Layer by layer: how statutory taxes and brokerage peel slices off gross F&O returns."
+tags: ["stt", "charges", "taxes", "itr-3", "journal"]
+relatedModules: ["calculators-journal-alerts", "options-backtester"]
+relatedGlossary: ["exercise-stt", "span-and-elm-margin"]
+takeaways:
+  - "Brokerage is often the smallest slice — STT, GST, exchange fees, and stamp duty compound aggressively."
+  - "Always compare Gross vs Net equity curves; fee drag above 40% warrants structural rethinking."
+  - "Use dated statutory rate tables (incl. 1 Apr 2026 STT rules) and verify ICAI 2022 F&O turnover."
+---
+
+A strategy that makes `+₹1,000` gross per round-trip with a comfortable 45% win rate can look impressive in a naive spreadsheet — until **brokerage, STT, GST, SEBI turnover fees, exchange transaction charges, and state stamp duty** quietly convert a profitable edge into a slow bleed.
+
+Zero-commission illusions rarely survive 500 trades.
+
+## The Six Layers of Indian F&O Transaction Cost
+
+Every time you click Buy or Sell on an NSE/BSE options contract, up to six distinct line items apply:
+
+| Component | Who Collects It | Applied On | Why Traders Underestimate It |
+|---|---|---|---|
+| **Brokerage** | Broker (`₹20/order` or % plan) | Executed order | Flat `₹20` looks cheap — until you fire 4-leg condors daily |
+| **STT** | Central Government | Sell-side premium (or exercise) | Scales steeply with higher premiums & post-2024/2026 hikes |
+| **Exchange Txn Charge** | NSE / BSE | Total premium turnover | Higher on options than equity cash |
+| **GST (18%)** | Central / State Govt | Brokerage + Exchange + SEBI fees | Often omitted in quick mental math |
+| **Stamp Duty** | State Govt (unified) | Buy-side turnover | Tiny per lot, adds up over scalpers' annual volume |
+| **SEBI Turnover Fee** | SEBI | Total turnover (`₹10/Cr`) | Small individually, mandatory for exact ledger reconciliation |
+
+## Worked Cost-Drag Reality Check
+
+Imagine an intraday `NIFTY` trader firing **4 round-trip orders per session** (entry + exit on a 2-leg strangle) across **220 trading days/year**:
+
+- **Total legs executed:** `880` entries + `880` exits = `1,760` orders/year.
+- At flat `₹20/order`, **brokerage alone** = `₹35,200/year`.
+- Layer on NSE transaction charges, STT (incl. dated statutory hikes such as the **1 April 2026 STT revision**), GST (`18%` on fees), and stamp duty — plus just **₹0.50/unit slippage** — and total friction easily crosses **₹1.1L–₹2.2L/year on just a single-lot active desk**.
+
+If your gross system generated `+₹1.6L` before friction, **over 68% of your alpha went straight to market plumbing** — leaving massive drawdown risk for trivial net reward.
+
+## Why You Must Plot Gross vs Net Equity Curves
+
+Inside PK AlgoDesk’s [Trade Journal (`/journal`)](/options-terminal/routes/journal), importing CSV tradebooks from `Zerodha`, `Dhan`, `Upstox`, or `Angel One` runs strictly inside your browser (zero cloud upload!) and renders **two curves simultaneously**:
+
+1. **Gross Cumulative P&L** — proves whether your raw market hypothesis has any edge.
+2. **Net Cumulative P&L** — proves whether that edge survives Indian statutory costs.
+
+Whenever **total charges exceed 40% of gross profits**, our Journal highlights an **"Eaten by charges"** warning — a clear signal to reduce over-trading, widen target wings, shift further out along DTE, or improve order execution discipline.
+
+## Understanding ICAI 2022 F&O Turnover for ITR-3
+
+Many new F&O traders panic assuming total contract value equals taxable turnover. Under **ICAI's 2022 guidance note** for non-speculative F&O business income:
+
+- **Turnover = sum of absolute profit and absolute loss** on each closed contract (favorable + unfavorable differences combined), *not* notional strike × lot size.
+- **Options premium received** is treated cleanly per ICAI guidance alongside squared-off differences.
+- Expenses such as brokerage, STT, GST, charting data, and hardware depreciation can typically be documented cleanly against net business income.
+
+> Always confirm exact tax classification, presumptive rules, and audit thresholds with a qualified Chartered Accountant — our [Journal Turnover Card](/options-terminal/routes/journal) exports a clean CSV reconciliation sheet purely to make that conversation fast and accurate.
+
+## Practical Checklist to Cut Fee Drag
+
+1. Run your proposed leg count inside the [8-in-1 Charges Calculator (`/calculators`)](/options-terminal/routes/calculators) before trading live.
+2. Prefer **single-adjustment structural positions** over frantic 20-order-per-day scalping unless your measured gross edge easily covers friction.
+3. Audit **slippage vs mid-quote** alongside statutory taxes inside the [Options Backtester (`/backtest`)](/options-terminal/routes/backtest).
+4. Never forget the **ITM Exercise STT trap** on expiry afternoons.

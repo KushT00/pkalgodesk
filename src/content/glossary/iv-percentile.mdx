@@ -1,0 +1,12 @@
+---
+term: IV Percentile (IVP)
+shortDef: The percentage of trading days over the past year on which implied volatility closed strictly below today’s level.
+category: Volatility
+formula: "IVP = (Days with IV < IV_now ÷ Total Lookback Days) × 100"
+indiaContext: "Generally more robust than IV Rank for NIFTY and India VIX because a single one-day crash spike doesn’t distort the entire year’s percentile distribution."
+watchOut: "Always confirm the exact lookback window (252 trading days vs 30/90-day bhavcopy history) when comparing across platforms."
+relatedTerms: ["iv-rank", "implied-volatility", "volatility-risk-premium"]
+relatedModule: volatility-analytics
+---
+
+If `IVP = 82%`, implied volatility was **lower** than today on 82% of sessions in the past year — indicating rich option premiums relative to normal conditions.

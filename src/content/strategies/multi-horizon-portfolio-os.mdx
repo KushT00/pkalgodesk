@@ -1,0 +1,24 @@
+---
+name: Multi-Horizon Rolling Portfolio OS
+code: PK-OS-01
+branch: Multi-Horizon Portfolio
+underlyings: ["NIFTY", "SENSEX"]
+horizon: "W0 → M2 Rolling"
+status: Sandbox Active
+summary: Flagship four-desk derivatives portfolio architecture balancing tactical intraday flows, rolling theta harvesting, and tail convexity without relying on single-candle predictions.
+riskProfile: Dynamic Hedged
+targetRegime: "All-weather with VIX-calibrated sizing"
+order: 1
+---
+
+## Architectural Overview
+
+Rather than treating options as isolated directional bets, **PK-OS-01** divides exposure across six rolling expiry buckets (`W0`, `W1`, `W2`, `W3`, `M1`, `M2`) managed by four cooperating Python engines sharing live risk state.
+
+## Why Rolling Horizons Matter
+
+- **Smooth Gamma Transition:** Near-expiry noise stays isolated inside tactical intraday desks while core theta exposure sits further out in time.
+- **Continuous Pipeline:** When `W0` settles every week, `W1` steps forward cleanly without abrupt flat-book restarts.
+- **Margin-Aware Risk Controls:** Automated hedge placement, butterfly structural repairs, and hard daily drawdown guardrails keep portfolio utilization disciplined.
+
+> **Disclosure:** Specific strike selection formulas, rebalancing cadence, and threshold grids remain proprietary. Sandbox EOD telemetry is tracked openly under [Sandbox Telemetry](/algo-stack/performance).

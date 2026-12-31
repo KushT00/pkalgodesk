@@ -1,0 +1,12 @@
+---
+term: Expected Move
+shortDef: The market-implied 1-standard-deviation price range for an underlying until expiry, derived either from ATM implied volatility or the ATM straddle price.
+category: Volatility
+formula: "EM (1σ) ≈ Spot × IV × √(DTE ÷ 365)   |   Straddle Rule ≈ Straddle × 0.85"
+indiaContext: "Useful for choosing short strangle/condor strikes outside ±1σ and evaluating whether earnings straddles overprice or underprice stock moves."
+watchOut: "A 1σ band corresponds to ~68.3% probability only under lognormal assumptions — fat tails and gap events happen more often than textbook bell curves imply."
+relatedTerms: ["implied-volatility", "short-straddle", "max-pain"]
+relatedModule: volatility-analytics
+---
+
+Comparing `IV 1σ` alongside `0.85 × ATM Straddle` highlights skew effects and intraday premium richness directly on the dashboard.

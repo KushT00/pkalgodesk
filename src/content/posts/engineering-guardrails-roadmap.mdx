@@ -1,0 +1,42 @@
+---
+title: Engineering Guardrails & Our 2027 PK AlgoDesk Roadmap
+subtitle: From a local-first 30-route Options Terminal to desktop/mobile companions and expanded Algo Stack research.
+category: Future Roadmap
+publishedAt: Dec 16, 2026
+readTime: 8 min read
+coverImage: /blog/guardrails-roadmap.jpg
+coverCaption: Ascending phased milestones framed by hard execution safety guardrails.
+tags: ["roadmap", "safety", "guardrails", "vision"]
+relatedModules: ["one-cliq-paper-trading", "options-backtester"]
+relatedGlossary: ["span-and-elm-margin", "exercise-stt"]
+takeaways:
+  - "Every execution feature ships behind explicit arming, auto-disarm timers, and entry-only loss locks."
+  - "Paper, sandbox, backtested, and live datasets carry unmistakable provenance badges."
+  - "Our roadmap progresses from Options Terminal v1 to native desktop/mobile companion apps."
+---
+
+In algorithmic trading software, **a single unchecked bug can erase months of disciplined work in 10 seconds**. That is why every feature we ship at PK AlgoDesk follows one non-negotiable engineering rule: *if a workflow can silently place an unintended order, it does not ship without a deterministic lock.*
+
+## Five Non-Negotiable Safety Guardrails
+
+| Guardrail | Implementation in PK AlgoDesk | Problem Prevented |
+|---|---|---|
+| **Default OFF & PAPER** | [`/one-cliq`](/options-terminal/routes/one-cliq) boots disarmed & simulated | Accidental fat-finger live orders |
+| **4-Gate Arming + 90s Auto-Disarm** | Explicit toggle, timer expiry, tab-blur disarm, `Esc` kill | Leaving hotkeys armed while reading messages |
+| **Entry-Only Loss Locks** | Daily drawdown caps freeze fresh entries; `F6`/`F7` stay live | Revenge trading while keeping panic exits working |
+| **Stale-Quote Refusal** | `>10s` tick staleness badge + feed heartbeat alert | Trading blind on a frozen broker socket |
+| **Local AES-GCM Vault** | Keys encrypted client-side via `127.0.0.1` proxy | Centralized cloud key leaks |
+
+## Why Panic Controls Always Stay Unlocked
+
+Notice an important subtlety in [1Cliq Trade (`/one-cliq`)](/options-terminal/routes/one-cliq): when a trader hits `LOCKED_BY_MTM_LOSS` or `LOCKED_BY_DAILY_LOSS_LIMIT`, **only new risk-increasing entries are locked**. Emergency **`F6` Close All (double-tap within 2s)** and **`F7` Cancel All** remain armed and immediately available at all times. Risk controls should protect you *from adding fuel*, never trap you inside an open burning position!
+
+## Phased 2026–2027 Engineering Roadmap
+
+1. **Chapter 01 · Options Terminal v1 Early Access (Active):** Hardening all 30 routes, expanding real broker verification beyond Dhan across our 41 adapter specifications, and onboarding initial trader batches with guided walkthroughs.
+2. **Chapter 02 · Algo Stack Research Expansion (Building):** Publishing structured methodology dossiers, regime breakdowns, and continuously synced `Paper / Sandbox EOD` logs across NIFTY, BANKNIFTY, and SENSEX families.
+3. **Chapter 03 · Native Desktop Companion (Planned):** Packaging the local proxy + terminal UI into signed Windows and macOS installers with zero CLI setup.
+4. **Chapter 04 · Mobile Risk & Alerts App (Planned):** Lightweight read-first companion focused on MTM telemetry, expiry countdowns, wall-shift alerts, and remote kill-switch notifications (never cluttered phone scalping!).
+5. **Chapter 05 · Modular API & Custom Client Portal (Future):** Private dashboards and observability consoles tailored for desks and HNI custom algo collaborations.
+
+Explore the full interactive timeline on [Roadmap](/roadmap) or join the [Options Terminal Early Access Waitlist](/options-terminal#waitlist).

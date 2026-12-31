@@ -1,0 +1,69 @@
+---
+title: "0DTE Expiry Day in India: VWAP Settlement, 2% ELM & the Exercise STT Trap"
+subtitle: Three mechanical NSE/BSE expiry-day rules that silently catch options traders off guard after 15:00 IST.
+category: Options Mechanics
+publishedAt: Dec 28, 2026
+readTime: 9 min read
+coverImage: /blog/expiry-0dte-decay.jpg
+coverCaption: Non-linear final-hour theta decay into the 15:00–15:30 IST settlement averaging window.
+tags: ["0dte", "expiry-day", "vwap", "stt", "elm"]
+relatedModules: ["option-chain", "calculators-journal-alerts"]
+relatedGlossary: ["exercise-stt", "span-and-elm-margin", "theta", "short-straddle"]
+takeaways:
+  - "Final settlement uses the 15:00–15:30 IST weighted average, NOT the last traded 15:30 tick."
+  - "Expiry day removes calendar margin benefits and adds an extra 2% ELM on short index options."
+  - "Never leave thin ITM long options open to auto-exercise without checking the Exercise STT calculator."
+---
+
+On expiry day, **market microstructure rules matter as much as price direction**. Thousands of otherwise well-planned trades shrink, slip into margin penalty, or suffer surprise tax bills between `14:30` and `15:30 IST` purely because traders treat expiring contracts like regular mid-week options.
+
+## 1. The 15:00–15:30 IST Settlement Averaging Window
+
+Indian index derivatives do **not** settle at the last traded candle at `15:30:00`. Final settlement is derived from the **closing weighted average price across the final 30 minutes (`15:00–15:30 IST`)**.
+
+**Why this surprises traders:**
+- Suppose `NIFTY` averages `24,485` from `15:00` to `15:25`, then rips to `24,520` in the last 3 minutes.
+- The **weighted average settlement** lands closer to `24,491`, **not** `24,520`.
+- Traders staring at a `24,500 CE` flickering at ₹18 assuming it finishes ITM may watch intrinsic value settle at **zero**.
+
+Inside PK AlgoDesk’s [Expiry Day Desk (`/expiry-day`)](/options-terminal/routes/expiry-day), the 1-second IST countdown highlights the `15:00–15:30` window distinctly along the progress bar so you track remaining averaging time accurately.
+
+## 2. Extra 2% Expiry-Day ELM & Lost Calendar Benefit
+
+On expiry day, exchanges apply two strict capital buffers:
+
+| Rule | Normal Session | Expiry Day (Expiring Contract) | Practical Impact |
+|---|---|---|---|
+| **Extreme Loss Margin (ELM)** | Standard baseline | **+2% extra ELM** on short index options | Higher margin blocked per naked/short leg |
+| **Calendar Spread Benefit** | Lower combined margin | **Removed** for expiring legs | Short weekly + long monthly suddenly spikes margin |
+| **Intraday Peak Snapshot** | Random exchange checks | Same, with tighter liquidity | Auto-square-off risk if account buffer is razor-thin |
+
+*Example (illustrative):* A trader holding a short `NIFTY 24,500 CE` hedged only with next week's `24,500 CE` enjoys comfortable calendar margin on Monday. By Tuesday expiry morning, the exchange drops the calendar offset and piles on `+2% ELM` (~`₹32,000+` extra notional buffer per lot depending on spot) — triggering forced RMS square-offs at the worst possible moment.
+
+## 3. The ITM Long Option Exercise STT Trap
+
+This is arguably the single costliest beginner mistake in Indian F&O. When you **sell to square off** a long option before `15:30 IST`, STT applies **only to the option premium**. If you **let an ITM long option expire**, STT applies to the **entire intrinsic value** — or historically on notional strike value in certain older rules — creating a massive drag when an option finishes just barely ITM!
+
+Read the full breakdown in our [Exercise STT glossary guide](/learn/glossary/exercise-stt) and verify exact rupee scenarios inside the [Calculators Suite (`/calculators`)](/options-terminal/routes/calculators).
+
+### Illustrative Comparison (1 Lot Long Call)
+
+- You buy `NIFTY 24,500 CE` (lot `65`). Spot settles at `24,504` (only `4` pts ITM = `₹260` gross intrinsic value).
+- Closing at `₹3.80` market bid pays tiny STT purely on `₹247` premium.
+- Letting it auto-exercise exposes you to **high exercise STT on settlement intrinsic/contract mechanics** — wiping out your remaining value or leaving you **net negative** on a technically winning contract!
+
+*(Remember: Stock options in India carry **physical delivery** obligations — an ITM long stock option requires full share purchase cash, multiplying risk dramatically.)*
+
+## 4. Non-Linear Theta Burn & Gamma Cliffs
+
+In the final two hours of a 0DTE session:
+- ATM options carry extreme **Gamma** — a 60-point move doubles or halves premiums in minutes.
+- Selling far-OTM "pennies" (`₹2–₹5`) collects trivial reward while exposing you to **50×–100×** adverse jumps during late-afternoon institutional rebalancing.
+
+## Clean Expiry-Day Closing Checklist
+
+1. Confirm whether your symbol is **cash-settled index** or **physically settled stock**.
+2. Switch to **Fixed K₀** mode on [`/expiry-day`](/options-terminal/routes/expiry-day) to inspect true constant-IV decay vs market premium.
+3. Audit margin utilization **before 12:00 IST** accounting for `+2% ELM` and lost calendar offsets.
+4. Set an alert on [`/alerts`](/options-terminal/routes/alerts) for `14:45 IST` to decide deliberately whether to square off thin ITM long legs **before** the close.
+5. Check **NIFTY (Tuesday) vs SENSEX (Thursday)** side-by-side rules whenever switching exchanges.

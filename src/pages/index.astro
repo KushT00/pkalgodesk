@@ -1,0 +1,411 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import HeroVolBackground, { HeroSurfaceDock } from '@/components/three/HeroVolBackground';
+import ExpiryMatrix3D from '@/components/three/ExpiryMatrix3D';
+import TerminalPeek from '@/components/terminal/TerminalPeek';
+import DeskLifecycle from '@/components/ui/DeskLifecycle';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+import FlipClock from '@/components/ui/FlipClock';
+import FaqAccordion from '@/components/ui/FaqAccordion';
+import MarketTickerMarquee from '@/components/ui/MarketTickerMarquee.astro';
+import StrategyGlyphStrip from '@/components/ui/StrategyGlyphStrip.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0))
+  .slice(0, 3);
+
+let perf = { total_net_pnl: 0, win_rate: 0, total_days_count: 0, exported_at_display: 'EOD Sync', capital_budget: 3000000 };
+try {
+  const raw = fs.readFileSync(path.join(process.cwd(), 'public/data/performance.json'), 'utf-8');
+  perf = JSON.parse(raw);
+} catch {}
+
+const fmtINR = (v: number) => `₹${Math.abs(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: SITE.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="PK AlgoDesk — Quant Research, Options Terminal & Systematic Infrastructure"
+  description="Engineering-led Indian FinTech & Quant Lab founded by Parshva Shah and Kush Tejani. Explore PK AlgoDesk Options Terminal (30 routes), Algo Stack strategies, custom algo engineering & research."
+  jsonLd={faqLd}
+>
+  <!-- 1. HERO BAND (Full-Bleed Live WebGL Volatility Surface + Blueprint Grid + Orbs) -->
+  <section class="pk-stage pk-grid-bg border-b overflow-hidden min-h-[590px] lg:min-h-[650px] flex flex-col justify-center pb-14" style="border-color:var(--hair-soft);">
+    <HeroVolBackground client:load />
+    <AmbientOrbs preset="hero" />
+
+    <div class="site-shell py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+      <div class="lg:col-span-7 space-y-6 reveal-rise">
+        <div class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.09em]"
+          style="background:var(--accent-wash); color:var(--accent-ink); backdrop-filter:blur(10px); box-shadow: inset 0 0 0 1px var(--accent-edge);">
+          <span class="pk-pulse-dot"></span>
+          0x01 · Indian F&amp;O Quant Lab
+        </div>
+
+        <h1 class="font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.038em] m-0">
+          Quantitative tools &amp; algos, built <em class="serif-em">without guesswork.</em>
+        </h1>
+
+        <p class="text-[16.5px] sm:text-[18px] leading-[1.62] max-w-[560px] m-0" style="color:var(--fg-2);">
+          PK AlgoDesk builds local-first derivatives analytics, disciplined systematic trading infrastructure, and honest
+          quantitative research for <strong style="color:var(--fg);">NIFTY, BANKNIFTY, SENSEX</strong> &amp; Indian F&amp;O markets.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="/options-terminal" class="pk-glow-btn">
+            <span class="pk-glow-btn__face">
+              Explore Options Terminal
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+          <a href="/algo-stack" class="pk-btn-glass">
+            See Algo Stack
+          </a>
+        </div>
+
+        <p class="text-[11.5px] font-mono pt-1 m-0" style="color:var(--fg-3);">
+          Founded by Parshva Shah &amp; Kush Tejani · Technology &amp; Education (Non-SEBI Advisory)
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 flex lg:justify-end items-end">
+        <HeroSurfaceDock client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Frosted-Glass Sample Tape Capsule (Replaces Flat Bar & Metric Strip) -->
+  <MarketTickerMarquee />
+
+  <!-- Subtle Payoff Archetype Quant Glyph Strip -->
+  <StrategyGlyphStrip />
+
+  <!-- 2. BRANCH ECOSYSTEM BENTO GRID -->
+  <section class="pk-stage">
+    <AmbientOrbs preset="ecosystem" />
+    <div class="site-shell py-16 sm:py-20 space-y-10">
+    <div class="max-w-[680px] space-y-2.5">
+      <span class="pk-eyebrow">Modular Ecosystem · Built to Expand</span>
+      <h2 class="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold tracking-[-0.03em] leading-[1.08] m-0">
+        Every branch built for the <em class="serif-em">job it serves.</em>
+      </h2>
+      <p class="text-[15.5px] m-0" style="color:var(--fg-2);">
+        From real-time options analytics to multi-horizon systematic research and bespoke client automation.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
+      <!-- Flagship Options Terminal -->
+      <a href="/options-terminal" class="lg:col-span-7 pk-card pk-card-interactive p-6 sm:p-8 no-underline flex flex-col justify-between gap-6 group">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center h-20">
+              <img src="/brand/ot-logo-dark.png" alt="PK AlgoDesk Options Terminal" class="h-20 w-auto object-contain block ot-dark-logo" />
+              <img src="/brand/ot-logo-light.png" alt="PK AlgoDesk Options Terminal" class="h-20 w-auto object-contain hidden ot-light-logo" />
+            </div>
+            <span class="pk-badge pk-badge--accent">Flagship Launch · Early Access</span>
+          </div>
+          <div>
+            <h3 class="font-display text-[22px] font-bold tracking-[-0.025em] m-0 group-hover:text-[var(--accent-ink)] transition-colors" style="color:var(--fg);">
+              Local-first 30-route Indian F&amp;O analytics suite
+            </h3>
+            <p class="text-[14.5px] leading-[1.62] mt-2 mb-0" style="color:var(--fg-2);">
+              A macOS-pro, local-first Indian F&amp;O terminal uniting 30 routes: Option Chain, OI Replay, GEX/VEX/CEX,
+              Black-76 Volatility Surface, 10-leg Strategy Builder, Web Worker Backtester, Paper Trading, and AES-GCM encrypted
+              connections for 41 brokers.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color:var(--hair-soft);">
+          <div class="flex flex-wrap gap-1.5">
+            {['Option Chain', 'GEX', 'Vol Suite', 'Backtester', 'CVD Mode'].map((t) => (
+              <span class="pk-badge pk-badge--muted">{t}</span>
+            ))}
+          </div>
+          <span class="text-[13px] font-semibold" style="color:var(--accent-ink);">Explore →</span>
+        </div>
+      </a>
+
+      <!-- Algo Stack -->
+      <a href="/algo-stack" class="lg:col-span-5 pk-card pk-card-interactive p-6 sm:p-8 no-underline flex flex-col justify-between gap-6 group">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <img src="/brand/algo-stack-icon.png" alt="Algo Stack AS monogram" class="h-12 w-12 rounded-[13px] object-cover" style="box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);" width="48" height="48" />
+            <span class="pk-badge pk-badge--up">Quant Branch</span>
+          </div>
+          <div>
+            <h3 class="font-display text-[22px] font-bold tracking-[-0.025em] m-0 group-hover:text-[var(--accent-ink)] transition-colors" style="color:var(--fg);">
+              Algo Stack
+            </h3>
+            <p class="text-[14px] leading-[1.6] mt-2 mb-0" style="color:var(--fg-2);">
+              Our in-house systematic research sleeves across option selling, option buying, indicator-filtered models,
+              and index futures — documented with risk bands, not secret parameters.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t" style="border-color:var(--hair-soft);">
+          <span class="font-mono text-[11.5px]" style="color:var(--fg-3);">NIFTY · BANKNIFTY · SENSEX</span>
+          <span class="text-[13px] font-semibold" style="color:var(--accent-ink);">View stack →</span>
+        </div>
+      </a>
+
+      <!-- Custom Algos -->
+      <a href="/custom-algos" class="lg:col-span-6 pk-card pk-card-interactive p-6 sm:p-7 no-underline flex flex-col justify-between gap-4 group">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="pk-eyebrow">03 · Engineering Services</span>
+            <span class="pk-badge pk-badge--info">Retail · Desk · HNI</span>
+          </div>
+          <h3 class="font-display text-[20px] font-bold m-0 group-hover:text-[var(--accent-ink)] transition-colors" style="color:var(--fg);">
+            Custom Algo Engineering
+          </h3>
+          <p class="text-[13.5px] leading-[1.6] m-0" style="color:var(--fg-2);">
+            Turn your rule-based trading hypothesis into resilient automated infrastructure — discovery, honest backtest,
+            static-IP execution tunnel, risk guardrails, and telemetry dashboards.
+          </p>
+        </div>
+        <span class="text-[13px] font-semibold" style="color:var(--accent-ink);">Start a scope →</span>
+      </a>
+
+      <!-- Future Chapters / Roadmap -->
+      <a href="/roadmap" class="lg:col-span-6 pk-card pk-card-interactive p-6 sm:p-7 no-underline flex flex-col justify-between gap-4 group">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="pk-eyebrow">04 · Open Architecture</span>
+            <span class="pk-badge pk-badge--muted">2027 Chapters</span>
+          </div>
+          <h3 class="font-display text-[20px] font-bold m-0 group-hover:text-[var(--accent-ink)] transition-colors" style="color:var(--fg);">
+            Desktop, Mobile &amp; Future Chapters
+          </h3>
+          <p class="text-[13.5px] leading-[1.6] m-0" style="color:var(--fg-2);">
+            Designed as an extensible hub ready for our native desktop companion, mobile alerts app, expanded Algo Stack
+            reports, and deep educational libraries.
+          </p>
+        </div>
+        <span class="text-[13px] font-semibold" style="color:var(--accent-ink);">View roadmap →</span>
+      </a>
+    </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE OPTIONS TERMINAL PEEK (Inverse Theme Capture Pairing) -->
+  <section class="pk-stage">
+    <AmbientOrbs preset="showcase" />
+    <div class="site-shell py-14 sm:py-16 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-[660px] space-y-2">
+          <span class="pk-eyebrow">Inside the Terminal · Inverse Theme Showcase</span>
+          <h2 class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-[-0.028em] m-0">
+            Desktop-grade F&amp;O analytics, <em class="serif-em">locally private.</em>
+          </h2>
+          <p class="text-[13.5px] m-0" style="color:var(--fg-2);">
+            Automatically contrasts our Dark website with <strong style="color:var(--fg);">Light Terminal</strong> captures — and flips to <strong style="color:var(--fg);">Dark Terminal</strong> captures in Light Mode.
+          </p>
+        </div>
+        <a href="/options-terminal/features" class="pk-btn-glass !min-h-[40px] !text-[13px]">
+          Browse all 30 routes →
+        </a>
+      </div>
+      <TerminalPeek client:visible />
+    </div>
+  </section>
+
+  <!-- 3B. 5-STEP QUANT DESK LIFECYCLE -->
+  <section class="site-shell py-12 sm:py-14 space-y-7">
+    <div class="max-w-[640px] space-y-2">
+      <span class="pk-eyebrow">Systematic Workflow · 5 Gates</span>
+      <h2 class="font-display text-[clamp(1.7rem,2.9vw,2.35rem)] font-bold tracking-[-0.028em] m-0">
+        From raw option chain to <em class="serif-em">honest ledger.</em>
+      </h2>
+    </div>
+    <DeskLifecycle client:visible />
+  </section>
+
+  <!-- 4. 3D ROLLING HORIZON MATRIX (V2 Architectural Slabs) -->
+  <section class="pk-stage">
+    <AmbientOrbs preset="horizons" />
+    <div class="site-shell py-14 sm:py-16 space-y-8">
+      <div class="max-w-[640px] space-y-2">
+        <span class="pk-eyebrow">Portfolio OS Philosophy</span>
+        <h2 class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-[-0.028em] m-0">
+          Think in <em class="serif-em">rolling horizons,</em> not lucky candles.
+        </h2>
+      </div>
+      <ExpiryMatrix3D client:visible />
+    </div>
+  </section>
+
+  <!-- 5. PERFORATED DESK TICKET (SANDBOX TELEMETRY) + FLIPCLOCK -->
+  <section class="site-shell py-14 sm:py-16 space-y-6">
+    <div class="pk-ticket">
+      <div class="pk-ticket__body space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="pk-badge pk-badge--warn">Paper / Sandbox EOD Sync</span>
+          <span class="font-mono text-[11px]" style="color:var(--fg-3);">Updated {perf.exported_at_display}</span>
+        </div>
+        <div>
+          <h2 class="font-display text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold tracking-[-0.025em] m-0">
+            Transparent engineering telemetry — honestly labelled.
+          </h2>
+          <p class="text-[14px] mt-2 mb-0 max-w-[600px]" style="color:var(--fg-2);">
+            Tracked from local <code>sandbox.db</code> via <code>sync_performance.py</code> on a ₹{(perf.capital_budget / 100000).toFixed(0)}L
+            framework. We never disguise simulated or sandbox numbers as audited live profits.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-8 pt-2 font-mono tabular">
+          <div>
+            <div class="text-[10.5px] uppercase tracking-wider" style="color:var(--fg-3);">Cumulative Sandbox P&amp;L</div>
+            <div class="text-[24px] font-semibold mt-0.5" style="color:var(--up);">+{fmtINR(perf.total_net_pnl)}</div>
+          </div>
+          <div>
+            <div class="text-[10.5px] uppercase tracking-wider" style="color:var(--fg-3);">Win Rate</div>
+            <div class="text-[24px] font-semibold mt-0.5" style="color:var(--fg);">{perf.win_rate.toFixed(1)}%</div>
+          </div>
+          <div>
+            <div class="text-[10.5px] uppercase tracking-wider" style="color:var(--fg-3);">Sessions</div>
+            <div class="text-[24px] font-semibold mt-0.5" style="color:var(--fg);">{perf.total_days_count}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pk-ticket__stub">
+        <div class="space-y-2">
+          <div class="font-mono text-[10px] uppercase tracking-[0.12em]" style="color:var(--fg-3);">Branch · Algo Stack</div>
+          <div class="font-display text-[17px] font-bold" style="color:var(--fg);">PK-OS-01 Sandbox Log</div>
+          <p class="text-[12.5px] m-0" style="color:var(--fg-2);">
+            Inspect daily P&amp;L ledger, max drawdown, equity curve &amp; OpenAlgo routing latency.
+          </p>
+        </div>
+        <a href="/algo-stack/performance" class="pk-glow-btn mt-5 w-full">
+          <span class="pk-glow-btn__face w-full">Open Telemetry →</span>
+        </a>
+      </div>
+    </div>
+
+    <FlipClock client:visible />
+  </section>
+
+  <!-- 6. FOUNDERS STRIP -->
+  <section class="site-shell py-14 sm:py-16 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <span class="pk-eyebrow">Built by Engineers, Not Influencers</span>
+        <h2 class="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.028em] m-0">
+          Meet the <em class="serif-em">founders.</em>
+        </h2>
+      </div>
+      <a href="/about" class="text-[13.5px] font-semibold no-underline" style="color:var(--accent-ink);">Read our story →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {SITE.founders.map((f) => (
+        <div class="pk-card p-6 sm:p-7 flex items-start gap-5">
+          <div
+            class="h-14 w-14 shrink-0 rounded-[14px] flex items-center justify-center font-display font-bold text-[18px]"
+            style="background:#141414; color:#F4F3EF; box-shadow: inset 0 0 0 1px var(--accent-edge);"
+          >
+            {f.initials}
+          </div>
+          <div class="space-y-2">
+            <div>
+              <h3 class="font-display text-[19px] font-bold m-0">{f.name}</h3>
+              <div class="font-mono text-[11px] mt-0.5" style="color:var(--accent-ink);">{f.role}</div>
+            </div>
+            <p class="text-[13.5px] leading-[1.6] m-0" style="color:var(--fg-2);">{f.bio}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              {f.focus.map((tag) => <span class="pk-badge pk-badge--muted">{tag}</span>)}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 7. FEATURED RESEARCH -->
+  <section class="site-shell py-14 sm:py-16 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <span class="pk-eyebrow">Research &amp; Engineering Journal</span>
+        <h2 class="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.028em] m-0">
+          Plain-English <em class="serif-em">quant deep-dives.</em>
+        </h2>
+      </div>
+      <a href="/research" class="pk-btn-glass !min-h-[40px] !text-[13px]">All 12 articles →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {posts.map((p) => (
+        <a href={`/research/${p.id}`} class="pk-card pk-card-interactive overflow-hidden no-underline flex flex-col group">
+          {p.data.coverImage && (
+            <div class="aspect-[16/9] overflow-hidden border-b" style="border-color:var(--hair-soft);">
+              <img src={p.data.coverImage} alt={p.data.title} loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
+            </div>
+          )}
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="pk-badge pk-badge--accent !h-[20px] !text-[10px]">{p.data.category}</span>
+                <span class="font-mono text-[10.5px]" style="color:var(--fg-3);">{p.data.readTime}</span>
+              </div>
+              <h3 class="font-display text-[17px] font-bold leading-[1.28] m-0 group-hover:text-[var(--accent-ink)] transition-colors" style="color:var(--fg);">
+                {p.data.title}
+              </h3>
+              <p class="text-[13px] leading-[1.55] m-0" style="color:var(--fg-2);">{p.data.subtitle}</p>
+            </div>
+            <span class="text-[12px] font-semibold" style="color:var(--accent-ink);">Read article →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 8. FAQ ACCORDION -->
+  <section class="site-shell py-14 sm:py-16 space-y-8">
+    <div class="max-w-[600px] space-y-2">
+      <span class="pk-eyebrow">Clarity First</span>
+      <h2 class="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.028em] m-0">
+        Questions people ask <em class="serif-em">before connecting.</em>
+      </h2>
+    </div>
+    <FaqAccordion client:visible items={SITE.faqs} />
+  </section>
+
+  <!-- 9. BOTTOM CTA -->
+  <section class="site-shell pt-8 pb-4">
+    <div class="pk-stage pk-grid-dark rounded-[28px] p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 overflow-hidden"
+      style="box-shadow: var(--shadow-float), inset 0 0 0 1px rgba(255,255,255,0.1);">
+      <AmbientOrbs preset="cta" />
+      <div class="space-y-3 max-w-[580px]">
+        <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#F48B57]">Early Access · Custom Builds</span>
+        <h2 class="font-display text-[clamp(1.85rem,3.4vw,2.6rem)] font-bold text-[#F4F3EF] tracking-[-0.03em] leading-[1.1] m-0">
+          Ready to trade Indian F&amp;O with <em class="font-serif italic font-normal text-[#F48B57]">better tools?</em>
+        </h2>
+        <p class="text-[14.5px] text-[#A8A6A0] m-0">
+          Join the PK AlgoDesk Options Terminal waitlist, explore Algo Stack research, or discuss a custom automation build.
+        </p>
+      </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="/options-terminal#waitlist" class="pk-glow-btn">
+            <span class="pk-glow-btn__face">Join Terminal Waitlist →</span>
+          </a>
+          <a href="/connect" class="inline-flex items-center justify-center h-[48px] px-6 rounded-full text-[14px] font-medium no-underline text-[#F4F3EF]"
+            style="background:rgba(255,255,255,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);">
+            Connect With Us
+          </a>
+        </div>
+    </div>
+  </section>
+</BaseLayout>

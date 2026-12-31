@@ -1,0 +1,68 @@
+---
+title: How to Read NSE FII / DII Participant-Wise OI Without Getting Fooled
+subtitle: Separating genuine directional futures conviction from portfolio hedging inside NSE’s daily zero-sum F&O participant dataset.
+category: Market Structure
+publishedAt: Dec 24, 2026
+readTime: 9 min read
+coverImage: /blog/fii-dii-positioning.jpg
+coverCaption: Zero-sum institutional positioning balance across FII, DII, Pro, and Client participants.
+tags: ["fii-dii", "participant-oi", "nse", "positioning"]
+relatedModules: ["fii-dii-futures", "oi-analysis"]
+relatedGlossary: ["oi-buildup", "futures-basis", "pcr-ratio"]
+takeaways:
+  - "Evaluate FII Index Futures Long % at historical extremes, not raw single-day contract noise."
+  - "Raw institutional option counts frequently reflect equity portfolio hedging rather than directional bets."
+  - "Verify whether Δ FII Long % actually correlates with next-day NIFTY returns inside the scatter panel."
+---
+
+Every evening around `18:00–20:00 IST`, NSE publishes one of the richest free institutional datasets in the world: **participant-wise F&O open interest and volume**, separating every active contract across four cohorts — **FII, DII, Pro, and Client**.
+
+Because derivatives are strictly **zero-sum**, every long contract is matched identically by a short contract on the other side:
+
+```text
+Net(FII) + Net(DII) + Net(Pro) + Net(Client) = 0
+```
+
+Yet social media routinely tortures this CSV into sensational one-line headlines (*"FIIs bought 2 Lakh Puts — crash tomorrow!"*). Here is how to read it like a researcher instead of a headline chaser.
+
+## Know Who Each Cohort Actually Is
+
+| Cohort | Typical Mandate | Common Misreading Trap |
+|---|---|---|
+| **FII (Foreign Inst.)** | Global macro funds, long-only index allocators, stat-arb desks | Treating protective Put hedges as naked crash shorts |
+| **DII (Domestic Inst.)** | Mutual funds, insurers, ETFs running covered/hedged books | Assuming DII short stock futures = bearish conviction (often arbitrage!) |
+| **Pro (Proprietary)** | Market makers, vol desks, HFTs, gamma scalpers | High gross turnover creates noisy single-day flips |
+| **Client (Retail / HNI)** | Individual traders, family offices, PMS desks | Often lands opposite FIIs in index futures near extremes |
+
+## Three Rules for Reading Participant Data Properly
+
+### 1. Track `FII Index Futures Long %` Relative to Extremes
+Raw net contract counts drift over years as lot sizes and overall market capitalization grow. A cleaner normalized gauge is:
+
+```text
+FII Index Fut Long % = Long Contracts / (Long Contracts + Short Contracts) × 100
+```
+
+Readings hovering near **`10%–20%`** signal deeply crowded shorts (vulnerable to brutal short-covering squeezes if macro news stabilizes), while readings above **`75%–85%`** warn of crowded optimism. Inside PK AlgoDesk’s [FII / DII Positioning route (`/participants`)](/options-terminal/routes/participants), our gauge dial plots current positioning directly inside its **20D–1Y percentile band**.
+
+### 2. Never Read Option Longs in Isolation
+Suppose an FII desk owns `₹25,000 Cr` of Indian large-cap cash equities and buys `NIFTY` OTM Puts purely as downside insurance before an election or RBI meeting. On a naive chart, that prints as massive "bearish Put buying" — even though the desk remains overwhelmingly **net long India**.
+
+Always inspect:
+- **Cash-market net flows** (`Daily` vs `MTD`) alongside F&O futures.
+- **Change in Net OI (`ΔNet`)** across **calls vs puts** together, not single-day gross totals.
+- Whether **DII arbitrage desks** are simply carrying positive [futures basis](/learn/glossary/futures-basis) (*long cash + short stock futures*) rather than betting on declines.
+
+### 3. Measure Empirical Lead-Lag, Don't Assume It
+Many influencers claim *"Follow FII delta yesterday, make money today."* Rather than taking folklore on faith, test it empirically! Our [`/participants`](/options-terminal/routes/participants) **Lead-Lag Panel** plots daily **`Δ FII Long %`** against **next-day NIFTY return** and displays Pearson correlation `r` transparently — showing immediately whether predictive power exists in the recent window or whether it is mostly contemporaneous noise.
+
+## Spot the Mirror: Client vs FII
+
+One fascinating structural property on NSE is the **Client vs FII mirror**: as FIIs reduce index futures long %, Clients frequently absorb the opposite side aggressively. Tracking the **divergence speed** (rather than a single number) helps contextualize crowding risk across weekly cycles.
+
+## Evening Post-Close Review Routine (5 Minutes)
+
+1. Wait for NSE's official post-close release (~`18:30–20:00 IST`) — never rely on stale intraday screenshots.
+2. Check **FII Index Fut Long %** and its **60-day percentile** on [`/participants`](/options-terminal/routes/participants).
+3. Compare **FII cash selling/buying** against **index futures ΔNet** to spot hedged rotation.
+4. Pair with [Futures & Rollover (`/futures`)](/options-terminal/routes/futures) during expiry week (`T-5` to `Expiry`) to see if institutional positioning is actively rolling forward or closing out.

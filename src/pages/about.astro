@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import Logo3D from '@/components/three/Logo3D';
+import PageWebGLBg from '@/components/three/PageWebGLBg';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+
+const milestones = [
+  { era: '2021+', title: 'Market Foundations', desc: 'Started investing across Indian equities and studying derivatives microstructure, risk math, and STT/margin mechanics.' },
+  { era: '2024', title: 'Systematic Algo Prototypes', desc: 'Moved from discretionary spreadsheets to repeatable Python/TypeScript engines, backtesters & local telemetry loggers.' },
+  { era: '2025–26', title: 'Options Terminal v1', desc: 'Shipped 30 local-first routes covering Option Chain, GEX, Black-76 Volatility Suite, Strategy Builder, Web Worker Backtester & 41 broker specs.' },
+  { era: '2027+', title: 'Algo Stack & Companion Apps', desc: 'Expanding transparent sandbox research reports, desktop/mobile companion tools, and custom client automation infrastructure.' },
+];
+---
+
+<BaseLayout
+  title="About PK AlgoDesk — Parshva Shah & Kush Tejani"
+  description="Founded by two final-year engineering students — Parshva Shah and Kush Tejani — with 5+ years investing experience and 2+ years building systematic Indian F&O tools."
+>
+  <section class="pk-stage pk-grid-bg border-b overflow-hidden" style="border-color:var(--hair-soft);">
+    <PageWebGLBg client:load preset="grid-nodes" subtle={true} />
+    <AmbientOrbs preset="hero" />
+    <div class="site-shell py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="pk-eyebrow">About · Two-Founder Quant Lab</span>
+        <h1 class="font-display text-[clamp(2.2rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.035em] m-0">
+          Built by engineers who <em class="serif-em">actually trade &amp; debug.</em>
+        </h1>
+        <p class="text-[16.5px] leading-[1.68] m-0" style="color:var(--fg-2);">
+          PK AlgoDesk was started by <strong style="color:var(--fg);">Parshva Shah</strong> and <strong style="color:var(--fg);">Kush Tejani</strong> — final-year engineering students combining over <strong style="color:var(--fg);">5 years of investing experience</strong> and <strong style="color:var(--fg);">2+ years developing systematic Indian F&amp;O infrastructure</strong>.
+        </p>
+      </div>
+      <div class="lg:col-span-5">
+        <Logo3D client:visible />
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <div class="site-shell py-14 sm:py-16 space-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {SITE.founders.map((f) => (
+          <div class="pk-card p-7 space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="h-16 w-16 rounded-[16px] flex items-center justify-center font-display text-[22px] font-bold shrink-0"
+                style="background:#141414; color:#F4F3EF; box-shadow: inset 0 0 0 1px var(--accent-edge);">
+                {f.initials}
+              </div>
+              <div>
+                <h2 class="font-display text-[22px] font-bold m-0">{f.name}</h2>
+                <div class="font-mono text-[11px] mt-1" style="color:var(--accent-ink);">{f.role}</div>
+                <div class="text-[12px] mt-0.5" style="color:var(--fg-3);">{f.education} · {f.experience}</div>
+              </div>
+            </div>
+            <p class="text-[14.5px] leading-[1.65] m-0" style="color:var(--fg-2);">{f.bio}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {f.focus.map((tag) => <span class="pk-badge pk-badge--muted">{tag}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Engineering Journey Timeline -->
+      <div class="space-y-5">
+        <div class="space-y-1">
+          <span class="pk-eyebrow">Engineering Journey</span>
+          <h2 class="font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-bold m-0">
+            How the lab <em class="serif-em">evolved.</em>
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+          {milestones.map((m, idx) => (
+            <div class="pk-card p-5 space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[12px] font-bold" style="color:var(--accent-ink);">{m.era}</span>
+                  <span class="h-2 w-2 rounded-full" style={`background:${idx === 2 ? 'var(--accent)' : 'var(--up-fill)'};`} />
+                </div>
+                <h3 class="font-display text-[17px] font-bold m-0">{m.title}</h3>
+                <p class="text-[13px] leading-[1.58] m-0" style="color:var(--fg-2);">{m.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          { title: 'Honest Provenance', desc: 'We separate live, paper/sandbox, backtested, and sample data cleanly across every product and article.' },
+          { title: 'Privacy & Local-First', desc: 'Broker keys belong strictly on your device — never stored in plain text on someone else’s cloud server.' },
+          { title: 'Education Over Black Boxes', desc: 'We explain market structure, risks, taxes & architecture clearly while protecting proprietary strategy rules.' },
+        ].map((v) => (
+          <div class="pk-card p-6 space-y-2">
+            <h3 class="font-display text-[17px] font-bold m-0">{v.title}</h3>
+            <p class="text-[13.5px] leading-[1.6] m-0" style="color:var(--fg-2);">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

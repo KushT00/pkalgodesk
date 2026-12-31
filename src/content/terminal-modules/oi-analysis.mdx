@@ -1,0 +1,24 @@
+---
+title: OI Analysis, Max Pain & F&O Screener
+group: Chain & OI
+tagline: 11 open-interest tabs, buildup quadrants, recorded intraday session replay, Max Pain payout curves, and a 219-stock F&O scanner.
+badge: New
+routesCount: 3
+shortcuts: ["G O", "[", "]", "R"]
+highlights:
+  - "OI Heatmap + ranked Support/Resistance walls with intraday shift arrows & one-click spread hand-offs"
+  - "11 analysis tabs incl. Writer Delta, Strike PCR, Multi-Expiry overlay & Replay scrubber (450ms)"
+  - "Max Pain settlement payout curve + 60-day PCR percentile & drift history"
+  - "F&O Screener with 9 presets, custom 13-metric rules, MWPL ban calendar & block/bulk deals"
+order: 2
+---
+
+Static OI snapshots only tell half the story. The **OI Analysis**, **Max Pain & PCR**, and **F&O Screener** trio turn raw open interest into structural context and intraday flow.
+
+## Intraday Replay & Buildup Diagnostics
+
+When the local proxy is online, the terminal records `NIFTY`, `BANKNIFTY`, and `SENSEX` chains directly into **IndexedDB**. Use the **Replay** tab to scrub across the entire trading day (`At time T` or `T1 vs T2 diff`) and watch Call/Put walls migrate or unwind alongside spot price.
+
+## Universe-Wide F&O Screening
+
+The rotating background scanner monitors NSE F&O stocks across **9 ready-made presets** (`Long buildup`, `Short buildup`, `IV crush candidates`, `Cheap vol`, `Near ban ≥80% MWPL`, `Volume spike 3×`), plus an unlimited custom numeric rule builder across 13 metrics and **23-column CSV export**.

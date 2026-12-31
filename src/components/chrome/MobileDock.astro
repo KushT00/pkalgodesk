@@ -1,0 +1,136 @@
+---
+const path = Astro.url.pathname;
+const active = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+
+const tabs = [
+  { label: 'Home', href: '/', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z' },
+  { label: 'Terminal', href: '/options-terminal', icon: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 21h8M12 17v4' },
+  { label: 'Algos', href: '/algo-stack', icon: 'M3 17l5.5-5.5 3.5 3.5L20 7m-4 0h4v4' },
+  { label: 'Journal', href: '/research', icon: 'M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 8h6M9 12h6M9 16h3' },
+];
+---
+
+<!-- Centered Floating Glass Dock (Mobile / Tablet only) -->
+<div class="fixed bottom-4 inset-x-0 z-45 flex justify-center px-3 pointer-events-none lg:hidden" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+  <nav
+    aria-label="Mobile navigation"
+    class="pointer-events-auto flex items-center gap-1 p-1.5 rounded-full max-w-[380px] w-full"
+    style="background:var(--glass-dock-bg); -webkit-backdrop-filter:blur(26px) saturate(190%); backdrop-filter:blur(26px) saturate(190%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 0 0 1px var(--hair-strong), 0 14px 36px -8px rgba(0,0,0,0.65);"
+  >
+    {tabs.map((tab) => {
+      const on = active(tab.href);
+      return (
+        <a
+          href={tab.href}
+          class="flex-1 flex flex-col items-center justify-center gap-1 h-[46px] rounded-full no-underline transition-all relative"
+          style={
+            on
+              ? 'background:var(--accent); color:var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 16px -6px rgba(232,93,34,0.85);'
+              : 'color:var(--fg-2);'
+          }
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={on ? '2.2' : '1.8'} stroke-linecap="round" stroke-linejoin="round">
+            <path d={tab.icon} />
+          </svg>
+          <span class="text-[9.5px] font-semibold leading-none tracking-[0.01em]">{tab.label}</span>
+        </a>
+      );
+    })}
+
+    <!-- Divider -->
+    <span aria-hidden="true" class="h-6 w-px mx-0.5 shrink-0" style="background:var(--hair);" />
+
+    <!-- Quick Search / All Menu Trigger -->
+    <button
+      type="button"
+      id="mobileMenuBtn"
+      aria-label="Open full navigation menu"
+      aria-expanded="false"
+      class="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full border-0 cursor-pointer transition-colors"
+      style="background:var(--neutral-wash); color:var(--fg); box-shadow: inset 0 0 0 1px var(--hair);"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h10" />
+      </svg>
+    </button>
+  </nav>
+</div>
+
+<!-- Sleek Slide-Up Mobile Sheet Drawer -->
+<div
+  id="mobileSheetBackdrop"
+  class="fixed inset-0 z-50 hidden lg:hidden items-end justify-center p-3"
+  style="background:var(--scrim); backdrop-filter:blur(6px);"
+>
+  <div
+    class="w-full max-w-[440px] rounded-[26px] p-5 space-y-4"
+    style="background:var(--glass-menu-bg); backdrop-filter:var(--glass-blur); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--hair-strong);"
+  >
+    <div class="flex items-center justify-between pb-3 border-b" style="border-color:var(--hair-soft);">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-bold text-[15px]" style="color:var(--fg);">PK AlgoDesk Menu</span>
+        <span class="pk-badge pk-badge--accent !h-[18px] !text-[9.5px]">Navigate</span>
+      </div>
+      <button
+        type="button"
+        id="mobileMenuClose"
+        aria-label="Close menu"
+        class="h-8 w-8 rounded-full border-0 cursor-pointer flex items-center justify-center"
+        style="background:var(--neutral-wash); color:var(--fg);"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 text-[13px]">
+      {[
+        { label: 'Options Terminal', href: '/options-terminal' },
+        { label: '30-Route Directory', href: '/options-terminal/features' },
+        { label: 'Algo Stack', href: '/algo-stack' },
+        { label: 'Sandbox Telemetry', href: '/algo-stack/performance' },
+        { label: 'Custom Algos', href: '/custom-algos' },
+        { label: 'Learn & Glossary', href: '/learn/glossary' },
+        { label: 'Founders & Story', href: '/about' },
+        { label: 'Roadmap', href: '/roadmap' },
+        { label: 'Disclosures', href: '/disclosures' },
+      ].map((link) => (
+        <a
+          href={link.href}
+          class="rounded-[12px] px-3.5 py-2.5 no-underline font-medium transition-colors"
+          style="background:var(--neutral-wash); color:var(--fg); box-shadow: inset 0 0 0 var(--hair-w) var(--hair-soft);"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/connect"
+        class="rounded-[12px] px-3.5 py-2.5 no-underline font-semibold text-center"
+        style="background:var(--accent); color:var(--on-accent);"
+      >
+        Connect →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('mobileMenuBtn');
+    const close = document.getElementById('mobileMenuClose');
+    const backdrop = document.getElementById('mobileSheetBackdrop');
+    if (!btn || !backdrop || !close) return;
+    const toggle = (show) => {
+      backdrop.classList.toggle('hidden', !show);
+      backdrop.classList.toggle('flex', show);
+      btn.setAttribute('aria-expanded', String(show));
+    };
+    btn.addEventListener('click', () => toggle(true));
+    close.addEventListener('click', () => toggle(false));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) toggle(false);
+    });
+  })();
+</script>

@@ -1,0 +1,133 @@
+---
+import { SITE } from '@/data/site';
+import AlgoDeskMark from '@/components/brand/AlgoDeskMark';
+import FooterWebGL from '@/components/three/FooterWebGL';
+
+const socialIcons: Record<string, string> = {
+  github: 'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z',
+  x: 'M4 4l6.8 9.1L4.4 20h2.1l5.2-5.7 4.3 5.7H20l-7.1-9.5L19 4h-2.1l-4.8 5.2L8.1 4H4z',
+  linkedin: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
+  instagram: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm5.5-.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z',
+  youtube: 'M22 12s0-3.5-.5-5.2a2.8 2.8 0 0 0-2-2C17.8 4.3 12 4.3 12 4.3s-5.8 0-7.5.5a2.8 2.8 0 0 0-2 2C2 8.5 2 12 2 12s0 3.5.5 5.2a2.8 2.8 0 0 0 2 2c1.7.5 7.5.5 7.5.5s5.8 0 7.5-.5a2.8 2.8 0 0 0 2-2C22 15.5 22 12 22 12zm-12 3.3V8.7l5.2 3.3-5.2 3.3z',
+  telegram: 'M21.5 4.2 2.8 11.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.7z',
+};
+---
+
+<footer class="pk-stage pk-grid-dark mt-24 border-t overflow-hidden" style="border-color:rgba(255,255,255,0.10); color:#F4F3EF; background:#0F1011;">
+  <FooterWebGL client:visible />
+  <div class="site-shell pt-16 pb-28 lg:pb-14 space-y-12 relative z-10">
+    <!-- Top Brand & CTA Strip -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-10 border-b" style="border-color:rgba(255,255,255,0.08);">
+      <div class="flex items-center gap-4">
+        <a href="/" class="inline-flex items-center gap-3 no-underline shrink-0 group">
+          <div class="h-12 w-12 rounded-[13px] flex items-center justify-center transition-transform group-hover:scale-105" style="background:#1A1B1D; color:#F4F3EF; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 0 1px rgba(255,255,255,0.12);">
+            <AlgoDeskMark size={30} slashColor="#E85D22" />
+          </div>
+          <div>
+            <div class="font-display text-[20px] font-bold tracking-[-0.025em] text-[#F4F3EF] leading-none">
+              PK AlgoDesk
+            </div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A8A6A0] mt-1">
+              Quant Systems · Options Terminal · Algo Stack
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="/options-terminal#waitlist" class="pk-glow-btn">
+          <span class="pk-glow-btn__face !min-h-[38px] !px-5 !text-[13px]">Join Early Access →</span>
+        </a>
+        <a href="/connect" class="inline-flex items-center h-[45px] px-5 rounded-full text-[13px] font-medium no-underline text-[#F4F3EF] transition-colors hover:bg-white/10" style="background:rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);">
+          Contact Founders
+        </a>
+      </div>
+    </div>
+
+    <!-- Clean 4-Column Directory Grid + Compact Socials -->
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-8 lg:gap-10" style="text-shadow: 0 1px 12px rgba(15,16,17,0.92), 0 0 24px rgba(15,16,17,0.72);">
+      <div class="col-span-2 md:col-span-4 lg:col-span-4 space-y-4">
+        <p class="text-[13.5px] leading-[1.68] text-[#A8A6A0] max-w-[330px] m-0">
+          Engineering-led Indian FinTech initiative founded by <span class="text-[#F4F3EF] font-medium">Parshva Shah</span> &amp;{' '}
+          <span class="text-[#F4F3EF] font-medium">Kush Tejani</span>. Building reliable derivatives tools, honest backtesters, and transparent quantitative research.
+        </p>
+
+        <!-- Clean Icon Social Row -->
+        <div class="flex items-center gap-2 pt-1">
+          {Object.entries(SITE.socials).map(([label, href]) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`PK AlgoDesk on ${label}`}
+              class="h-9 w-9 rounded-[10px] flex items-center justify-center text-[#A8A6A0] hover:text-[#F4F3EF] hover:bg-white/10 transition-colors"
+              style="background:rgba(255,255,255,0.045); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09);"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={socialIcons[label] ?? socialIcons.github} />
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <nav aria-label="Products" class="lg:col-span-2 space-y-3">
+        <h2 class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F48B57] m-0">Products</h2>
+        <ul class="space-y-2.5 p-0 m-0 list-none text-[13px]">
+          <li><a href="/options-terminal" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Options Terminal</a></li>
+          <li><a href="/options-terminal/features" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">30-Route Directory</a></li>
+          <li><a href="/options-terminal/gex-gamma-exposure" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Gamma Exposure</a></li>
+          <li><a href="/options-terminal/options-backtester" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Options Backtester</a></li>
+          <li><a href="/roadmap" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Product Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Algo Stack" class="lg:col-span-2 space-y-3">
+        <h2 class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F48B57] m-0">Algo Stack</h2>
+        <ul class="space-y-2.5 p-0 m-0 list-none text-[13px]">
+          <li><a href="/algo-stack" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Strategy Dossiers</a></li>
+          <li><a href="/algo-stack/performance" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Sandbox Telemetry</a></li>
+          <li><a href="/custom-algos" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Custom Algo Builds</a></li>
+          <li><a href="/connect?topic=hni" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">HNI &amp; Desk Inquiry</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Research and Learn" class="lg:col-span-2 space-y-3">
+        <h2 class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F48B57] m-0">Research</h2>
+        <ul class="space-y-2.5 p-0 m-0 list-none text-[13px]">
+          <li><a href="/research" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Journal &amp; Blog</a></li>
+          <li><a href="/learn" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Learn Options</a></li>
+          <li><a href="/learn/glossary" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">F&amp;O Glossary</a></li>
+          <li><a href="/options-terminal/volatility-analytics" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Volatility Suite</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Company" class="lg:col-span-2 space-y-3">
+        <h2 class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F48B57] m-0">Company</h2>
+        <ul class="space-y-2.5 p-0 m-0 list-none text-[13px]">
+          <li><a href="/about" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Founders &amp; Story</a></li>
+          <li><a href="/connect" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Connect With Us</a></li>
+          <li><a href="/disclosures" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">Disclosures &amp; Risk</a></li>
+          <li><a href="/sitemap-index.xml" class="text-[#A8A6A0] hover:text-[#F4F3EF] no-underline transition-colors">XML Sitemap</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Regulatory Disclosure Strip -->
+    <div
+      class="rounded-[14px] px-5 py-4 text-[11.5px] leading-[1.62] text-[#A8A6A0] flex flex-col sm:flex-row sm:items-center gap-3"
+      style="background:rgba(255,255,255,0.03); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.075);"
+    >
+      <span class="h-2 w-2 rounded-full shrink-0" style="background:#E85D22;"></span>
+      <p class="m-0">
+        <strong class="text-[#F4F3EF]">Educational &amp; Technology Notice:</strong> PK AlgoDesk is not a SEBI-registered investment advisor or research analyst.
+        Nothing here is investment advice or a solicitation. Derivatives involve substantial risk; sandbox, paper, and backtested metrics are explicitly labelled.
+      </p>
+    </div>
+
+    <div class="pt-4 border-t flex flex-wrap items-center justify-between gap-4 text-[11.5px] text-[#96958F]" style="border-color:rgba(255,255,255,0.07);">
+      <span>© {new Date().getFullYear()} PK AlgoDesk · Founded by Parshva Shah &amp; Kush Tejani</span>
+      <span class="font-mono text-[10.5px]">NIFTY · BANKNIFTY · SENSEX · FINNIFTY</span>
+    </div>
+  </div>
+</footer>

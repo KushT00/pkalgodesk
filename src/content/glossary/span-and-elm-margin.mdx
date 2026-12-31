@@ -1,0 +1,11 @@
+---
+term: SPAN, Exposure & 2% Expiry ELM
+shortDef: Exchange risk-margin layers required to hold short F&O positions in India, plus the extra 2% Extreme Loss Margin charged on short index options on expiry day.
+category: Risk & Costs
+indiaContext: "On expiry day, NSE/BSE remove calendar-spread margin benefits on expiring contracts and levy an extra 2% ELM on short index options — sharply raising margin usage!"
+watchOut: "Never size weekly expiry trades solely using Tuesday/Wednesday margin readings without factoring in expiry-day ELM jumps."
+relatedTerms: ["exercise-stt", "mwpl-and-fno-ban", "iron-condor"]
+relatedModule: calculators-journal-alerts
+---
+
+Use the **16-scenario SPAN Margin Calculator** in Options Terminal to inspect net margin, hedge benefit, and expiry-day ELM before deploying multi-leg positions.

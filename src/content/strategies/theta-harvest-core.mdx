@@ -1,0 +1,22 @@
+---
+name: Systematic Theta Harvest Core
+code: PK-SELL-02
+branch: Option Selling
+underlyings: ["NIFTY", "BANKNIFTY", "SENSEX"]
+horizon: "Weekly & Bi-Weekly"
+status: Backtested
+summary: Volatility-aware defined-risk option selling engine adapting width and exposure dynamically to IV percentile, expected move, and event calendars.
+riskProfile: Defined Risk
+targetRegime: "Range-bound & elevated VRP regimes"
+order: 2
+---
+
+## Concept (High-Level)
+
+Built around capturing the **Volatility Risk Premium (VRP)** — the historical tendency for implied volatility to price slightly above subsequent realised volatility — while strictly capping tail risk using protective wings.
+
+## Engineering Guardrails
+
+- **Event Filtering:** Automatically scales down or stands aside around scheduled high-impact macro catalysts (RBI policy, Union Budget, major global announcements).
+- **Slippage & Tax Hygiene:** Backtests deduct realistic bid-ask slippage and dated Indian statutory charges (including post-April 2026 STT rules).
+- **Dynamic Adjustment Envelope:** Manages tested sides systematically instead of blindly averaging losers.

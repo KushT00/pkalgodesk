@@ -1,0 +1,62 @@
+---
+title: "Inside the Infrastructure: Static IP Tunnels, OpenAlgo & Execution Telemetry"
+subtitle: How a local quant workstation routes Indian broker API traffic through a whitelisted static IP with sub-second observability.
+category: System Architecture
+publishedAt: Dec 12, 2026
+readTime: 9 min read
+coverImage: /blog/static-ip-infra.jpg
+coverCaption: Local quant engines routing through encrypted static-IP fiber tunnels with sub-second observability.
+tags: ["infrastructure", "openalgo", "static-ip", "latency"]
+relatedModules: ["one-cliq-paper-trading", "calculators-journal-alerts"]
+relatedGlossary: ["span-and-elm-margin"]
+takeaways:
+  - "Indian brokers increasingly enforce whitelisted static IPs for automated API orders."
+  - "Separating local compute from a cloud static-IP tunnel preserves both low latency and credential ownership."
+  - "Logging signal → dispatch → broker ack → fill timestamps eliminates blind spots during high-VIX spikes."
+---
+
+Writing a clean strategy formula in a Jupyter notebook is the easy 20%. The harder 80% — the part separating weekend experiments from dependable trading systems — is building **reliable, observable, safe execution infrastructure** that survives broker timeouts, partial fills, static-IP whitelisting rules, and sudden market spikes.
+
+## Why Static IP Routing Matters in India
+
+Under tightening Indian exchange/broker API compliance standards, automated order routing increasingly enforces **whitelisted static IP egress**. Running live execution directly from a home broadband router (whose IP rotates randomly overnight or after a power flicker) invites instant **`403 / IP not whitelisted` rejections** right when a critical hedge needs filling.
+
+Our reference architecture solves both **compliance** and **local credential ownership**:
+
+```text
+[ Local Quant Engine + Risk Gate ]
+            │  (AES-GCM local key vault)
+            ▼
+[ Encrypted TLS / Static-IP Tunnel ]  ──►  Whitelisted Static IP Egress
+            │
+            ▼
+[ Broker Adapter / OpenAlgo Hub ]     ──►  Zerodha · Dhan · Kotak · Angel · Fyers
+            │
+            ▼
+[ Append-Only Telemetry SQLite DB ]   ──►  Latency Histograms + Alerts + EOD Sync
+```
+
+Explore every stage interactively in our redesigned [3D Execution Pipeline](/custom-algos)!
+
+## Five Failure Modes Every Execution Layer Must Handle
+
+| Failure Mode | Amateur Script Behavior | Engineered Guardrail Behavior |
+|---|---|---|
+| **Network Timeout on Order** | Retries blindly → **double position!** | Idempotent client order ID + reconcile open book first |
+| **Partial Fill on Multi-Leg** | Leaves naked unhedged short leg | Legs ordered hedge-first / status reconciliation loop |
+| **Stale Market Feed** | Evaluates frozen price tick | Heartbeat monitor blocks new intents after `>10s` silence |
+| **Broker Rate Limit (`429`)** | Loops rapidly and gets temp-banned | Token-bucket pacing queue across adapter layer |
+| **Unexpected Slippage Spike** | Ignores fill vs expected mid | Logged in `latency.db` + surfaced via Telegram/Browser alerts |
+
+## Sub-Second Execution Telemetry (What We Actually Measure)
+
+You cannot improve what you do not timestamp. Every order lifecycle event writes four separate monotonic timestamps into a local telemetry ledger:
+
+1. **`T₀` Signal Timestamp:** When market data satisfied strategy evaluation.
+2. **`T₁` Risk-Gate Clearance:** After max-loss, lot-cap, freeze-qty split & duplicate checks passed (`<4ms` typical local budget).
+3. **`T₂` Broker Acknowledgement:** Round-trip TLS confirmation time over the static-IP tunnel (target `<150ms` median band).
+4. **`T₃` Fill Reconciliation:** Final traded price vs reference mid-quote, quantifying real execution slippage.
+
+See how we present these stats honestly on our [Sandbox Telemetry dashboard](/algo-stack/performance).
+
+> Reliable retail/HNI infrastructure is **never** about chasing co-located microsecond HFT speeds — it is about eliminating silent drops, duplicate orders, IP rejections, and blind spots on volatile expiry afternoons.

@@ -1,0 +1,52 @@
+---
+title: "Building a Quant FinTech Lab as Final-Year Engineers"
+subtitle: Lessons from Parshva Shah & Kush Tejani — 5+ years investing, 2+ years writing Indian F&O algos, and choosing honest engineering over hype.
+category: Portfolio Theory
+publishedAt: Dec 17, 2026
+readTime: 8 min read
+coverImage: /blog/founders-quant-lab.jpg
+coverCaption: PK AlgoDesk — engineering-first quantitative tools for Indian derivatives markets.
+tags: ["founders", "story", "india", "fintech"]
+relatedModules: ["options-backtester", "calculators-journal-alerts"]
+relatedGlossary: ["gamma-exposure-gex", "exercise-stt"]
+takeaways:
+  - "Tools before tips — software should clarify risk, Greeks, and cost drag rather than sell fake certainty."
+  - "Strict provenance badges keep paper, sandbox, backtested, and live data unmistakably separate."
+  - "Open engineering builds trust without exposing proprietary live strategy parameters."
+---
+
+Most FinTech marketing starts with a rented sports car, a cropped green broker screenshot, and a promise of "90% accuracy intraday signals." **PK AlgoDesk started the exact opposite way**: two final-year engineering students — **Parshva Shah** and **Kush Tejani** — frustrated by fragmented option chains, misleading retail backtests, and opaque black-box scripts.
+
+## Five Years Observing, Two Years Systematizing
+
+Long before launching a website, we spent years learning Indian equity investing, derivatives mechanics, and risk management the hard way — reading exchange circulars, debugging Python execution logs at midnight, and watching how small overlooked assumptions wreck promising ideas.
+
+Three core convictions emerged:
+
+### 1. Tools Before Tips
+We have zero interest in selling advisory calls, "sure-shot setups," or Telegram predictions. What actually helps disciplined retail traders, prop learners, and HNIs is **clearer tooling**: clean Black-76 Greeks, honest STT/margin calculators, transparent backtesters, and hard risk gates.
+
+### 2. Honest Provenance Labels Everywhere
+One of the worst habits in financial software is blurring simulated numbers with real money. Across every screen of [Options Terminal](/options-terminal) and our [Algo Stack Telemetry](/algo-stack/performance), we separate:
+
+| Provenance Tag | Meaning |
+|---|---|
+| **`Live`** | Real-time broker/exchange feed via your local `127.0.0.1` proxy |
+| **`Paper / Sandbox`** | Virtual fills & `sandbox.db` logs — never presented as audited live profits |
+| **`Backtested`** | Historical EOD/bhavcopy simulation carrying explicit slippage & charge caveats |
+| **`Sample Data`** | Deterministic offline teaching data so you can explore every screen safely |
+
+### 3. Architecture Over Secrecy (Without Leaking Alpha)
+You do not need to publish proprietary strike formulas or entry parameter grids to earn engineering credibility. Explaining *how* static-IP tunnels, AES-GCM browser vaults, rolling W0–M2 risk buckets, and execution kill-switches work gives readers real technical insight while preserving live IP cleanly.
+
+## What We Built First — and Why
+
+Rather than launching a glossy landing page with vaporware, we built **two concrete pillars first**:
+- **PK AlgoDesk | Options Terminal:** A complete 30-route local-first Indian F&O analytics & education workspace — including **CVD blue/orange accessibility**, offline bhavcopy backtesting, and an 8-in-1 calculator suite.
+- **Algo Stack & Custom Engineering:** Internal multi-horizon systematic research sleeves alongside bespoke software engineering for traders, desks, and HNI investors who want to formalize and automate their own rule-based frameworks.
+
+## Our Commitment Moving Forward
+
+As we complete our final year of engineering and expand through 2027, our bar stays strict: **ship software we trust on our own screens, document limitations honestly, and never hide behind hype.**
+
+Meet the team on our [About page](/about), inspect all [30 Terminal routes](/options-terminal/features), or reach out directly via [Connect](/connect).

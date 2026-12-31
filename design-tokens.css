@@ -1,0 +1,459 @@
+/* ==========================================================================
+   PK AlgoDesk — Master Design Tokens & Signature Primitives
+   Synthesized from:
+     - mrchartist.com
+     - ipodecode.mrchartist.com (+ /today)
+     - investology.mrchartist.com
+   Harmonized to PK AlgoDesk Logo:
+     - Charcoal Canvas:  #161616 (hsl(0 0% 8.6%))
+     - Blueprint Grid:   #262B31 (hsl(212.7 12.6% 17.1%))
+     - PK Ember Accent:  #E95A21 (hsl(17.1 82.0% 52.2%))
+     - Crisp White Mark: #FEFEFE (hsl(0 0% 99.6%))
+
+   Default Mode: Dark (add class="light" on <html> for Editorial Light Mode)
+   ========================================================================== */
+
+@property --gb-spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* --------------------------------------------------------------------------
+   1. Core Palette, Typography, Spacing, Radii & Motion Tokens (Dark Default)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  font-synthesis-weight: none;
+
+  /* Brand Identity — PK Ember (anchored to logo #E95A21) */
+  --ember-100: #FCE7DE;
+  --ember-200: #F9C0AA;
+  --ember-300: #F59366;
+  --ember-400: #F0723D;
+  --ember-500: #E95A21;
+  --ember-600: #D84B13;
+  --ember-700: #B43A0E;
+  --ember-800: #7A260B;
+  --ember-900: #3F1509;
+
+  /* Logo Constants */
+  --pk-bg-logo: #161616;
+  --pk-grid-hex: #262B31;
+  --pk-white: #FEFEFE;
+
+  /* Dark Surface Ramp */
+  --bg-void: #09090B;
+  --bg: #0E0E10;
+  --bg-grid: #161616;
+  --surface: #141417;
+  --surface-2: #1C1C20;
+  --raised: #242429;
+  --ticket-paper: #141417;
+  --ticket-stub: #101013;
+
+  /* Text Hierarchy */
+  --fg: #F6F6F7;
+  --fg-2: #BEBEC4;
+  --fg-3: #8F8F98;
+  --fg-prose: #D4D4D8;
+
+  /* Borders & Hairlines */
+  --hair-w: 1px;
+  --hair-soft: rgba(255, 255, 255, 0.07);
+  --hair: rgba(255, 255, 255, 0.11);
+  --hair-strong: rgba(255, 255, 255, 0.22);
+  --grid-line: rgba(38, 43, 49, 0.58);
+  --slab: #2A2B31;
+
+  /* Active Brand Mapping */
+  --accent: var(--ember-500);
+  --accent-hover: var(--ember-400);
+  --accent-press: var(--ember-600);
+  --accent-ink: var(--ember-300);
+  --accent-wash: rgba(233, 90, 33, 0.14);
+  --accent-edge: rgba(233, 90, 33, 0.36);
+  --on-accent: #FFFFFF;
+  --ring: var(--ember-400);
+
+  /* Semantic Trading & Telemetry Colors (Dark) */
+  --up: #5CE8BC;
+  --up-fill: #22C58B;
+  --up-wash: rgba(34, 197, 139, 0.14);
+  --dn: #FF957C;
+  --dn-fill: #EC4F2B;
+  --dn-wash: rgba(236, 79, 43, 0.15);
+  --info: #67A9F9;
+  --info-fill: #4795F5;
+  --info-wash: rgba(71, 149, 245, 0.14);
+  --warn: #F9B948;
+  --warn-fill: #E88811;
+  --warn-wash: rgba(232, 136, 17, 0.15);
+  --violet: #B993F6;
+  --violet-fill: #A87BEF;
+  --violet-wash: rgba(168, 123, 239, 0.14);
+  --teal: #74D0DC;
+  --teal-fill: #40B7C9;
+  --teal-wash: rgba(64, 183, 201, 0.14);
+  --neutral: #98989F;
+  --neutral-wash: rgba(255, 255, 255, 0.07);
+
+  /* Trade-Level Chart Lines */
+  --line-entry: hsl(211 100% 62%);
+  --line-target: hsl(146 66% 52%);
+  --line-stop: hsl(3 100% 66%);
+  --chart-grid: rgba(255, 255, 255, 0.06);
+
+  /* Elevation & Specular Rims (Dark) */
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 0 var(--hair-w) var(--hair),
+    0 1px 0 var(--slab),
+    0 12px 28px -16px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 var(--hair-w) rgba(233, 90, 33, 0.32),
+    0 1px 0 var(--slab),
+    0 18px 40px -16px rgba(0, 0, 0, 0.78);
+  --shadow-float:
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 28px 64px -20px rgba(0, 0, 0, 0.85);
+
+  /* Liquid Glass (Dark) */
+  --glass-bar-bg: rgba(14, 14, 16, 0.72);
+  --glass-panel-bg: rgba(22, 22, 26, 0.68);
+  --glass-bar-blur: blur(12px) saturate(170%);
+  --glass-blur: blur(18px) saturate(180%);
+  --glass-sheet-blur: blur(28px) saturate(180%);
+  --ambient-glow: radial-gradient(
+    ellipse 60% 45% at 88% 0%,
+    rgba(233, 90, 33, 0.14),
+    rgba(233, 90, 33, 0.04) 48%,
+    transparent 100%
+  );
+
+  /* Optical Dark-Mode Compensation (from ipodecode.mrchartist.com) */
+  --fw-body-optic: 380;
+  --tk-body-optic: 0.004em;
+
+  /* Font Stacks */
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --t-hero: clamp(2.5rem, 6vw, 4.75rem);
+  --t-display: clamp(2rem, 3.8vw, 3.25rem);
+  --t-title-1: clamp(1.5rem, 2.2vw, 2.125rem);
+  --t-title-2: 1.375rem;
+  --t-title-3: 1.1875rem;
+  --t-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --t-body: 0.96875rem;
+  --t-prose: 1.125rem;
+  --t-label: 0.84375rem;
+  --t-caption: 0.75rem;
+  --t-eyebrow: 0.71875rem;
+  --t-num-hero: clamp(2.125rem, 4.2vw, 3.25rem);
+  --t-num-kpi: clamp(1.25rem, 1.5vw, 1.625rem);
+
+  /* Layout & Spacing */
+  --site-w: 1240px;
+  --prose-w: 740px;
+  --nav-h: 64px;
+  --gutter: 24px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* Concentric Border-Radius Scale */
+  --r-2xs: 6px;
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-inner: 12px;
+  --r-compact: 16px;
+  --r-card: 20px;
+  --r-feature: 28px;
+  --r-pill: 999px;
+
+  /* Control Heights */
+  --ctl-sm: 32px;
+  --ctl-md: 38px;
+  --ctl-lg: 44px;
+  --ctl-xl: 52px;
+
+  /* Motion & Spring Physics */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.32, 1.28, 0.44, 1);
+  --ease-pop: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 0.14s;
+  --dur-base: 0.26s;
+  --dur-slow: 0.48s;
+  --dur-draw: 1s;
+
+  /* Ticket Card Geometry */
+  --tkt-notch: 10px;
+}
+
+/* Retina Half-Pixel Hairlines */
+@media (min-resolution: 2dppx) {
+  :root {
+    --hair-w: 0.5px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Editorial Light Mode Override (html.light)
+   -------------------------------------------------------------------------- */
+html.light {
+  color-scheme: light;
+
+  --bg-void: #F3F3F1;
+  --bg: #FBFBFA;
+  --bg-grid: #F4F5F0;
+  --surface: #FFFFFF;
+  --surface-2: #F5F5F8;
+  --raised: #FFFFFF;
+  --ticket-paper: #FFFFFF;
+  --ticket-stub: #F7F4F2;
+
+  --fg: #0E0E10;
+  --fg-2: #47474C;
+  --fg-3: #66666C;
+  --fg-prose: #242428;
+
+  --hair-soft: rgba(14, 14, 16, 0.07);
+  --hair: rgba(14, 14, 16, 0.1);
+  --hair-strong: rgba(14, 14, 16, 0.2);
+  --grid-line: rgba(14, 14, 16, 0.055);
+  --slab: #E1E1E6;
+
+  --accent-ink: var(--ember-700);
+  --accent-wash: rgba(233, 90, 33, 0.09);
+  --accent-edge: rgba(233, 90, 33, 0.28);
+
+  --up: #00704F;
+  --up-fill: #009A73;
+  --up-wash: #DDF7EC;
+  --dn: #C52A16;
+  --dn-fill: #EC4F2B;
+  --dn-wash: #FFE8E1;
+  --info: #0E58B9;
+  --info-fill: #1C74E9;
+  --info-wash: #E8F2FE;
+  --warn: #934306;
+  --warn-fill: #D57107;
+  --warn-wash: #FEF1DD;
+  --violet: #6A3BB0;
+  --violet-fill: #8D5ED4;
+  --violet-wash: #F1EBFC;
+  --teal: #0D6073;
+  --teal-fill: #1A889E;
+  --teal-wash: #E2F6F8;
+  --neutral: #5A5A62;
+  --neutral-wash: #F1F1F4;
+
+  --line-entry: hsl(214 88% 51%);
+  --line-target: hsl(146 80% 35%);
+  --line-stop: hsl(3 74% 54%);
+  --chart-grid: rgba(14, 14, 16, 0.06);
+
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-card:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 0 0 var(--hair-w) var(--hair),
+    0 1px 0 var(--slab),
+    0 10px 24px -16px rgba(14, 14, 16, 0.14);
+  --shadow-card-hover:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 0 0 var(--hair-w) rgba(233, 90, 33, 0.3),
+    0 1px 0 var(--slab),
+    0 14px 32px -14px rgba(14, 14, 16, 0.18);
+  --shadow-float:
+    0 2px 6px rgba(14, 14, 16, 0.06),
+    0 28px 64px -20px rgba(14, 14, 16, 0.24);
+
+  --glass-bar-bg: rgba(251, 251, 250, 0.78);
+  --glass-panel-bg: rgba(255, 255, 255, 0.74);
+  --ambient-glow: radial-gradient(
+    ellipse 60% 45% at 88% 0%,
+    rgba(233, 90, 33, 0.08),
+    transparent 72%
+  );
+
+  --fw-body-optic: 400;
+  --tk-body-optic: 0em;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-h: 56px;
+    --gutter: 16px;
+    --tkt-notch: 7px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --gutter: 40px;
+    --site-w: 1320px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Signature Utility & Component Primitives
+   -------------------------------------------------------------------------- */
+
+/* Dual-voice italic serif accent inside headlines */
+.serif-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.07em;
+  letter-spacing: -0.015em;
+  color: var(--accent-ink);
+}
+
+/* Tabular financial numerals */
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "lnum";
+}
+
+/* PK Logo Blueprint Grid Backdrop */
+.pk-grid-surface {
+  position: relative;
+  background-color: var(--bg-grid);
+  background-image:
+    var(--ambient-glow),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Tactile Slab Card */
+.pk-card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-out);
+}
+.pk-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Recessed-Track GlowButton (adapted from IPO Decode) */
+.pk-glow-btn {
+  display: inline-flex;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+}
+.pk-glow-btn__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--ctl-lg);
+  padding: 0 24px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 52%, rgba(0, 0, 0, 0.16)), var(--accent);
+  color: var(--on-accent);
+  font: 600 14.5px/1 var(--font-body);
+  letter-spacing: -0.005em;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 8px 22px -12px var(--accent);
+  transition: transform 0.35s var(--ease-spring), background-color var(--dur-fast) ease;
+}
+.pk-glow-btn:hover .pk-glow-btn__face {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 52%, rgba(0, 0, 0, 0.12)), var(--accent-hover);
+}
+.pk-glow-btn:active .pk-glow-btn__face {
+  transform: scale(0.975);
+}
+
+/* Optional Live Pulse Dot */
+.pk-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--up);
+  animation: pk-live-pulse 2s infinite;
+}
+
+/* Perforated Desk Ticket Card (adapted from IPO Decode TicketWall) */
+.pk-ticket {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--ticket-paper);
+}
+.pk-ticket__stub {
+  position: relative;
+  background: var(--ticket-stub);
+  border-left: 1.5px dashed var(--hair-strong);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+/* --------------------------------------------------------------------------
+   4. Shared Keyframes & Accessibility Fallbacks
+   -------------------------------------------------------------------------- */
+@keyframes pk-live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(92, 232, 188, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(92, 232, 188, 0); }
+}
+
+@keyframes pk-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes gb-spin {
+  to { --gb-spin: 360deg; }
+}
+
+@keyframes pk-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .topbar,
+  .pk-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--surface) !important;
+  }
+}

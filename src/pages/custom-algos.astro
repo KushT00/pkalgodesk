@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Pipeline3D from '@/components/three/Pipeline3D';
+import PageWebGLBg from '@/components/three/PageWebGLBg';
+import ScopeBuilder from '@/components/ui/ScopeBuilder';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+---
+
+<BaseLayout
+  title="Custom Algo Engineering — Retail, Desk & HNI Automation"
+  description="Collaborate with PK AlgoDesk engineers to design, backtest, automate, and monitor custom Indian F&O trading infrastructure, dashboards, and broker execution pipelines."
+>
+  <section class="pk-stage pk-grid-bg border-b overflow-hidden" style="border-color:var(--hair-soft);">
+    <PageWebGLBg client:load preset="circuit-mesh" />
+    <AmbientOrbs preset="pipeline" />
+    <div class="site-shell py-14 sm:py-20 space-y-6 relative z-10">
+      <div class="max-w-[800px] space-y-6">
+      <span class="pk-eyebrow">Branch #03 · Bespoke Quantitative Engineering</span>
+      <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.036em] m-0">
+        Turn your trading hypothesis into <em class="serif-em">resilient software.</em>
+      </h1>
+      <p class="text-[16.5px] leading-[1.65] max-w-[660px] m-0" style="color:var(--fg-2);">
+        Whether you are a disciplined retail trader, small prop desk, or HNI investor, we engineer custom research backtesters,
+        automated execution routing (static-IP compliant), risk locks, and real-time P&amp;L/Greek telemetry around your rules.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/connect?topic=custom-algo" class="pk-glow-btn"><span class="pk-glow-btn__face">Start a Technical Scope →</span></a>
+        <a href="/connect?topic=hni" class="pk-btn-glass">HNI / Desk Inquiry</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-stage">
+    <AmbientOrbs preset="editorial" />
+    <div class="site-shell py-14 sm:py-16 space-y-6">
+      <div class="space-y-1.5">
+        <span class="pk-eyebrow">Execution Architecture</span>
+        <h2 class="font-display text-[clamp(1.6rem,2.8vw,2.2rem)] font-bold m-0">
+          Interactive 3D <em class="serif-em">execution pipeline.</em>
+        </h2>
+      </div>
+      <Pipeline3D client:visible />
+    </div>
+  </section>
+
+  <section class="site-shell py-6 space-y-8">
+    <ScopeBuilder client:visible />
+  </section>
+
+  <section class="site-shell py-12 space-y-8">
+    <div class="space-y-1.5">
+      <span class="pk-eyebrow">Delivery Lifecycle</span>
+      <h2 class="font-display text-[clamp(1.6rem,2.8vw,2.1rem)] font-bold m-0">Six steps from idea to ownership.</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {[
+        { step: '01', title: 'Discovery & Spec', desc: 'Map your instrument universe (NIFTY/BANKNIFTY/SENSEX/stocks), risk rules, margin limits, broker APIs & edge cases.' },
+        { step: '02', title: 'Honest Backtest Audit', desc: 'Test across dated Indian STT rates, slippage, historical lot sizes & VIX regimes — flagging overfitting honestly.' },
+        { step: '03', title: 'Engine & Risk Gate', desc: 'Modular Python/TypeScript engine with daily drawdown kill-switch, cooldown timers, max-loss checks & panic exits.' },
+        { step: '04', title: 'Static-IP Broker Infra', desc: 'Local-first or cloud static-IP tunnel routing across Zerodha, Dhan, Kotak Neo, Angel One, Upstox, Fyers & OpenAlgo.' },
+        { step: '05', title: 'Observability & Alerts', desc: 'Order-latency logging, Telegram/Webhook/Browser alerts, MTM dashboards & automatic EOD snapshot exports.' },
+        { step: '06', title: 'Handover & Ownership', desc: 'Clean documentation, source-level transparency & optional ongoing iteration — you retain control of your keys.' },
+      ].map((p) => (
+        <div class="pk-card p-6 space-y-2.5">
+          <span class="font-mono text-[11px] font-semibold" style="color:var(--accent-ink);">STEP {p.step}</span>
+          <h3 class="font-display text-[17.5px] font-bold m-0">{p.title}</h3>
+          <p class="text-[13.5px] leading-[1.6] m-0" style="color:var(--fg-2);">{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

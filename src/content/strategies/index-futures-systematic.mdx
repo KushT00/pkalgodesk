@@ -1,0 +1,20 @@
+---
+name: Index Futures Systematic Sleeve
+code: PK-FUT-05
+branch: Index Futures
+underlyings: ["NIFTY", "BANKNIFTY", "SENSEX"]
+horizon: "Multi-Day Swing"
+status: R&D
+summary: Linear delta-one systematic futures research track designed for low-theta-decay trend capture, futures carry awareness, and seamless contract rollover.
+riskProfile: Tail Convexity
+targetRegime: "Sustained multi-session directional trends"
+order: 5
+---
+
+## Role in the PK AlgoDesk Stack
+
+Options excel at shaping nonlinear payoffs and harvesting time decay; **index futures** provide pure linear delta without implied-volatility crush or theta drag. **PK-FUT-05** explores systematic trend participation paired with automated expiry-week rollover tracking (leveraging our UDiFF bhavcopy basis & carry engine).
+
+## Current Status
+
+In active **R&D and stress-testing** across rolling historical futures series, measuring roll-cost sensitivity, overnight gap slippage, and correlation to our options sleeves.

@@ -1,0 +1,12 @@
+---
+term: Short Straddle
+shortDef: Selling both an ATM Call and an ATM Put of the same expiry to collect maximum extrinsic time value, profiting when spot remains within the combined premium range.
+category: Strategies
+formula: "Breakevens = Strike ± (ATM CE + ATM PE)"
+indiaContext: "Widely tracked on NIFTY and SENSEX expiry days; 0.85× the ATM straddle price serves as a practical shortcut for the market-implied move."
+watchOut: "A pure naked short straddle carries theoretically unlimited directional risk and faces extra 2% ELM on expiry day — convert to an iron fly or keep strict automated hedges."
+relatedTerms: ["iron-condor", "expected-move", "theta", "span-and-elm-margin"]
+relatedModule: option-chain
+---
+
+Inside PK AlgoDesk’s **Straddles** page, you can inspect intraday rolling/fixed straddles against running **VWAP/TWAP** and theoretical constant-IV Black-76 decay curves.

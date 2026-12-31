@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import PageWebGLBg from '@/components/three/PageWebGLBg';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+
+const statuses = ['All', ...Array.from(new Set(SITE.roadmap.map((r) => r.status)))];
+---
+
+<BaseLayout
+  title="Product Roadmap & Future Chapters"
+  description="From PK AlgoDesk Options Terminal v1 to Algo Stack dossiers, native Desktop/Mobile companion apps, and hosted research APIs."
+>
+  <section class="pk-stage pk-grid-bg border-b overflow-hidden" style="border-color:var(--hair-soft);">
+    <PageWebGLBg client:load preset="horizon-rays" />
+    <AmbientOrbs preset="stack" />
+    <div class="site-shell py-14 sm:py-16 space-y-4 relative z-10 max-w-[780px]">
+      <span class="pk-eyebrow">0x06 · Modular Vision · Open for Future Chapters</span>
+      <h1 class="font-display text-[clamp(2.2rem,4.4vw,3.4rem)] font-bold tracking-[-0.032em] leading-[1.06] m-0">
+        Where PK AlgoDesk is <em class="serif-em">heading next.</em>
+      </h1>
+      <p class="text-[16px] m-0" style="color:var(--fg-2);">
+        Each chapter ships cleanly inside our modular site architecture — ready for new tools, datasets, apps, and strategy research.
+      </p>
+    </div>
+  </section>
+
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <div class="site-shell py-12 sm:py-14 space-y-10">
+
+      <!-- Lightweight Status Filter Pills -->
+      <div class="flex flex-wrap gap-1.5" id="roadmapFilter">
+        {statuses.map((s, i) => (
+          <button
+            type="button"
+            data-status={s}
+            class={`rounded-full px-3.5 py-1.5 text-[12px] font-medium border-0 cursor-pointer transition-all ${i === 0 ? 'pk-rf-active' : ''}`}
+            style={
+              i === 0
+                ? 'background:var(--accent); color:var(--on-accent);'
+                : 'background:var(--neutral-wash); color:var(--fg-2); box-shadow: inset 0 0 0 var(--hair-w) var(--hair);'
+            }
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+
+      <!-- Vertical Timeline Spine -->
+      <div class="relative space-y-4 pl-6 sm:pl-8" style="border-left: 1.5px solid var(--hair);">
+        {SITE.roadmap.map((r) => (
+          <div class="roadmap-item pk-card p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-start relative" data-item-status={r.status}>
+            <span
+              aria-hidden="true"
+              class="absolute -left-[31px] sm:-left-[39px] top-8 h-3 w-3 rounded-full"
+              style={`background:${r.status === 'Active' ? 'var(--up-fill)' : r.status === 'Building' ? 'var(--accent)' : 'var(--fg-3)'}; box-shadow: 0 0 0 4px var(--bg);`}
+            />
+            <div class="md:col-span-3 space-y-2">
+              <div class="font-mono text-[12px] font-semibold" style="color:var(--accent-ink);">{r.phase}</div>
+              <span class={`pk-badge ${r.status === 'Active' ? 'pk-badge--up' : r.status === 'Building' ? 'pk-badge--accent' : 'pk-badge--muted'}`}>
+                {r.status}
+              </span>
+            </div>
+            <div class="md:col-span-9 space-y-2.5">
+              <h2 class="font-display text-[20px] font-bold m-0">{r.title}</h2>
+              <p class="text-[14px] leading-[1.65] m-0" style="color:var(--fg-2);">{r.desc}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {r.tags.map((t) => <span class="pk-badge pk-badge--muted">{t}</span>)}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('#roadmapFilter button');
+      var items = document.querySelectorAll('.roadmap-item');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-status');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.style.background = active ? 'var(--accent)' : 'var(--neutral-wash)';
+            b.style.color = active ? 'var(--on-accent)' : 'var(--fg-2)';
+          });
+          items.forEach(function (it) {
+            var show = target === 'All' || it.getAttribute('data-item-status') === target;
+            it.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

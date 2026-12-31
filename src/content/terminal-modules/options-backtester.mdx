@@ -1,0 +1,21 @@
+---
+title: Options Backtester
+group: Strategy
+tagline: Client-side Web Worker EOD backtester running on official NSE bhavcopy archives with dated charges, slippage & VIX-regime splits.
+badge: New
+routesCount: 1
+highlights:
+  - "Official NSE bhavcopy history (cached in IndexedDB) or seeded 1-year sample dataset"
+  - "Weekly/monthly entry by DTE or weekday, strikes by ATM±N, Delta target, or Premium ₹ target"
+  - "Honest friction modeling: broker charges, dated STT rates, slippage %, and historical lot-size transitions"
+  - "Equity curve, drawdown, Sharpe, profit factor, max losing streak + VIX-regime / weekday / exit splits"
+order: 6
+---
+
+Most retail backtests fail in live markets because they ignore **slippage, statutory taxes, lot-size shifts, and volatility regimes**.
+
+## One-Click Baseline Presets
+
+Start fast with three transparent presets — **Weekly Short Strangle (0.20Δ)**, **Monthly Iron Condor (0.16Δ)**, and **Monday Long Straddle (ATM)** — then tweak targets, stops, DTE exits, brokerage, and slippage.
+
+Every run prints a transparent **"How this was tested"** disclosure detailing assumptions, skipped signals, and modeled pricing flags (`*`), with one-click trade inspection directly inside the **Strategy Builder**.

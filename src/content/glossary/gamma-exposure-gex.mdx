@@ -1,0 +1,12 @@
+---
+term: Gamma Exposure (GEX)
+shortDef: An estimate of how aggressively option writers or dealers must buy or sell the underlying futures as spot price moves 1%, measured across every listed strike.
+category: OI & Positioning
+formula: "GEX ≈ OI × Lot Size × Gamma × Spot² × 0.01"
+indiaContext: "Indian index chains are heavily dominated by domestic/institutional option writers rather than US-style market-maker inventories — which is why PK AlgoDesk offers both Seller View (India) and Dealer Model (US) toggles."
+watchOut: "GEX assumes sign conventions for who is net long vs short. Always combine GEX with intraday OI change, futures flow, and scheduled macro catalysts."
+relatedTerms: ["gamma-flip", "call-wall-put-wall", "vanna-and-charm", "gamma"]
+relatedModule: gex-gamma-exposure
+---
+
+Positive gamma exposure generally **dampens volatility** (hedgers sell rips and buy dips), while negative gamma exposure **amplifies directional moves** (hedgers chase momentum). On NIFTY and BANKNIFTY, watching where net GEX flips sign often explains why one session stays pinned while another breaks sharply after 1:30 PM IST.

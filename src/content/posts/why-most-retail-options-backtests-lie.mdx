@@ -1,0 +1,67 @@
+---
+title: "Why Most Retail Options Backtests Lie (And How We Test Honestly)"
+subtitle: Smooth equity curves hide lookahead bias, missing slippage, lot-size shifts, and ignored volatility regimes.
+category: Algo Engineering
+publishedAt: Dec 20, 2026
+readTime: 10 min read
+coverImage: /blog/backtest-reality.jpg
+coverCaption: The idealized glossy curve vs. the real stepped path after slippage, taxes, and drawdowns.
+tags: ["backtesting", "quant", "slippage", "algo-stack"]
+relatedModules: ["options-backtester", "calculators-journal-alerts"]
+relatedGlossary: ["iv-percentile", "volatility-risk-premium", "exercise-stt"]
+takeaways:
+  - "Zero-slippage mid-price fills and stale lot sizes create illusory 45-degree equity curves."
+  - "Always split backtests across Low / Mid / High India VIX regimes to catch single-regime fragility."
+  - "Test parameter neighborhoods (±15%) — brittle peaks indicate curve-fitting, not durable edge."
+---
+
+Anybody can spend two hours tweaking parameters on a NIFTY options script to print a gorgeous 45-degree equity curve with Sharpe `4.2` on past data. Turning that curve into durable trading software requires the exact opposite instinct: **actively hunting for every way your own backtest could be lying to you.**
+
+## Six Silent Backtest Traps That Ruin Live Accounts
+
+| Trap | What Happens in Naive Tests | Real-World Damage |
+|---|---|---|
+| **1. Zero Slippage & Mid Fills** | Assumes instant fills at theoretical mid-quotes | Weekly expiry spreads widen wildly on volatile ticks |
+| **2. Stale / Missing Costs** | Ignores dated STT hikes, GST, stamp duty & brokerage | High-turnover curves flip from green to red live |
+| **3. Hardcoded Lot Sizes** | Runs 2023 history using 2026 lot sizes | Distorts notional exposure, margin, and rupee drawdowns |
+| **4. Lookahead Bias** | Enters at `09:20` using information finalized at `15:30` | Literally impossible to replicate in real time |
+| **5. Single-Regime Cherry Picking** | Tests only a calm low-VIX sideways year | Fails catastrophically on the first gap-down shock |
+| **6. Parameter Overfitting** | Picks `SL = 37%` because it beat `35%` and `40%` | Fits historical noise instead of structural market behavior |
+
+## Stress-Test Example: Same Strategy, Different Realism
+
+Consider an illustrative 1-year `NIFTY` weekly short strangle test (`₹5L` capital framework):
+
+- **Naive Test (Zero slippage, zero costs, calm slice):** Reports `+₹92,000`, `84%` win rate, smooth curve.
+- **Realistic Test (Dated charges + 0.5% slippage + full drawdown year):** Real equity shows sharp `-₹91,500` peak-to-trough drawdown, `₹5,500+` charges paid per lot, and **negative expectancy when VIX spikes unexpectedly**.
+
+That gap between glossy simulation and honest realism is why our [Options Backtester (`/backtest`)](/options-terminal/routes/backtest) prints **Charges Paid, Max Drawdown, Max Losing Streak, Expectancy, Profit Factor, and VIX-Regime Splits** side by side — even on teaching sample datasets!
+
+## The Parameter-Neighborhood Rule (±15%)
+
+A durable quantitative concept forms a **broad plateau**, never a fragile needle peak. Before trusting any rule:
+
+1. Shift stop-loss and profit-target thresholds by **`±15%`**.
+2. Shift entry delta by **`±0.05Δ`** and entry weekday across Mon–Fri.
+3. Verify the strategy stays coherent across **out-of-sample years** you never peeked at during design.
+
+If tiny tweaks collapse returns into steep losses, **you found luck — not alpha**.
+
+## Why Regime Splits Matter More Than Total Profit
+
+Never judge an options system by one headline return number. Always slice performance by:
+
+- **India VIX Regime:** Low (`<13`), Normal (`13–18`), Elevated (`>18`).
+- **Entry Weekday & DTE:** Does edge vanish outside one lucky expiry weekday?
+- **Exit Reason Breakdown:** How often do trades exit via Profit Target vs Stop-Loss vs Time-Exit vs Gap?
+
+Inside [`/backtest`](/options-terminal/routes/backtest), the **VIX Regime, Weekday, and Exit Reason tabs** expose these exact slices automatically using official cached **NSE bhavcopy** archives inside a fast browser Web Worker.
+
+## EOD Backtest Limitations (Always Remember)
+
+Be transparent about what end-of-day closes *cannot* see:
+- Intraday flash spikes triggering stops before mean-reverting by `15:30 IST`.
+- Bid-ask liquidity vacuums during sudden headline announcements.
+- Real broker RMS auto-square-offs during `+2%` expiry-day ELM spikes.
+
+Treat every EOD backtest as a **fast falsification filter** — reject bad ideas cheaply before committing weeks to minute-level replay, paper trading, and tightly capped live validation. Explore our full testing discipline on [Algo Stack](/algo-stack).

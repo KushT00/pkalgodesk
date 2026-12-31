@@ -1,0 +1,22 @@
+---
+name: Adaptive Indicator Options Framework
+code: PK-IND-04
+branch: Indicator-Based
+underlyings: ["NIFTY", "BANKNIFTY"]
+horizon: "Intraday / Swing"
+status: Backtested
+summary: Rule-based multi-timeframe trend and mean-reversion options execution layer filtering signals strictly through volatility regime and session structure.
+riskProfile: Defined Risk
+targetRegime: "Clean intraday directional swings"
+order: 4
+---
+
+## Beyond Naive Moving-Average Crossovers
+
+Traditional indicator bots fail because they fire identical signals in low-VIX chop and high-VIX trend regimes. **PK-IND-04** gates entry logic behind volatility compression checks, time-of-day filters, and strict position sizing — avoiding signal spamming near market close or choppy midday windows.
+
+## Research Principles
+
+- Out-of-sample walk-forward validation across multiple market years.
+- Parameter stability checks (avoiding sharp brittle peaks in optimization heatmaps).
+- Full trade-by-trade cost drag auditing inside the PK AlgoDesk Trade Journal framework.

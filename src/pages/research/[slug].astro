@@ -1,0 +1,247 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+  return posts.map((post, idx) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prev: idx > 0 ? posts[idx - 1] : null,
+      next: idx < posts.length - 1 ? posts[idx + 1] : null,
+    },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+const allGlossary = await getCollection('glossary');
+const allModules = await getCollection('terminal-modules');
+
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const linkedGlossary = allGlossary.filter((g) => post.data.relatedGlossary.includes(g.id));
+const linkedModules = allModules.filter((m) => post.data.relatedModules.includes(m.id));
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.subtitle,
+  image: post.data.coverImage ? new URL(post.data.coverImage, SITE.url).toString() : undefined,
+  author: post.data.authors.map((name) => ({ '@type': 'Person', name })),
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  datePublished: post.data.publishedAt,
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.subtitle}
+  ogImage={post.data.coverImage}
+  ogType="article"
+  jsonLd={articleLd}
+>
+  <div class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <article class="site-shell py-10 sm:py-16">
+    <!-- Hero Header -->
+    <div class="max-w-[820px] space-y-5 mb-10">
+      <nav aria-label="Breadcrumb" class="font-mono text-[11.5px] flex flex-wrap gap-2" style="color:var(--fg-3);">
+        <a href="/" class="no-underline hover:underline" style="color:var(--fg-3);">Home</a>
+        <span>/</span>
+        <a href="/research" class="no-underline hover:underline" style="color:var(--fg-3);">Research</a>
+        <span>/</span>
+        <span style="color:var(--accent-ink);">{post.data.category}</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2.5 text-[12px]" style="color:var(--fg-3);">
+        <span class="pk-badge pk-badge--accent">{post.data.category}</span>
+        <span class="font-mono">{post.data.publishedAt}</span>
+        <span>·</span>
+        <span class="font-mono">{post.data.readTime}</span>
+      </div>
+
+      <h1 class="font-display text-[clamp(2rem,4.2vw,3.1rem)] font-bold tracking-[-0.032em] leading-[1.08] m-0">
+        {post.data.title}
+      </h1>
+      <p class="text-[18px] leading-[1.58] m-0" style="color:var(--fg-2);">{post.data.subtitle}</p>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color:var(--hair-soft);">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex -space-x-2">
+            <span class="h-8 w-8 rounded-full flex items-center justify-center font-display text-[11px] font-bold" style="background:#141414; color:#F4F3EF; box-shadow: 0 0 0 2px var(--bg), inset 0 0 0 1px var(--accent-edge);">PS</span>
+            <span class="h-8 w-8 rounded-full flex items-center justify-center font-display text-[11px] font-bold" style="background:#26272B; color:#F4F3EF; box-shadow: 0 0 0 2px var(--bg), inset 0 0 0 1px var(--accent-edge);">KT</span>
+          </div>
+          <div class="text-[12.5px]">
+            <strong style="color:var(--fg);">{post.data.authors.join(' & ')}</strong>
+            <span style="color:var(--fg-3);"> · PK AlgoDesk Quant Lab</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="copyArticleBtn"
+          class="pk-badge pk-badge--muted !h-[28px] !px-3 cursor-pointer border-0 font-mono text-[10.5px]"
+        >
+          Copy Link
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Editorial Grid + Sticky TOC Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-8 space-y-8 min-w-0">
+        {post.data.coverImage && (
+          <figure class="m-0">
+            <img
+              src={post.data.coverImage}
+              alt={post.data.title}
+              class="w-full rounded-[22px] block aspect-[16/9] object-cover"
+              style="box-shadow: var(--shadow-card), inset 0 0 0 var(--hair-w) var(--hair);"
+            />
+            {post.data.coverCaption && (
+              <figcaption class="text-center text-[12.5px] mt-2.5" style="color:var(--fg-3);">
+                {post.data.coverCaption}
+              </figcaption>
+            )}
+          </figure>
+        )}
+
+        {post.data.takeaways.length > 0 && (
+          <div class="pk-takeaways space-y-3">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em]" style="color:var(--accent-ink);">
+              Key Takeaways
+            </div>
+            <ul class="space-y-2 m-0 pl-5 text-[14.5px] leading-[1.6]" style="color:var(--fg-prose);">
+              {post.data.takeaways.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+        )}
+
+        <div class="pk-prose">
+          <Content />
+        </div>
+
+        <!-- Author Bio Box -->
+        <div class="pk-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 mt-10">
+          <div class="space-y-1.5">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.1em]" style="color:var(--accent-ink);">Written by the Founders</span>
+            <h2 class="font-display text-[17px] font-bold m-0">Parshva Shah &amp; Kush Tejani</h2>
+            <p class="text-[13px] m-0 max-w-[460px]" style="color:var(--fg-2);">
+              Final-year engineering students with 5+ years in markets and 2+ years building Indian F&amp;O tools, risk engines, and systematic infrastructure.
+            </p>
+          </div>
+          <a href="/about" class="pk-btn-glass !min-h-[40px] !text-[12.5px] shrink-0">About us →</a>
+        </div>
+
+        <!-- Prev / Next Pagination -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4">
+          {prev ? (
+            <a href={`/research/${prev.id}`} class="pk-card pk-card-interactive p-5 no-underline space-y-1.5">
+              <span class="font-mono text-[10px] uppercase tracking-[0.09em]" style="color:var(--fg-3);">← Previous</span>
+              <div class="font-display text-[14.5px] font-semibold leading-[1.35]" style="color:var(--fg);">{prev.data.title}</div>
+            </a>
+          ) : <div />}
+          {next && (
+            <a href={`/research/${next.id}`} class="pk-card pk-card-interactive p-5 no-underline space-y-1.5 sm:text-right">
+              <span class="font-mono text-[10px] uppercase tracking-[0.09em]" style="color:var(--fg-3);">Next →</span>
+              <div class="font-display text-[14.5px] font-semibold leading-[1.35]" style="color:var(--fg);">{next.data.title}</div>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <!-- Sticky Reading Sidebar -->
+      <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-[84px]">
+        {toc.length > 0 && (
+          <div class="pk-card p-5 space-y-3">
+            <div class="font-mono text-[10.5px] uppercase tracking-[0.1em]" style="color:var(--fg-3);">On this page</div>
+            <nav aria-label="Table of contents" class="flex flex-col gap-1.5" id="pk-article-toc">
+              {toc.map((h) => (
+                <a
+                  href={`#${h.slug}`}
+                  data-toc-id={h.slug}
+                  class={`pk-toc-link text-[12.5px] leading-[1.4] no-underline hover:text-[var(--accent-ink)] transition-all border-l-2 border-transparent pl-2 ${h.depth === 3 ? 'ml-2' : ''}`}
+                  style="color:var(--fg-2);"
+                >
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </div>
+        )}
+
+        {(linkedModules.length > 0 || linkedGlossary.length > 0) && (
+          <div class="pk-card p-5 space-y-4">
+            {linkedModules.length > 0 && (
+              <div class="space-y-2">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.09em]" style="color:var(--fg-3);">Terminal Modules</div>
+                <div class="flex flex-col gap-1.5">
+                  {linkedModules.map((m) => (
+                    <a href={`/options-terminal/${m.id}`} class="rounded-[9px] px-3 py-2 text-[12.5px] font-medium no-underline transition-colors" style="background:var(--info-wash); color:var(--info);">
+                      {m.data.title} →
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {linkedGlossary.length > 0 && (
+              <div class="space-y-2">
+                <div class="font-mono text-[10.5px] uppercase tracking-[0.09em]" style="color:var(--fg-3);">Glossary Links</div>
+                <div class="flex flex-wrap gap-1.5">
+                  {linkedGlossary.map((g) => (
+                    <a href={`/learn/glossary/${g.id}`} class="pk-badge pk-badge--muted no-underline !h-[24px] !px-2.5">
+                      {g.data.term}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div class="pk-card p-5 space-y-3" style="background:var(--surface);">
+          <div class="font-display text-[15px] font-bold">Try PK AlgoDesk Terminal</div>
+          <p class="text-[12.5px] m-0" style="color:var(--fg-2);">Local-first 30-route Indian F&amp;O analytics with CVD accessibility &amp; zero cloud key storage.</p>
+          <a href="/options-terminal#waitlist" class="pk-glow-btn w-full">
+            <span class="pk-glow-btn__face w-full !min-h-[38px] !text-[12.5px]">Join Early Access →</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+    </article>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('copyArticleBtn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(function () {});
+          var orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        });
+      }
+
+      var links = document.querySelectorAll('#pk-article-toc .pk-toc-link');
+      if (links.length && 'IntersectionObserver' in window) {
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('data-toc-id')] = a; });
+        var headings = document.querySelectorAll('.pk-prose h2[id], .pk-prose h3[id]');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              links.forEach(function (l) { l.classList.remove('is-active'); });
+              var match = map[e.target.id];
+              if (match) match.classList.add('is-active');
+            }
+          });
+        }, { rootMargin: '-12% 0px -70% 0px' });
+        headings.forEach(function (h) { io.observe(h); });
+      }
+    })();
+  </script>
+</BaseLayout>

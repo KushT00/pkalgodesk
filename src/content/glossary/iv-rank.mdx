@@ -1,0 +1,12 @@
+---
+term: IV Rank (IVR)
+shortDef: Shows where current implied volatility sits relative to its 52-week high and low range, scaled from 0% to 100%.
+category: Volatility
+formula: "IVR = (IV_now − IV_low) ÷ (IV_high − IV_low) × 100"
+indiaContext: "India VIX spikes during elections or sharp selloffs can keep the 52-week high elevated for months, making IVR look artificially low — always pair it with IV Percentile (IVP)."
+watchOut: "Never sell options solely because IVR is high; verify realized volatility, VRP, and upcoming binary events."
+relatedTerms: ["iv-percentile", "implied-volatility", "volatility-risk-premium"]
+relatedModule: volatility-analytics
+---
+
+IV Rank measures **range position**, answering: *"Relative to the calmest and panickiest day of the past year, how high is implied vol today?"*

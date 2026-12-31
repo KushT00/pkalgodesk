@@ -1,0 +1,24 @@
+---
+title: Gamma Exposure (GEX) & Options Flow
+group: Positioning
+tagline: India seller-view & US dealer-model GEX/DEX/VEX/CEX profiles, flip zones, hedging pressure, and interval options flow tape.
+badge: Beta
+routesCount: 2
+shortcuts: ["G X", "G F"]
+highlights:
+  - "ConventionToggle switching cleanly between Seller View (India) and Dealer Model (US)"
+  - "±5% hypothetical GEX profile chart highlighting damping vs amplifying volatility regimes"
+  - "HIRO-style cumulative hedging pressure (dOI × delta × lot × spot) in ₹ Cr"
+  - "Derived interval-flow tape, cumulative Premium Tide, Unusual Activity scanner & NSE OI spurts"
+order: 3
+---
+
+**Gamma Exposure (GEX)** maps where option writers and market makers face accelerating delta-hedging requirements across strikes and maturities.
+
+## Built Specifically for Indian Market Structure
+
+Most foreign GEX charts assume US dealer-model conventions blindly. PK AlgoDesk includes an explicit **`ConventionToggle`** between **Seller View (India)** and **Dealer Model (US)** alongside plain-English explainers so sign assumptions stay transparent.
+
+## Secondary Greeks & Live Flow
+
+Switch between **GEX**, **DEX** (delta), **VEX** (vanna × ΔVIX), and **CEX** (charm daily drift) bars, then inspect the **Strike × Expiry Heatmap** centered on spot. Pair it with **Options Flow** to track aggressive interval-flow prints, cumulative Calls vs Puts **Premium Tide**, and unusual volume/OI spikes.

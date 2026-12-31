@@ -1,0 +1,331 @@
+/* ==========================================================================
+   PK AlgoDesk — Canonical Master Design Tokens
+   Unifies:
+     - Official PK AlgoDesk Brand Palette (#E85D22, #141414, #F4F3EF, #2E7D5B, #C84B4B)
+     - Mr. Chartist / IPO Decode / Investology (STYLING_BIBLE.md)
+     - Options Terminal macOS-Pro + CVD Accessibility (stylebibleofoptionterminal.md)
+
+   Default Mode: Dark (Obsidian Slate #141414)
+   Light Mode:   <html class="light"> (Warm Alabaster #F4F3EF)
+   CVD Mode:     <html data-palette="cvd"> (Blue / Orange colour-blind safe)
+   ========================================================================== */
+
+@property --gb-spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  color-scheme: dark;
+  font-synthesis-weight: none;
+
+  /* ── Brand Canonical Primitives ── */
+  --signal-orange: #E85D22;
+  --signal-orange-hover: #F0723D;
+  --signal-orange-press: #D04B13;
+  --signal-orange-soft: #F48B57;     /* 7.61:1 AAA on #141414 */
+  --signal-orange-ink-light: #A93B0C;/* 5.70:1 AA  on #F4F3EF */
+  --signal-orange-100: #FBDCC8;
+  --signal-orange-900: #5A1E08;
+
+  --obsidian: #141414;
+  --alabaster: #F4F3EF;
+  --ink-wine: #1F0D14;               /* 5.35:1 AA on #E85D22, 16.80:1 AAA on #F4F3EF */
+  --emerald-core: #2E7D5B;           /* 4.50:1 AA on #F4F3EF, 5.00:1 AA w/ #FFF */
+  --emerald-lifted: #6AC298;         /* 8.58:1 AAA on #141414 */
+  --emerald-ink-light: #266B4D;      /* 5.30:1 AA on #DDEEE6 */
+  --crimson-core: #C84B4B;           /* 4.60:1 AA w/ #FFF */
+  --crimson-lifted: #EC7F7B;         /* 6.92:1 AA on #141414 */
+  --crimson-ink-light: #A63230;      /* 6.06:1 AA on #F4F3EF */
+
+  /* ── Dark Surface Ramp (Obsidian Slate #141414) ── */
+  --bg-void: #0D0D0E;
+  --bg: #141414;
+  --bg-footer: #0F1011;
+  --surface: #1A1B1D;
+  --card: #1F2022;
+  --raised: #28292C;
+  --control: #2F3034;
+  --ticket-paper: #1C1D1F;
+  --ticket-stub: #151618;
+
+  /* ── Dark Ink Hierarchy ── */
+  --fg: #F4F3EF;                     /* 16.59:1 AAA on #141414 */
+  --fg-2: #A8A6A0;                   /*  7.57:1 AAA on #141414 */
+  --fg-3: #96958F;                   /*  5.43:1 AA  on #1F2022 */
+  --fg-prose: #D4D2CC;
+
+  /* ── Hairlines & Grid ── */
+  --hair-w: 1px;
+  --hair-soft: rgba(255, 255, 255, 0.07);
+  --hair: rgba(255, 255, 255, 0.11);
+  --hair-strong: rgba(255, 255, 255, 0.20);
+  --grid-line: rgba(38, 43, 49, 0.62);  /* exact PK logo #262B31 */
+  --slab: #2D2E33;
+
+  /* ── Active Brand Mapping ── */
+  --accent: var(--signal-orange);
+  --accent-hover: var(--signal-orange-hover);
+  --accent-press: var(--signal-orange-press);
+  --accent-ink: var(--signal-orange-soft);
+  --accent-wash: rgba(232, 93, 34, 0.14);
+  --accent-edge: rgba(232, 93, 34, 0.36);
+  --on-accent: var(--ink-wine);
+  --ring: rgba(232, 93, 34, 0.55);
+
+  /* ── Trading Semantic Colors (Dark Default) ── */
+  --up: var(--emerald-lifted);
+  --up-fill: var(--emerald-core);
+  --up-on: #FFFFFF;
+  --up-wash: #172B22;
+  --up-edge: rgba(106, 194, 152, 0.28);
+
+  --dn: var(--crimson-lifted);
+  --dn-fill: var(--crimson-core);
+  --dn-on: #FFFFFF;
+  --dn-wash: #341D1D;
+  --dn-edge: rgba(236, 127, 123, 0.28);
+
+  --warn: #DFC38C;
+  --warn-fill: #C9963A;
+  --warn-wash: #2B2212;
+  --warn-edge: rgba(223, 195, 140, 0.28);
+
+  --info: #6EABED;
+  --info-fill: #2B7CD3;
+  --info-wash: #122031;
+  --info-edge: rgba(110, 171, 237, 0.28);
+
+  --violet: #BBA9EF;
+  --violet-wash: #221B35;
+  --teal: #80D6D3;
+  --teal-wash: #112A2B;
+  --neutral: #A8A6A0;
+  --neutral-wash: rgba(255, 255, 255, 0.06);
+
+  /* ── Chart Series & Lines ── */
+  --chart-grid: rgba(255, 255, 255, 0.06);
+  --chart-axis: #9E9C96;
+  --chart-spot: #E85D22;
+  --chart-entry: #4795F5;
+  --chart-target: #6AC298;
+  --chart-stop: #EC7F7B;
+
+  /* ── Elevation & Liquid Glass ── */
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    inset 0 0 0 var(--hair-w) var(--hair),
+    0 1px 0 var(--slab),
+    0 14px 32px -18px rgba(0, 0, 0, 0.72);
+  --shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 0 0 var(--hair-w) rgba(232, 93, 34, 0.36),
+    0 1px 0 var(--slab),
+    0 22px 46px -18px rgba(0, 0, 0, 0.85);
+  --shadow-control:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 0.5px rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-float:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 0.5px rgba(0, 0, 0, 0.65),
+    0 22px 54px -16px rgba(0, 0, 0, 0.85);
+
+  --glass-bar-bg: rgba(20, 20, 20, 0.76);
+  --glass-menu-bg: rgba(26, 27, 29, 0.90);
+  --glass-dock-bg: rgba(22, 23, 25, 0.84);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-bar-blur: blur(18px) saturate(175%);
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --ambient-glow: radial-gradient(
+    ellipse 58% 48% at 84% 0%,
+    rgba(232, 93, 34, 0.15),
+    rgba(232, 93, 34, 0.04) 46%,
+    transparent 100%
+  );
+  --ambient-glow-emerald: radial-gradient(
+    ellipse 48% 42% at 15% 100%,
+    rgba(46, 125, 91, 0.10),
+    transparent 70%
+  );
+
+  /* ── Optical Dark-Mode Compensation ── */
+  --fw-body-optic: 380;
+  --tk-body-optic: 0.004em;
+
+  /* ── Typography ── */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* ── Layout & Radii ── */
+  --site-w: 1240px;
+  --prose-w: 740px;
+  --nav-h: 64px;
+  --gutter: 24px;
+  --r-chip: 5px;
+  --r-sm: 8px;
+  --r-inner: 12px;
+  --r-compact: 16px;
+  --r-card: 20px;
+  --r-feature: 26px;
+  --r-pill: 999px;
+
+  /* ── Motion ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 1.28, 0.44, 1);
+  --ease-detent: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
+
+  /* ── Ticket Geometry ── */
+  --tkt-notch: 10px;
+}
+
+@media (min-resolution: 2dppx) {
+  :root { --hair-w: 0.5px; }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-h: 56px;
+    --gutter: 16px;
+    --tkt-notch: 7px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root { --site-w: 1320px; }
+}
+
+/* --------------------------------------------------------------------------
+   Light Mode — Warm Alabaster (#F4F3EF) + Ink-Wine (#1F0D14)
+   -------------------------------------------------------------------------- */
+html.light {
+  color-scheme: light;
+
+  --bg-void: #E8E6DF;
+  --bg: #F4F3EF;
+  --bg-footer: #141414;              /* Investology signature: always-dark footer */
+  --surface: #ECEAE4;
+  --card: #FEFEFE;
+  --raised: #FFFFFF;
+  --control: #FFFFFF;
+  --ticket-paper: #FEFEFE;
+  --ticket-stub: #F0EEE8;
+
+  --fg: #1F0D14;                     /* 16.80:1 AAA on #F4F3EF */
+  --fg-2: #5E5659;                   /*  6.41:1 AA  on #F4F3EF */
+  --fg-3: #6D6568;
+  --fg-prose: #2B1F24;
+
+  --hair-soft: rgba(31, 13, 20, 0.075);
+  --hair: rgba(31, 13, 20, 0.11);
+  --hair-strong: rgba(31, 13, 20, 0.19);
+  --grid-line: rgba(31, 13, 20, 0.055);
+  --slab: #DDDAD1;
+
+  --accent-ink: var(--signal-orange-ink-light); /* #A93B0C · 5.70:1 AA */
+  --accent-wash: #FBDCC8;
+  --accent-edge: rgba(232, 93, 34, 0.34);
+
+  --up: var(--emerald-core);         /* #2E7D5B · 4.50:1 AA on #F4F3EF */
+  --up-fill: var(--emerald-core);
+  --up-wash: #DDEEE6;
+  --up-edge: rgba(46, 125, 91, 0.28);
+
+  --dn: var(--crimson-ink-light);    /* #A63230 · 6.06:1 AA on #F4F3EF */
+  --dn-fill: var(--crimson-core);
+  --dn-wash: #F7DFDE;
+  --dn-edge: rgba(200, 75, 75, 0.30);
+
+  --warn: #7E5B22;
+  --warn-wash: #F5E9D2;
+  --warn-edge: rgba(126, 91, 34, 0.28);
+
+  --info: #114F99;
+  --info-wash: #EDF4FE;
+  --info-edge: rgba(17, 79, 153, 0.25);
+
+  --violet: #4F34B2;
+  --violet-wash: #EFEAFC;
+  --teal: #126462;
+  --teal-wash: #E1F2F1;
+  --neutral: #5E5659;
+  --neutral-wash: rgba(31, 13, 20, 0.055);
+
+  --chart-grid: rgba(31, 13, 20, 0.075);
+  --chart-axis: #5E5659;
+  --chart-entry: #114F99;
+  --chart-target: #2E7D5B;
+  --chart-stop: #A63230;
+
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 var(--hair-w) var(--hair),
+    0 1px 0 var(--slab),
+    0 10px 26px -16px rgba(31, 13, 20, 0.14);
+  --shadow-card-hover:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 0 0 var(--hair-w) rgba(232, 93, 34, 0.34),
+    0 1px 0 var(--slab),
+    0 16px 36px -16px rgba(31, 13, 20, 0.18);
+  --shadow-control:
+    0 0 0 0.5px rgba(31, 13, 20, 0.14),
+    0 1px 2px rgba(31, 13, 20, 0.09);
+  --shadow-float:
+    0 0 0 0.5px rgba(31, 13, 20, 0.12),
+    0 20px 48px -14px rgba(31, 13, 20, 0.22);
+
+  --glass-bar-bg: rgba(244, 243, 239, 0.80);
+  --glass-menu-bg: rgba(254, 254, 254, 0.92);
+  --glass-dock-bg: rgba(254, 254, 254, 0.88);
+  --scrim: rgba(31, 13, 20, 0.28);
+
+  --ambient-glow: radial-gradient(
+    ellipse 58% 48% at 84% 0%,
+    rgba(232, 93, 34, 0.09),
+    transparent 70%
+  );
+  --ambient-glow-emerald: radial-gradient(
+    ellipse 48% 42% at 15% 100%,
+    rgba(46, 125, 91, 0.07),
+    transparent 70%
+  );
+
+  --fw-body-optic: 400;
+  --tk-body-optic: 0em;
+}
+
+/* --------------------------------------------------------------------------
+   CVD Accessibility Palette (Blue / Orange — from stylebibleofoptionterminal)
+   -------------------------------------------------------------------------- */
+html[data-palette="cvd"] {
+  --up: #71B0F4;
+  --up-fill: #2B7CD3;
+  --up-wash: #182739;
+  --up-edge: rgba(113, 176, 244, 0.30);
+  --dn: #F59847;
+  --dn-fill: #D96B1B;
+  --dn-wash: #3B2616;
+  --dn-edge: rgba(245, 152, 71, 0.30);
+  --chart-target: #71B0F4;
+  --chart-stop: #F59847;
+}
+
+html.light[data-palette="cvd"] {
+  --up: #1257A5;
+  --up-fill: #1257A5;
+  --up-wash: #E1ECFA;
+  --up-edge: rgba(18, 87, 165, 0.28);
+  --dn: #A04508;
+  --dn-fill: #C75D12;
+  --dn-wash: #FCE5D5;
+  --dn-edge: rgba(199, 93, 18, 0.28);
+  --chart-target: #1257A5;
+  --chart-stop: #A04508;
+}

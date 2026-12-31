@@ -1,0 +1,212 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+import PageWebGLBg from '@/components/three/PageWebGLBg';
+import { FULL_TERMINAL_ROUTES } from '@/data/terminalRoutesFull';
+
+export function getStaticPaths() {
+  return FULL_TERMINAL_ROUTES.map((r, i) => ({
+    params: { slug: r.slug },
+    props: {
+      item: r,
+      prev: i > 0 ? FULL_TERMINAL_ROUTES[i - 1] : null,
+      next: i < FULL_TERMINAL_ROUTES.length - 1 ? FULL_TERMINAL_ROUTES[i + 1] : null,
+    },
+  }));
+}
+
+const { item, prev, next } = Astro.props;
+const darkShot = `/shots/routes/dark/${item.slug}.webp`;
+const lightShot = `/shots/routes/light/${item.slug}.webp`;
+const sameGroup = FULL_TERMINAL_ROUTES.filter((r) => r.group === item.group);
+---
+
+<BaseLayout
+  title={`${item.page} (${item.route}) — Options Terminal`}
+  description={item.summary}
+  ogType="article"
+>
+  <section class="pk-stage pk-grid-bg border-b" style="border-color:var(--hair-soft);">
+    <PageWebGLBg client:idle preset="oi-depth" subtle={true} />
+    <AmbientOrbs preset="showcase" />
+    <div class="site-shell py-12 sm:py-16 space-y-5 relative z-10">
+      <nav aria-label="Breadcrumb" class="font-mono text-[11.5px] flex flex-wrap items-center gap-2" style="color:var(--fg-3);">
+        <a href="/options-terminal" class="no-underline hover:underline" style="color:var(--fg-3);">Options Terminal</a>
+        <span>/</span>
+        <a href="/options-terminal/features" class="no-underline hover:underline" style="color:var(--fg-3);">30-Route Directory</a>
+        <span>/</span>
+        <span style="color:var(--accent-ink);">{item.group}</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="pk-badge pk-badge--accent font-mono">ROUTE {String(item.num).padStart(2, '0')} / 29</span>
+        <span class="pk-badge pk-badge--muted">{item.group}</span>
+        {item.badge && (
+          <span class={`pk-badge ${item.badge === 'Beta' ? 'pk-badge--warn' : item.badge === 'New' ? 'pk-badge--up' : 'pk-badge--info'}`}>
+            {item.badge}
+          </span>
+        )}
+        {item.shortcut && (
+          <kbd class="font-mono text-[10.5px] px-2 py-0.5 rounded-[6px]" style="background:var(--control); color:var(--fg); box-shadow: inset 0 0 0 var(--hair-w) var(--hair-strong);">
+            {item.shortcut}
+          </kbd>
+        )}
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-2.5 max-w-[760px]">
+          <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-bold tracking-[-0.032em] leading-[1.06] m-0">
+            {item.page}
+          </h1>
+          <p class="text-[16px] leading-[1.6] m-0" style="color:var(--fg-2);">{item.summary}</p>
+        </div>
+
+        <button
+          type="button"
+          id="copyRoutePath"
+          data-route={item.route}
+          class="pk-btn-glass !min-h-[40px] !px-4 font-mono !text-[12px] shrink-0"
+        >
+          {item.route} · Copy
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <div class="site-shell py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-8 space-y-8 min-w-0">
+        <!-- Inverse-Theme Real Screenshot Capture -->
+        <figure class="m-0 space-y-2.5">
+          <div class="rounded-[20px] overflow-hidden relative" style="box-shadow: var(--shadow-float), inset 0 0 0 1px var(--hair-strong);">
+            <img
+              src={lightShot}
+              alt={`PK AlgoDesk Options Terminal — ${item.page} (Light UI)`}
+              class="w-full aspect-[16/10] object-cover object-top ot-shot-light"
+              loading="eager"
+            />
+            <img
+              src={darkShot}
+              alt={`PK AlgoDesk Options Terminal — ${item.page} (Dark UI)`}
+              class="w-full aspect-[16/10] object-cover object-top ot-shot-dark"
+              loading="eager"
+            />
+          </div>
+          <figcaption class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]" style="color:var(--fg-3);">
+            <span>Real application screenshot · Sample Data Mode</span>
+            <span>Auto-contrasted to your site theme (Dark site ↔ Light UI)</span>
+          </figcaption>
+        </figure>
+
+        <!-- Detailed Explanation -->
+        <div class="pk-card pk-crosshair p-6 sm:p-8 space-y-6">
+          <div class="space-y-2">
+            <span class="pk-eyebrow">Module Overview</span>
+            <h2 class="font-display text-[22px] font-bold m-0">How {item.page} works</h2>
+            <p class="text-[15px] leading-[1.7] m-0" style="color:var(--fg-prose);">{item.overview}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t" style="border-color:var(--hair-soft);">
+            <div class="space-y-2.5">
+              <div class="font-mono text-[10.5px] uppercase tracking-[0.09em]" style="color:var(--accent-ink);">
+                Key Panels &amp; Controls
+              </div>
+              <ul class="list-disc pl-4 m-0 space-y-2 text-[13.5px] leading-[1.55] marker:text-[var(--accent-ink)]" style="color:var(--fg-2);">
+                {item.panels.map((p) => <li>{p}</li>)}
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="font-mono text-[10.5px] uppercase tracking-[0.09em]" style="color:var(--up);">
+                Core Metrics &amp; Outputs
+              </div>
+              <ul class="list-disc pl-4 m-0 space-y-2 text-[13.5px] leading-[1.55] marker:text-[var(--up)]" style="color:var(--fg-2);">
+                {item.metrics.map((m) => <li>{m}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
+            <div class="pk-inset p-4 space-y-1.5" style="box-shadow: inset 3px 0 0 var(--up-fill), inset 0 0 0 var(--hair-w) var(--hair);">
+              <div class="font-mono text-[10px] uppercase tracking-[0.09em]" style="color:var(--up);">Workflow Tip</div>
+              <p class="text-[13px] leading-[1.55] m-0" style="color:var(--fg-2);">{item.workflowTip}</p>
+            </div>
+            <div class="pk-inset p-4 space-y-1.5" style="box-shadow: inset 3px 0 0 var(--warn-fill), inset 0 0 0 var(--hair-w) var(--hair);">
+              <div class="font-mono text-[10px] uppercase tracking-[0.09em]" style="color:var(--warn);">Caveat &amp; Risk Note</div>
+              <p class="text-[13px] leading-[1.55] m-0" style="color:var(--fg-2);">{item.caveat}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prev / Next Route Pagination -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {prev ? (
+            <a href={`/options-terminal/routes/${prev.slug}`} class="pk-card pk-card-interactive p-5 no-underline space-y-1">
+              <span class="font-mono text-[10px] uppercase tracking-[0.08em]" style="color:var(--fg-3);">← Route {String(prev.num).padStart(2, '0')}</span>
+              <div class="font-display text-[15px] font-bold" style="color:var(--fg);">{prev.page}</div>
+            </a>
+          ) : <div />}
+          {next && (
+            <a href={`/options-terminal/routes/${next.slug}`} class="pk-card pk-card-interactive p-5 no-underline space-y-1 sm:text-right">
+              <span class="font-mono text-[10px] uppercase tracking-[0.08em]" style="color:var(--fg-3);">Route {String(next.num).padStart(2, '0')} →</span>
+              <div class="font-display text-[15px] font-bold" style="color:var(--fg);">{next.page}</div>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <!-- Sticky Group + All-Route Sidebar -->
+      <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-[82px]">
+        <div class="pk-card p-5 space-y-3">
+          <div class="font-mono text-[10.5px] uppercase tracking-[0.09em]" style="color:var(--fg-3);">
+            {item.group} Routes ({sameGroup.length})
+          </div>
+          <nav class="flex flex-col gap-1">
+            {sameGroup.map((r) => (
+              <a
+                href={`/options-terminal/routes/${r.slug}`}
+                class="rounded-[10px] px-3 py-2 text-[13px] no-underline flex items-center justify-between gap-2 transition-colors"
+                style={
+                  r.slug === item.slug
+                    ? 'background:var(--accent-wash); color:var(--accent-ink); font-weight:600;'
+                    : 'color:var(--fg-2);'
+                }
+              >
+                <span>{r.page}</span>
+                <span class="font-mono text-[10px] opacity-70">{String(r.num).padStart(2, '0')}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="pk-card p-5 space-y-3" style="background:var(--surface);">
+          <div class="font-display text-[15.5px] font-bold">Request Early Access</div>
+          <p class="text-[12.5px] m-0" style="color:var(--fg-2);">
+            Test all 30 routes with sample mode or connect your local broker vault via AES-GCM encryption.
+          </p>
+          <a href="/options-terminal#waitlist" class="pk-glow-btn w-full">
+            <span class="pk-glow-btn__face w-full !min-h-[40px] !text-[13px]">Join Waitlist →</span>
+          </a>
+          <a href="/options-terminal/features" class="pk-btn-glass w-full !min-h-[40px] !text-[12.5px]">
+            Browse All 30 Routes
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('copyRoutePath');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var route = btn.getAttribute('data-route') || '';
+        if (navigator.clipboard) navigator.clipboard.writeText(route).catch(function () {});
+        var prev = btn.textContent;
+        btn.textContent = 'Copied ' + route;
+        setTimeout(function () { btn.textContent = prev; }, 1400);
+      });
+    })();
+  </script>
+</BaseLayout>

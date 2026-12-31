@@ -1,0 +1,56 @@
+---
+const items = [
+  { sym: 'NIFTY 50', val: '24,812.40', chg: '+0.62%', up: true, href: '/options-terminal/routes/option-chain', spark: '0,16 14,13 28,15 42,9 56,11 70,6 84,4' },
+  { sym: 'BANKNIFTY', val: '52,418.15', chg: '+0.48%', up: true, href: '/options-terminal/routes/dashboard', spark: '0,15 14,14 28,11 42,13 56,8 70,7 84,5' },
+  { sym: 'SENSEX', val: '81,644.80', chg: '+0.54%', up: true, href: '/options-terminal/routes/expiry-day', spark: '0,17 14,14 28,13 42,11 56,9 70,6 84,3' },
+  { sym: 'INDIA VIX', val: '13.42', chg: '−2.14%', up: true, href: '/options-terminal/routes/volatility', spark: '0,4 14,6 28,9 42,10 56,13 70,15 84,16' },
+  { sym: 'MAX PAIN', val: '24,400', chg: '0.80 PCR', up: true, href: '/options-terminal/routes/max-pain-pcr', spark: '0,12 14,10 28,13 42,9 56,11 70,8 84,9' },
+  { sym: 'GEX FLIP', val: '24,350', chg: 'Damping', up: true, href: '/options-terminal/routes/gex', spark: '0,14 14,12 28,9 42,8 56,10 70,7 84,6' },
+  { sym: 'FINNIFTY', val: '23,890.50', chg: '−0.18%', up: false, href: '/options-terminal/routes/screener', spark: '0,6 14,8 28,7 42,12 56,11 70,15 84,14' },
+  { sym: 'ATM IV', val: '13.1%', chg: 'IVP 38', up: true, href: '/options-terminal/routes/straddles', spark: '0,11 14,13 28,9 42,11 56,12 70,10 84,11' },
+];
+const doubled = [...items, ...items];
+---
+
+<div class="site-shell -mt-7 sm:-mt-8 relative z-20" aria-label="Illustrative sample market tape">
+  <div
+    class="pk-glass-card rounded-full! px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-3 overflow-hidden"
+    style="border-radius:999px;"
+  >
+    <div class="flex items-center gap-2 shrink-0 pl-1 pr-2 border-r" style="border-color:var(--hair);">
+      <span class="h-2 w-2 rounded-full shrink-0" style="background:var(--warn-fill); box-shadow:0 0 0 3px var(--warn-wash);" />
+      <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.09em]" style="color:var(--warn);">
+        Sample Tape
+      </span>
+    </div>
+
+    <div class="overflow-hidden flex-1 [mask-image:linear-gradient(90deg,transparent,#000_3%,#000_97%,transparent)]">
+      <div class="pk-marquee flex items-center gap-3 w-max">
+        {doubled.map((t) => (
+          <a
+            href={t.href}
+            class="inline-flex items-center gap-2.5 shrink-0 rounded-full px-3 py-1 no-underline font-mono text-[11px] tabular transition-colors hover:bg-[var(--accent-wash)]"
+            style="background:var(--surface); box-shadow: inset 0 0 0 var(--hair-w) var(--hair-soft);"
+          >
+            <span class="font-semibold" style="color:var(--fg);">{t.sym}</span>
+            <span style="color:var(--fg-2);">{t.val}</span>
+            <svg width="38" height="12" viewBox="0 0 84 20" fill="none" aria-hidden="true">
+              <polyline
+                points={t.spark}
+                stroke={t.up ? 'var(--up)' : 'var(--dn)'}
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="text-[10px] font-semibold" style={`color:${t.up ? 'var(--up)' : 'var(--dn)'};`}>{t.chg}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <span class="hidden lg:inline-flex font-mono text-[9.5px] uppercase tracking-[0.08em] shrink-0 pr-1" style="color:var(--fg-3);">
+      Δ · Γ · Θ · ν
+    </span>
+  </div>
+</div>

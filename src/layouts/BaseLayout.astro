@@ -1,0 +1,183 @@
+---
+import '@/styles/global.css';
+import { SITE } from '@/data/site';
+import Header from '@/components/chrome/Header.astro';
+import Footer from '@/components/chrome/Footer.astro';
+import MobileDock from '@/components/chrome/MobileDock.astro';
+import CommandPalette from '@/components/chrome/CommandPalette';
+import ScrollQuantCarrier from '@/components/ui/ScrollQuantCarrier';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = SITE.tagline,
+  canonical,
+  ogImage = '/og/og-default.jpg',
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title.includes('PK AlgoDesk') ? title : `${title} | PK AlgoDesk`;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
+
+const defaultOrgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/brand/pk-algodesk-grid.png`,
+  description: SITE.tagline,
+  founders: SITE.founders.map((f) => ({
+    '@type': 'Person',
+    name: f.name,
+    jobTitle: f.role,
+  })),
+  sameAs: Object.values(SITE.socials),
+};
+
+const schemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? [defaultOrgLd, ...jsonLd]
+    : [defaultOrgLd, jsonLd]
+  : [defaultOrgLd];
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141414" id="meta-theme-color" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Icons (extracted crisp vector SVG from Options Terminal) -->
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/brand/options-terminal-icon.png" />
+    <link rel="apple-touch-icon" href="/brand/options-terminal-icon.png" />
+
+    <!-- Fonts (Dual-voice Display + UI + Editorial Italic Serif + Tabular Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Pre-paint Theme + CVD Hydration (Zero FOUC) -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('pk-theme');
+          var p = localStorage.getItem('pk-palette');
+          var root = document.documentElement;
+          if (t === 'light') {
+            root.classList.add('light');
+            var m = document.getElementById('meta-theme-color');
+            if (m) m.setAttribute('content', '#F4F3EF');
+          }
+          if (p === 'cvd') {
+            root.setAttribute('data-palette', 'cvd');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    {schemas.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main-content" class="min-h-[70vh] pb-24 lg:pb-0">
+      <slot />
+    </main>
+    <Footer />
+    <MobileDock />
+    <ScrollQuantCarrier client:idle />
+    <CommandPalette client:idle />
+
+    <!-- Lightweight Global Scroll Progress + Card Spotlight + Subtle Reveal -->
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById('pk-scroll-bar');
+        var updateBar = function () {
+          if (!bar) return;
+          var doc = document.documentElement;
+          var max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+          bar.style.width = Math.min(100, (window.scrollY / max) * 100) + '%';
+        };
+        window.addEventListener('scroll', updateBar, { passive: true });
+        updateBar();
+
+        // Subtle cursor specular spotlight on interactive cards + gentle 3D tilt on glass cards
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          document.addEventListener('pointermove', function (e) {
+            var card = e.target && e.target.closest ? e.target.closest('.pk-card-interactive') : null;
+            if (card) {
+              var r = card.getBoundingClientRect();
+              card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+              card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            }
+            var glass = e.target && e.target.closest ? e.target.closest('.pk-tilt') : null;
+            if (glass) {
+              var gr = glass.getBoundingClientRect();
+              var nx = (e.clientX - gr.left) / Math.max(1, gr.width) - 0.5;
+              var ny = (e.clientY - gr.top) / Math.max(1, gr.height) - 0.5;
+              glass.style.transform = 'perspective(950px) rotateX(' + (-ny * 4).toFixed(2) + 'deg) rotateY(' + (nx * 4.5).toFixed(2) + 'deg)';
+            }
+          }, { passive: true });
+          document.addEventListener('pointerout', function (e) {
+            var glass = e.target && e.target.closest ? e.target.closest('.pk-tilt') : null;
+            if (glass && (!e.relatedTarget || !glass.contains(e.relatedTarget))) {
+              glass.style.transform = '';
+            }
+          }, { passive: true });
+        }
+
+        // Scroll reveal for marked elements
+        var els = document.querySelectorAll('[data-reveal]');
+        if (els.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (ent) {
+              if (ent.isIntersecting) {
+                ent.target.classList.add('is-visible');
+                io.unobserve(ent.target);
+              }
+            });
+          }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+          els.forEach(function (el) { io.observe(el); });
+        } else {
+          els.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+      })();
+    </script>
+  </body>
+</html>

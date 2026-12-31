@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ExpiryMatrix3D from '@/components/three/ExpiryMatrix3D';
+import AlgoStackFilter from '@/components/ui/AlgoStackFilter';
+import PageWebGLBg from '@/components/three/PageWebGLBg';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const strategies = (await getCollection('strategies'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({
+    id: s.id,
+    code: s.data.code,
+    name: s.data.name,
+    summary: s.data.summary,
+    status: s.data.status,
+    branch: s.data.branch,
+    riskProfile: s.data.riskProfile,
+    underlyings: s.data.underlyings,
+    targetRegime: s.data.targetRegime,
+  }));
+
+let perf = { total_net_pnl: 0, win_rate: 0, total_days_count: 0, capital_budget: 3000000 };
+try {
+  perf = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data/performance.json'), 'utf-8'));
+} catch {}
+const fmtPnl = `₹${(Math.abs(perf.total_net_pnl) / 100000).toFixed(2)}L`;
+---
+
+<BaseLayout
+  title="Algo Stack — In-House Quant Strategies & Telemetry"
+  description="Explore PK AlgoDesk’s Algo Stack branch: options buying, options selling, indicator-based models & index futures engineered for NIFTY, BANKNIFTY & SENSEX."
+>
+  <section class="pk-stage pk-grid-bg border-b overflow-hidden" style="border-color:var(--hair-soft);">
+    <PageWebGLBg client:load preset="equity-fan" />
+    <AmbientOrbs preset="stack" />
+    <div class="site-shell py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap items-center gap-3.5">
+          <img src="/brand/algo-stack-icon.png" alt="Algo Stack AS monogram" class="h-14 w-14 rounded-[14px]" style="box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);" width="56" height="56" />
+          <span class="pk-badge pk-badge--up font-mono">0x02 · Systematic Models</span>
+        </div>
+        <h1 class="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] max-w-[700px] m-0">
+          Algo Stack: disciplined models, <em class="serif-em">zero hype.</em>
+        </h1>
+        <p class="text-[16.5px] leading-[1.65] max-w-[620px] m-0" style="color:var(--fg-2);">
+          Our internal collection of multi-horizon options, indicator-filtered, and index futures frameworks built for
+          <strong style="color:var(--fg);">NIFTY, BANKNIFTY &amp; SENSEX</strong>. We publish methodology, risk envelopes, and honestly labelled telemetry — without exposing proprietary entry rules.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/algo-stack/performance" class="pk-glow-btn">
+            <span class="pk-glow-btn__face">View Sandbox Telemetry →</span>
+          </a>
+          <a href="/custom-algos" class="pk-btn-glass">Build a Custom Algo</a>
+        </div>
+      </div>
+
+      <!-- Filled Right Hero: Frosted-Glass Live Stack Matrix Card -->
+      <div class="lg:col-span-5">
+        <div class="pk-glass-card pk-crosshair p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b" style="border-color:var(--hair-soft);">
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.11em]" style="color:var(--accent-ink);">Active Stack Matrix</div>
+              <div class="font-display text-[17px] font-bold mt-0.5">5 Systematic Tracks</div>
+            </div>
+            <span class="pk-badge pk-badge--warn font-mono !h-[20px] !text-[9.5px]">Paper / Sandbox</span>
+          </div>
+
+          <div class="space-y-2">
+            {strategies.map((s) => (
+              <a
+                href={`/algo-stack/${s.id}`}
+                class="flex items-center justify-between gap-3 rounded-[12px] px-3.5 py-2.5 no-underline transition-colors hover:bg-[var(--neutral-wash)]"
+                style="background:var(--surface); box-shadow: inset 0 0 0 var(--hair-w) var(--hair-soft);"
+              >
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span
+                    class="h-2 w-2 rounded-full shrink-0"
+                    style={`background:${s.status === 'Sandbox Active' ? 'var(--up-fill)' : s.status === 'Backtested' ? 'var(--info)' : 'var(--accent)'};`}
+                  />
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-semibold truncate" style="color:var(--fg);">{s.name}</div>
+                    <div class="font-mono text-[10px]" style="color:var(--fg-3);">{s.code} · {s.branch}</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] shrink-0" style="color:var(--accent-ink);">→</span>
+              </a>
+            ))}
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t font-mono tabular" style="border-color:var(--hair-soft);">
+            <div>
+              <div class="text-[9.5px] uppercase" style="color:var(--fg-3);">Sandbox</div>
+              <div class="text-[15px] font-semibold mt-0.5" style="color:var(--up);">+{fmtPnl}</div>
+            </div>
+            <div>
+              <div class="text-[9.5px] uppercase" style="color:var(--fg-3);">Win Rate</div>
+              <div class="text-[15px] font-semibold mt-0.5" style="color:var(--fg);">{perf.win_rate.toFixed(1)}%</div>
+            </div>
+            <div>
+              <div class="text-[9.5px] uppercase" style="color:var(--fg-3);">Sessions</div>
+              <div class="text-[15px] font-semibold mt-0.5" style="color:var(--fg);">{perf.total_days_count}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <div class="site-shell py-14 sm:py-16 space-y-8">
+      <div class="space-y-2">
+        <span class="pk-eyebrow">Strategy Dossiers (5 Tracks)</span>
+        <h2 class="font-display text-[clamp(1.65rem,2.8vw,2.3rem)] font-bold m-0">
+          System families across <em class="serif-em">every volatility regime.</em>
+        </h2>
+      </div>
+      <AlgoStackFilter client:load strategies={strategies} />
+    </div>
+  </section>
+
+  <section class="pk-stage">
+    <AmbientOrbs preset="horizons" />
+    <div class="site-shell py-10 space-y-6">
+      <ExpiryMatrix3D client:visible />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlossaryFilter from '@/components/ui/GlossaryFilter';
+import AmbientOrbs from '@/components/ui/AmbientOrbs.astro';
+
+const terms = (await getCollection('glossary'))
+  .map((t) => ({ slug: t.id, term: t.data.term, shortDef: t.data.shortDef, category: t.data.category }))
+  .sort((a, b) => a.term.localeCompare(b.term));
+---
+
+<BaseLayout
+  title="Indian F&O & Quant Glossary"
+  description="Clear definitions, formulas, India-specific market context, and common traps for Greeks, GEX, IV Rank, IVP, Max Pain, PCR, SPAN/ELM, Exercise STT, and strategies."
+>
+  <section class="pk-stage">
+    <AmbientOrbs preset="minimal" />
+    <div class="site-shell py-14 sm:py-16 space-y-10">
+    <div class="space-y-3 max-w-[700px]">
+      <a href="/learn" class="font-mono text-[11.5px] no-underline" style="color:var(--accent-ink);">← Back to Learn Hub</a>
+      <h1 class="font-display text-[clamp(2rem,4vw,3.1rem)] font-bold tracking-[-0.032em] leading-[1.06] m-0">
+        Indian F&amp;O <em class="serif-em">Quant Glossary.</em>
+      </h1>
+      <p class="text-[15.5px] m-0" style="color:var(--fg-2);">
+        {terms.length} foundational definitions published now — expandable to all 74 terms inside Options Terminal.
+      </p>
+    </div>
+
+    <GlossaryFilter client:load terms={terms} />
+    </div>
+  </section>
+</BaseLayout>

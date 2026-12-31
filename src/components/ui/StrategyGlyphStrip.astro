@@ -1,0 +1,33 @@
+---
+const archetypes = [
+  { name: 'Iron Condor', greek: '+Θ · Defined', path: 'M4 34 L22 34 L34 12 L62 12 L74 34 L92 34', col: 'var(--up)', href: '/options-terminal/routes/strategy-builder' },
+  { name: 'Short Straddle', greek: '+Θ · ATM Peak', path: 'M4 38 L48 8 L92 38', col: 'var(--accent-ink)', href: '/options-terminal/routes/straddles' },
+  { name: 'Long Gamma', greek: '+Γ · Convex', path: 'M4 10 Q48 48 92 10', col: 'var(--info)', href: '/options-terminal/routes/gex' },
+  { name: 'Bull Call Spread', greek: '+Δ · Capped', path: 'M4 34 L32 34 L62 12 L92 12', col: 'var(--up)', href: '/options-terminal/routes/optimizer' },
+  { name: 'Calendar Roll', greek: '+ν · W0→M2', path: 'M4 32 Q28 30 48 11 Q68 30 92 32', col: 'var(--violet)', href: '/algo-stack' },
+];
+---
+
+<div class="site-shell py-6">
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+    {archetypes.map((a) => (
+      <a
+        href={a.href}
+        class="pk-glass-card pk-tilt px-4 py-3.5 no-underline flex items-center justify-between gap-3 group transition-transform duration-200"
+      >
+        <div class="min-w-0">
+          <div class="font-display text-[12.5px] font-bold truncate group-hover:text-[var(--accent-ink)] transition-colors" style="color:var(--fg);">
+            {a.name}
+          </div>
+          <div class="font-mono text-[9.5px] mt-0.5 truncate" style="color:var(--fg-3);">
+            {a.greek}
+          </div>
+        </div>
+        <svg width="46" height="22" viewBox="0 0 96 44" fill="none" class="shrink-0" aria-hidden="true">
+          <line x1="2" y1="26" x2="94" y2="26" stroke="var(--hair-strong)" stroke-width="1" stroke-dasharray="3 3" />
+          <path d={a.path} stroke={a.col} stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    ))}
+  </div>
+</div>
