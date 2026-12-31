@@ -34,3 +34,8 @@ venv/
 
 # Vercel local state
 .vercel/
+
+# Local style bibles (kept locally, excluded from GitHub)
+STYLING_BIBLE.md
+stylebibleofoptionterminal.md
+WEBSITE_STYLE_BIBLE.md
